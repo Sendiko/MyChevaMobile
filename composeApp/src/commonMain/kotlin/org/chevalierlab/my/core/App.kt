@@ -1,28 +1,68 @@
 package org.chevalierlab.my.core
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
+
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.painterResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
+import androidx.navigation.compose.rememberNavController
+import org.chevalierlab.my.auth.login.presentation.LoginScreen
+import org.chevalierlab.my.auth.login.presentation.LoginViewModel
+import org.chevalierlab.my.core.navigation.AuthGraph
+import org.chevalierlab.my.core.navigation.LoginScreen as LoginDestination
+import org.chevalierlab.my.core.navigation.SplashScreen
+import org.chevalierlab.my.core.ui.theme.MyChevaTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
 
-import mychevamobile.composeapp.generated.resources.Res
-import mychevamobile.composeapp.generated.resources.compose_multiplatform
-
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 @Preview
 fun App() {
-    MaterialTheme {
+    MyChevaTheme {
+        val navController = rememberNavController()
+        SharedTransitionScope {
+            NavHost(
+                navController = navController,
+                startDestination = AuthGraph,
+                modifier = Modifier
+                    .padding()
+                    .fillMaxSize(),
+                enterTransition = {
+                    slideIntoContainer(
+                        towards = AnimatedContentTransitionScope.SlideDirection.Left,
+                    )
+                },
+                exitTransition = {
+                    fadeOut()
+                }
+            ) {
+                navigation<AuthGraph>(
+                    startDestination = LoginDestination
+                ) {
+                    composable<SplashScreen> {
 
+                    }
+                    composable<LoginDestination> {
+                        val viewModel = koinViewModel<LoginViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+
+                        LoginScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            onNavigate = {  },
+                        )
+                    }
+                }
+            }
+        }
     }
 }
