@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.chv
+import org.chevalierlab.my.core.navigation.ResetPasswordScreen as ResetPasswordDestination
 import org.chevalierlab.my.core.ui.components.CustomPasswordTextField
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.layout.NotificationBox
@@ -54,7 +55,7 @@ fun LoginScreen(
     }
 
     NotificationBox(
-        message = state.notificationMessage.asString(),
+        message = state.notificationMessage.asComposableString(),
         isErrorNotification = state.isSignInFailed,
         isLoading = state.isLoading,
         content = {
@@ -137,7 +138,7 @@ fun LoginScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable {
-//                                onNavigate(ResetPasswordScreen)
+                                onNavigate(ResetPasswordDestination)
                             },
                         fontSize = 14.sp,
                         text = "Lupa Password?",
