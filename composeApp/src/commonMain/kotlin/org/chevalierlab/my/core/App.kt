@@ -18,8 +18,10 @@ import org.chevalierlab.my.auth.login.presentation.LoginScreen
 import org.chevalierlab.my.auth.login.presentation.LoginViewModel
 import org.chevalierlab.my.core.navigation.AuthGraph
 import org.chevalierlab.my.core.navigation.LoginScreen as LoginDestination
-import org.chevalierlab.my.core.navigation.SplashScreen
+import org.chevalierlab.my.core.navigation.SplashScreen as SplashDestination
 import org.chevalierlab.my.core.ui.theme.MyChevaTheme
+import org.chevalierlab.my.splashscreen.presentation.SplashScreen
+import org.chevalierlab.my.splashscreen.presentation.SplashViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -46,10 +48,20 @@ fun App() {
                 }
             ) {
                 navigation<AuthGraph>(
-                    startDestination = LoginDestination
+                    startDestination = SplashDestination
                 ) {
-                    composable<SplashScreen> {
+                    composable<SplashDestination> {
+                        val viewModel = koinViewModel<SplashViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
 
+                        SplashScreen(
+                            state = state,
+                            onNavigate = {
+                                navController.navigate(it) {
+                                    popUpTo(it) { inclusive = true }
+                                }
+                            }
+                        )
                     }
                     composable<LoginDestination> {
                         val viewModel = koinViewModel<LoginViewModel>()
