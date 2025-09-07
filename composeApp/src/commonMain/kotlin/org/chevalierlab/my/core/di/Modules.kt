@@ -5,6 +5,10 @@ import org.chevalierlab.my.auth.login.data.datasource.LoginDataSourceImpl
 import org.chevalierlab.my.auth.login.data.repository.LoginRepositoryImpl
 import org.chevalierlab.my.auth.login.domain.LoginRepository
 import org.chevalierlab.my.auth.login.presentation.LoginViewModel
+import org.chevalierlab.my.auth.resetpassword.data.datasource.ResetPasswordDataSource
+import org.chevalierlab.my.auth.resetpassword.data.datasource.ResetPasswordDatasourceImpl
+import org.chevalierlab.my.auth.resetpassword.data.repository.ResetPasswordRepositoryImpl
+import org.chevalierlab.my.auth.resetpassword.presentation.ResetPasswordViewModel
 import org.chevalierlab.my.core.network.HttpClientFactory
 import org.chevalierlab.my.core.preferences.AppPreferences
 import org.chevalierlab.my.splashscreen.data.SplashRepositoryImpl
@@ -24,8 +28,11 @@ val sharedModules = module {
     singleOf(::SplashRepositoryImpl).bind<SplashRepository>()
     singleOf(::LoginDataSourceImpl).bind<LoginDataSource>()
     singleOf(::LoginRepositoryImpl).bind<LoginRepository>()
+    singleOf(::ResetPasswordDatasourceImpl).bind<ResetPasswordDataSource>()
+    singleOf(::ResetPasswordRepositoryImpl).bind<ResetPasswordRepositoryImpl>()
 
     factory { AppPreferences(get()) }
-    factory { LoginViewModel(get()) }
     factory { SplashViewModel(get()) }
+    factory { LoginViewModel(get()) }
+    factory { ResetPasswordViewModel(get()) }
 }
