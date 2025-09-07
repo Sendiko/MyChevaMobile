@@ -7,7 +7,8 @@ import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
@@ -16,14 +17,17 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import org.chevalierlab.my.auth.login.presentation.LoginScreen
 import org.chevalierlab.my.auth.login.presentation.LoginViewModel
+import org.chevalierlab.my.auth.resetpassword.presentation.ResetPasswordScreen
+import org.chevalierlab.my.auth.resetpassword.presentation.ResetPasswordViewModel
 import org.chevalierlab.my.core.navigation.AuthGraph
-import org.chevalierlab.my.core.navigation.LoginScreen as LoginDestination
-import org.chevalierlab.my.core.navigation.SplashScreen as SplashDestination
 import org.chevalierlab.my.core.ui.theme.MyChevaTheme
 import org.chevalierlab.my.splashscreen.presentation.SplashScreen
 import org.chevalierlab.my.splashscreen.presentation.SplashViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
+import org.chevalierlab.my.core.navigation.LoginScreen as LoginDestination
+import org.chevalierlab.my.core.navigation.ResetPasswordScreen as ResetPasswordDestination
+import org.chevalierlab.my.core.navigation.SplashScreen as SplashDestination
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -70,7 +74,22 @@ fun App() {
                         LoginScreen(
                             state = state,
                             onEvent = viewModel::onEvent,
-                            onNavigate = {  },
+                            onNavigate = {
+                                navController.navigate(it) {
+                                    popUpTo(it) { inclusive = true }
+                                }
+                            },
+                        )
+                    }
+                    composable<ResetPasswordDestination> {
+                        val viewModel = koinViewModel<ResetPasswordViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+                        ResetPasswordScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            onNavigateBack = {
+                                navController.navigateUp()
+                            }
                         )
                     }
                 }
