@@ -2,6 +2,7 @@ package org.chevalierlab.my.core.ui.utils
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -35,10 +36,17 @@ sealed class UiText {
      * @return The resolved string.
      */
     @Composable
-    fun asString(): String {
+    fun asComposableString(): String {
         return when (this) {
             is DynamicString -> value
             is CmpStringResource -> stringResource(id, *args.toTypedArray())
+        }
+    }
+
+    suspend fun asString(): String {
+        return when (this) {
+            is DynamicString -> value
+            is CmpStringResource -> getString(resource = id, *args.toTypedArray())
         }
     }
 }
