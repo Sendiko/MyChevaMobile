@@ -4,7 +4,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
-private val LightColorScheme = lightColorScheme(
+val MyChevaColorScheme = lightColorScheme(
     primary = Primary500,
     secondary = Primary200,
     tertiary = Primary800,
@@ -20,14 +20,6 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun MyChevaTheme(
+expect fun MyChevaTheme(
     content: @Composable () -> Unit
-) {
-    val colorScheme = LightColorScheme
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = PoppinsTypography(),
-        content = content
-    )
-}
+)
