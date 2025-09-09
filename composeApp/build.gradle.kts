@@ -68,9 +68,6 @@ kotlin {
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.client.auth)
-
-            /* Content Box With Notification */
-            implementation(libs.content.box.with.notification)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
