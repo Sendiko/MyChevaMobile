@@ -4,7 +4,6 @@ import org.chevalierlab.my.profile.domain.models.Division
 import org.chevalierlab.my.profile.domain.models.User
 import org.chevalierlab.my.profile.domain.models.UserData
 
-
 data class UserUi(
     val id: Int,
     val name: String,

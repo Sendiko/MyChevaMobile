@@ -1,4 +1,4 @@
-package com.mycheva.app.profile.main.presentation.component
+package org.chevalierlab.my.profile.presentation.component
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Row
@@ -13,16 +13,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mycheva.app.core.navigation.EditPasswordScreen
-import com.mycheva.app.core.navigation.EditUsernameScreen
-import com.mycheva.app.core.ui.theme.Primary500
-import com.mycheva.app.core.ui.theme.poppinsFamily
+import org.chevalierlab.my.core.navigation.EditPasswordScreen
+import org.chevalierlab.my.core.navigation.EditUsernameScreen
+import org.chevalierlab.my.core.ui.theme.PoppinsFamily
+import org.chevalierlab.my.core.ui.theme.Primary500
 
 @Composable
 fun ProfileButtons(
     onNavigate: (destination: Any) -> Unit,
 ) {
-    Row (
+    Row(
         modifier = Modifier.fillMaxWidth()
     ) {
         OutlinedButton(
@@ -37,7 +37,7 @@ fun ProfileButtons(
             Text(
                 text = "Ubah username",
                 fontSize = 14.sp,
-                fontFamily = poppinsFamily
+                fontFamily = PoppinsFamily()
             )
         }
         Spacer(modifier = Modifier.width(16.dp))
@@ -53,7 +53,7 @@ fun ProfileButtons(
             Text(
                 text = "Ubah password",
                 fontSize = 14.sp,
-                fontFamily = poppinsFamily,
+                fontFamily = PoppinsFamily(),
             )
         }
     }

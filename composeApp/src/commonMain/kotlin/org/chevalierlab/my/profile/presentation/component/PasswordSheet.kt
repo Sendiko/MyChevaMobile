@@ -1,4 +1,4 @@
-package com.mycheva.app.profile.main.presentation.component
+package org.chevalierlab.my.profile.presentation.component
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
@@ -24,11 +24,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mycheva.app.core.ui.components.CustomPasswordTextField
-import com.mycheva.app.core.ui.theme.Error
-import com.mycheva.app.core.ui.theme.Neutral50
-import com.mycheva.app.core.ui.theme.Primary500
-import com.mycheva.app.core.ui.theme.poppinsFamily
+import org.chevalierlab.my.core.ui.components.CustomPasswordTextField
+import org.chevalierlab.my.core.ui.theme.Error
+import org.chevalierlab.my.core.ui.theme.Neutral50
+import org.chevalierlab.my.core.ui.theme.PoppinsFamily
+import org.chevalierlab.my.core.ui.theme.Primary500
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -61,7 +61,7 @@ fun PasswordSheet(
         ) {
             Text(
                 text = "Ubah password",
-                fontFamily = poppinsFamily,
+                fontFamily = PoppinsFamily(),
                 fontSize = 18.sp
             )
             AnimatedVisibility(visible = isError) {
@@ -70,7 +70,7 @@ fun PasswordSheet(
                 ) {
                     Text(
                         text = "Password salah, mohon ulangi.",
-                        fontFamily = poppinsFamily,
+                        fontFamily = PoppinsFamily(),
                         modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
                         fontSize = 12.sp
                     )
@@ -120,7 +120,7 @@ fun PasswordSheet(
                         isSuccess -> "Password berhasil diubah."
                         else -> "Ubah"
                     },
-                    fontFamily = poppinsFamily
+                    fontFamily = PoppinsFamily()
                 )
             }
         }

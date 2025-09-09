@@ -18,10 +18,10 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mycheva.app.profile.main.presentation.component.PasswordSheet
-import com.mycheva.app.profile.main.presentation.component.ProfileButtons
-import com.mycheva.app.profile.main.presentation.component.ProfileDetails
-import com.mycheva.app.profile.main.presentation.component.ProfileImage
+import org.chevalierlab.my.profile.presentation.component.PasswordSheet
+import org.chevalierlab.my.profile.presentation.component.ProfileButtons
+import org.chevalierlab.my.profile.presentation.component.ProfileDetails
+import org.chevalierlab.my.profile.presentation.component.ProfileImage
 import kotlinx.coroutines.delay
 import org.chevalierlab.my.core.navigation.DashboardScreen
 import org.chevalierlab.my.core.navigation.EditPasswordScreen
