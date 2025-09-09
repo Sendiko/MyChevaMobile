@@ -2,7 +2,6 @@ package org.chevalierlab.my.meeting.main.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mycheva.app.meeting.main.presentation.MeetingEvent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,7 +14,6 @@ import org.chevalierlab.my.core.network.utils.onError
 import org.chevalierlab.my.core.network.utils.onSuccess
 import org.chevalierlab.my.core.ui.utils.UiText
 import org.chevalierlab.my.core.ui.utils.asUiText
-import org.chevalierlab.my.meeting.main.presentation.MeetingUi
 import org.chevalierlab.my.meeting.main.domain.MeetingsRepository
 
 class MeetingsViewModel(

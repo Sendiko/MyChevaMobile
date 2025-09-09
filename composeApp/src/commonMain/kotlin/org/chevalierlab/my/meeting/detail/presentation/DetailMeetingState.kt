@@ -1,6 +1,6 @@
-package com.mycheva.app.meeting.detail.presentation
+package org.chevalierlab.my.meeting.detail.presentation
 
-import com.mycheva.app.core.ui.utils.UiText
+import org.chevalierlab.my.core.ui.utils.UiText
 import org.chevalierlab.my.meeting.main.presentation.MeetingUi
 
 data class DetailMeetingState(

@@ -1,4 +1,4 @@
-package com.mycheva.app.meeting.main.presentation
+package org.chevalierlab.my.meeting.main.presentation
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
@@ -43,16 +43,15 @@ import androidx.compose.ui.unit.sp
 import org.chevalierlab.my.meeting.main.presentation.component.MeetingCard
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 
-()
 import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
+import mychevamobile.composeapp.generated.resources.empty
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.TextFieldType
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.Neutral50
 import org.chevalierlab.my.core.ui.theme.Primary500
 import org.chevalierlab.my.core.ui.utils.formatDateString
-import org.chevalierlab.my.meeting.main.presentation.MeetingsState
 import org.chevalierlab.my.meeting.main.presentation.component.CalendarSkeleton
 import org.jetbrains.compose.resources.painterResource
 
@@ -134,7 +133,7 @@ fun SharedTransitionScope.MeetingsScreen(
                             ) {
                                 Image(
                                     modifier = Modifier.size(256.dp),
-                                    painter = painterResource(Res.drawable.not_found),
+                                    painter = painterResource(Res.drawable.empty),
                                     contentDescription = "Konten tidak ditemukan."
                                 )
                             }

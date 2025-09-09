@@ -1,4 +1,4 @@
-package com.mycheva.app.meeting.main.presentation
+package org.chevalierlab.my.meeting.main.presentation
 
 sealed class MeetingEvent {
     data class OnLoadSchedule(val token: String): MeetingEvent()

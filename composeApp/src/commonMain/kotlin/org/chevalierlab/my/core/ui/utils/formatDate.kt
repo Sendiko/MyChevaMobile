@@ -9,7 +9,7 @@ fun formatDateString(inputDate: String): String {
         val parsedDate = LocalDate.parse(inputDate)
 
         val formatter = LocalDate.Format {
-            dayOfMonth()
+            day(padding = Padding.ZERO)
             char(' ')
             monthName(names = MonthNames.ENGLISH_FULL)
         }

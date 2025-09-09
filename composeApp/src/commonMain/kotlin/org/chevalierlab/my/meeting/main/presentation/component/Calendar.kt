@@ -12,8 +12,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.datetime.*
+import kotlinx.datetime.LocalDate
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
 
+@OptIn(ExperimentalTime::class)
 @Composable
 fun Calendar(paddingValues: PaddingValues) {
 
@@ -76,7 +80,7 @@ fun Calendar(paddingValues: PaddingValues) {
                 ) {
                     val isToday = date == today
                     Text(
-                        text = "${date.dayOfMonth}",
+                        text = "${date.day}",
                         fontSize = 16.sp,
                         fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
                         color = if (isToday) Color.Blue else Color.Black,

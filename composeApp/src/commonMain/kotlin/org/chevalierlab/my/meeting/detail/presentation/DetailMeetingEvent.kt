@@ -1,4 +1,4 @@
-package com.mycheva.app.meeting.detail.presentation
+package org.chevalierlab.my.meeting.detail.presentation
 
 sealed class DetailMeetingEvent {
     data class OnLoadSchedule(val token: String, val eventId: String): DetailMeetingEvent()
