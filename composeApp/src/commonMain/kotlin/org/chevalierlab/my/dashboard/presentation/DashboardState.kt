@@ -1,0 +1,15 @@
+package org.chevalierlab.my.dashboard.presentation
+
+import org.chevalierlab.my.core.ui.utils.UiText
+import org.chevalierlab.my.meeting.main.presentation.MeetingUi
+
+data class DashboardState(
+    val name: String = "",
+    val latestEvent: MeetingUi? = null,
+    val token: String = "",
+    val userId: String = "",
+    val isLoading: Boolean = false,
+    val isRequestFailed: Boolean = false,
+    val notificationMessage: UiText = UiText.DynamicString(""),
+    val divisionId: String = "",
+)

@@ -11,10 +11,25 @@ import org.chevalierlab.my.auth.resetpassword.data.repository.ResetPasswordRepos
 import org.chevalierlab.my.auth.resetpassword.presentation.ResetPasswordViewModel
 import org.chevalierlab.my.core.network.HttpClientFactory
 import org.chevalierlab.my.core.preferences.AppPreferences
+import org.chevalierlab.my.dashboard.data.datasource.DashboardDataSource
+import org.chevalierlab.my.dashboard.data.datasource.DashboardDataSourceImpl
+import org.chevalierlab.my.dashboard.data.repository.DashboardRepositoryImpl
+import org.chevalierlab.my.dashboard.domain.DashboardRepository
+import org.chevalierlab.my.dashboard.presentation.DashboardViewModel
+import org.chevalierlab.my.meeting.core.data.datasource.MeetingDataSource
+import org.chevalierlab.my.meeting.core.data.datasource.MeetingDataSourceImpl
+import org.chevalierlab.my.meeting.detail.presentation.DetailMeetingViewModel
+import org.chevalierlab.my.meeting.main.data.MeetingsRepositoryImpl
+import org.chevalierlab.my.meeting.main.domain.MeetingsRepository
+import org.chevalierlab.my.meeting.main.presentation.MeetingsViewModel
+import org.chevalierlab.my.profile.data.datasource.ProfileDataSource
+import org.chevalierlab.my.profile.data.datasource.ProfileDataSourceImpl
+import org.chevalierlab.my.profile.data.repository.ProfileRepositoryImpl
+import org.chevalierlab.my.profile.domain.ProfileRepository
+import org.chevalierlab.my.profile.presentation.ProfileViewModel
 import org.chevalierlab.my.splashscreen.data.SplashRepositoryImpl
 import org.chevalierlab.my.splashscreen.domain.SplashRepository
 import org.chevalierlab.my.splashscreen.presentation.SplashViewModel
-import org.koin.core.context.loadKoinModules
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
@@ -30,9 +45,19 @@ val sharedModules = module {
     singleOf(::LoginRepositoryImpl).bind<LoginRepository>()
     singleOf(::ResetPasswordDatasourceImpl).bind<ResetPasswordDataSource>()
     singleOf(::ResetPasswordRepositoryImpl).bind<ResetPasswordRepositoryImpl>()
+    singleOf(::MeetingDataSourceImpl).bind<MeetingDataSource>()
+    singleOf(::MeetingsRepositoryImpl).bind<MeetingsRepository>()
+    singleOf(::ProfileDataSourceImpl).bind<ProfileDataSource>()
+    singleOf(::ProfileRepositoryImpl).bind<ProfileRepository>()
+    singleOf(::DashboardDataSourceImpl).bind<DashboardDataSource>()
+    singleOf(::DashboardRepositoryImpl).bind<DashboardRepository>()
 
     factory { AppPreferences(get()) }
     factory { SplashViewModel(get()) }
     factory { LoginViewModel(get()) }
     factory { ResetPasswordViewModel(get()) }
+    factory { MeetingsViewModel(get()) }
+    factory { DetailMeetingViewModel(get()) }
+    factory { ProfileViewModel(get()) }
+    factory { DashboardViewModel(get()) }
 }

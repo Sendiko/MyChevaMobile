@@ -3,7 +3,7 @@ package org.chevalierlab.my.core
 
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -15,12 +15,21 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import org.chevalierlab.my.auth.login.presentation.LoginScreen
 import org.chevalierlab.my.auth.login.presentation.LoginViewModel
 import org.chevalierlab.my.auth.resetpassword.presentation.ResetPasswordScreen
 import org.chevalierlab.my.auth.resetpassword.presentation.ResetPasswordViewModel
-import org.chevalierlab.my.core.navigation.AuthGraph
+import org.chevalierlab.my.core.navigation.*
 import org.chevalierlab.my.core.ui.theme.MyChevaTheme
+import org.chevalierlab.my.dashboard.presentation.DashboardScreen
+import org.chevalierlab.my.dashboard.presentation.DashboardViewModel
+import org.chevalierlab.my.meeting.detail.presentation.DetailMeetingScreen
+import org.chevalierlab.my.meeting.detail.presentation.DetailMeetingViewModel
+import org.chevalierlab.my.meeting.main.presentation.MeetingsScreen
+import org.chevalierlab.my.meeting.main.presentation.MeetingsViewModel
+import org.chevalierlab.my.profile.presentation.ProfileScreen
+import org.chevalierlab.my.profile.presentation.ProfileViewModel
 import org.chevalierlab.my.splashscreen.presentation.SplashScreen
 import org.chevalierlab.my.splashscreen.presentation.SplashViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
@@ -35,7 +44,7 @@ import org.chevalierlab.my.core.navigation.SplashScreen as SplashDestination
 fun App() {
     MyChevaTheme {
         val navController = rememberNavController()
-        SharedTransitionScope {
+        SharedTransitionLayout {
             NavHost(
                 navController = navController,
                 startDestination = AuthGraph,
@@ -85,6 +94,63 @@ fun App() {
                         val viewModel = koinViewModel<ResetPasswordViewModel>()
                         val state by viewModel.state.collectAsStateWithLifecycle()
                         ResetPasswordScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            onNavigateBack = {
+                                navController.navigateUp()
+                            }
+                        )
+                    }
+                }
+                navigation<MainGraph>(
+                    startDestination = DashboardScreen
+                ) {
+                    composable<DashboardScreen> {
+                        val viewModel = koinViewModel<DashboardViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+
+                        DashboardScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            onNavigate = { navController.navigate(it) },
+                            animatedContentScope = this
+                        )
+                    }
+                    composable<ProfileScreen> {
+                        val viewModel = koinViewModel<ProfileViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+                        ProfileScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            onNavigate = {
+                                if (it is SplashDestination) {
+                                    navController.navigate(it) { popUpTo(it) { inclusive = false } }
+                                } else {
+                                    navController.navigate(it)
+                                }
+                            }
+                        )
+                    }
+                    composable<ScheduleScreen> {
+                        val viewModel = koinViewModel<MeetingsViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+                        MeetingsScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            animatedVisibilityScope = this,
+                            onNavigate = {
+                                if (it.isNotBlank()) {
+                                    navController.navigate(DetailSchedule(it))
+                                } else navController.navigateUp()
+                            }
+                        )
+                    }
+                    composable<DetailSchedule> {
+                        val args = it.toRoute<DetailSchedule>()
+                        val viewModel = koinViewModel<DetailMeetingViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+                        DetailMeetingScreen(
+                            meetingId = args.eventId,
                             state = state,
                             onEvent = viewModel::onEvent,
                             onNavigateBack = {

@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.chv
-import org.chevalierlab.my.core.navigation.ResetPasswordScreen as ResetPasswordDestination
+import org.chevalierlab.my.core.navigation.MainGraph
 import org.chevalierlab.my.core.ui.components.CustomPasswordTextField
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.layout.NotificationBox
@@ -31,6 +31,7 @@ import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.chevalierlab.my.core.ui.theme.Primary500
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.chevalierlab.my.core.navigation.ResetPasswordScreen as ResetPasswordDestination
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -50,7 +51,7 @@ fun LoginScreen(
     LaunchedEffect(key1 = state.isSignInSuccessful) {
         if (state.isSignInSuccessful) {
             delay(1000)
-//            onNavigate(MainGraph)
+            onNavigate(MainGraph)
         }
     }
 
