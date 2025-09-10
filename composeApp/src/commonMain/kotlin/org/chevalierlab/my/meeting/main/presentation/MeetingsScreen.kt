@@ -40,19 +40,20 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.chevalierlab.my.meeting.main.presentation.component.MeetingCard
-import org.chevalierlab.my.core.ui.theme.PoppinsFamily
-
 import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.empty
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.TextFieldType
 import org.chevalierlab.my.core.ui.layout.NotificationBox
+import org.chevalierlab.my.core.ui.theme.Neutral200
 import org.chevalierlab.my.core.ui.theme.Neutral50
+import org.chevalierlab.my.core.ui.theme.Neutral900
+import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.chevalierlab.my.core.ui.theme.Primary500
 import org.chevalierlab.my.core.ui.utils.formatDateString
 import org.chevalierlab.my.meeting.main.presentation.component.CalendarSkeleton
+import org.chevalierlab.my.meeting.main.presentation.component.MeetingCard
 import org.jetbrains.compose.resources.painterResource
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
@@ -99,7 +100,13 @@ fun SharedTransitionScope.MeetingsScreen(
                         }
                     },
                     title = { Text(text = "Jadwal", fontFamily = PoppinsFamily()) },
-                    scrollBehavior = scrollBehavior
+                    scrollBehavior = scrollBehavior,
+                    colors = TopAppBarDefaults.largeTopAppBarColors(
+                        scrolledContainerColor = Neutral200,
+                        containerColor = Neutral50,
+                        titleContentColor = Neutral900,
+                        navigationIconContentColor = Neutral900
+                    ),
                 )
             },
             content = { paddingValues ->

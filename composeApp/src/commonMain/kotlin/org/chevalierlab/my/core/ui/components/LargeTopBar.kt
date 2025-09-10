@@ -1,8 +1,6 @@
 package org.chevalierlab.my.core.ui.components
 
-import org.chevalierlab.my.core.navigation.BookmarkScreen
-import org.chevalierlab.my.core.ui.theme.Neutral200
-
+import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -14,6 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
+import org.chevalierlab.my.core.navigation.BookmarkScreen
+import org.chevalierlab.my.core.ui.theme.Neutral200
+import org.chevalierlab.my.core.ui.theme.Neutral50
+import org.chevalierlab.my.core.ui.theme.Neutral900
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -38,7 +40,10 @@ fun LargeTopBar(
         },
         scrollBehavior = scrollBehavior,
         colors = TopAppBarDefaults.largeTopAppBarColors(
-            scrolledContainerColor = Neutral200
+            scrolledContainerColor = Neutral200,
+            containerColor = Neutral50,
+            titleContentColor = Neutral900,
+            navigationIconContentColor = Neutral900
         ),
         navigationIcon = {
             IconButton(onClick = { navigationAction(null) }) {

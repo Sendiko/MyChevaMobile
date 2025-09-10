@@ -18,6 +18,8 @@ import org.chevalierlab.my.dashboard.domain.DashboardRepository
 import org.chevalierlab.my.dashboard.presentation.DashboardViewModel
 import org.chevalierlab.my.meeting.core.data.datasource.MeetingDataSource
 import org.chevalierlab.my.meeting.core.data.datasource.MeetingDataSourceImpl
+import org.chevalierlab.my.meeting.detail.data.DetailMeetingRepositoryImpl
+import org.chevalierlab.my.meeting.detail.domain.DetailMeetingRepository
 import org.chevalierlab.my.meeting.detail.presentation.DetailMeetingViewModel
 import org.chevalierlab.my.meeting.main.data.MeetingsRepositoryImpl
 import org.chevalierlab.my.meeting.main.domain.MeetingsRepository
@@ -47,6 +49,7 @@ val sharedModules = module {
     singleOf(::ResetPasswordRepositoryImpl).bind<ResetPasswordRepositoryImpl>()
     singleOf(::MeetingDataSourceImpl).bind<MeetingDataSource>()
     singleOf(::MeetingsRepositoryImpl).bind<MeetingsRepository>()
+    singleOf(::DetailMeetingRepositoryImpl).bind<DetailMeetingRepository>()
     singleOf(::ProfileDataSourceImpl).bind<ProfileDataSource>()
     singleOf(::ProfileRepositoryImpl).bind<ProfileRepository>()
     singleOf(::DashboardDataSourceImpl).bind<DashboardDataSource>()
