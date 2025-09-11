@@ -17,7 +17,9 @@ datastore = "1.1.7"
 kotlinxSerializationJson = "1.9.0"
 koin = "4.1.1"
 ktor = "3.2.3"
-contentBoxWithNotification = "1.1.1"
+barcodeScanning = "17.3.0"
+camera = "1.4.2"
+accompanist = "0.19.0"
 kotlinxDatetime = "0.7.1"
 coil = "3.3.0"
 
@@ -62,6 +64,12 @@ ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
 
+# CameraX and Barcode Scanning (android only)
+com-google-mlkit-barcode-scanning = { group = "com.google.mlkit", name = "barcode-scanning", version.ref = "barcodeScanning" }
+androidx-camera-camera2 = { group = "androidx.camera", name = "camera-camera2", version.ref = "camera" }
+androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "camera" }
+androidx-camera-view = { group = "androidx.camera", name = "camera-view", version.ref = "camera" }
+com-google-accompanist-permission = { group = "com.google.accompanist", name = "accompanist-permissions", version.ref = "accompanist" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
