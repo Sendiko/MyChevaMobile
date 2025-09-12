@@ -36,6 +36,13 @@ kotlin {
 
             /* Ktor OkHttp */
             implementation(libs.ktor.client.okhttp)
+
+            /* Camera2 + MLkit (for Android) */
+            implementation(libs.camera.camera2)
+            implementation(libs.camera.lifecycle)
+            implementation(libs.camera.view)
+            implementation(libs.accompanist.permission)
+            implementation(libs.mlkit.barcode.scanning)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -72,11 +79,19 @@ kotlin {
             /* Coil */
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor3)
+
+            /* CameraK + QR Scanning (for iOS) */
+            implementation(libs.camerak)
+            implementation(libs.ocr.plugin)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
         iosMain.dependencies {
+            /* CameraK + QR Scanning (for iOS) */
+            implementation(libs.camerak)
+            implementation(libs.ocr.plugin)
+
             /* Ktor Darwin */
             implementation(libs.ktor.client.darwin)
         }
