@@ -16,6 +16,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import org.chevalierlab.my.attendance.presentation.AttendanceScreen
+import org.chevalierlab.my.attendance.presentation.AttendanceViewModel
 import org.chevalierlab.my.auth.login.presentation.LoginScreen
 import org.chevalierlab.my.auth.login.presentation.LoginViewModel
 import org.chevalierlab.my.auth.resetpassword.presentation.ResetPasswordScreen
@@ -156,6 +158,17 @@ fun App() {
                             onNavigateBack = {
                                 navController.navigateUp()
                             }
+                        )
+                    }
+                    composable<AttendanceScreen>() {
+                        val viewModel = koinViewModel<AttendanceViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+
+                        AttendanceScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            onNavigateBack = { navController.navigateUp() },
+                            animatedContentScope = this
                         )
                     }
                 }
