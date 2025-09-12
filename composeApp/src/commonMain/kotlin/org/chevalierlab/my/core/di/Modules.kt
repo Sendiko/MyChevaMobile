@@ -1,5 +1,10 @@
 package org.chevalierlab.my.core.di
 
+import org.chevalierlab.my.attendance.data.datasource.AttendanceDataSource
+import org.chevalierlab.my.attendance.data.datasource.AttendanceDataSourceImpl
+import org.chevalierlab.my.attendance.data.repository.AttendanceRepositoryImpl
+import org.chevalierlab.my.attendance.domain.AttendanceRepository
+import org.chevalierlab.my.attendance.presentation.AttendanceViewModel
 import org.chevalierlab.my.auth.login.data.datasource.LoginDataSource
 import org.chevalierlab.my.auth.login.data.datasource.LoginDataSourceImpl
 import org.chevalierlab.my.auth.login.data.repository.LoginRepositoryImpl
@@ -54,6 +59,8 @@ val sharedModules = module {
     singleOf(::ProfileRepositoryImpl).bind<ProfileRepository>()
     singleOf(::DashboardDataSourceImpl).bind<DashboardDataSource>()
     singleOf(::DashboardRepositoryImpl).bind<DashboardRepository>()
+    singleOf(::AttendanceDataSourceImpl).bind<AttendanceDataSource>()
+    singleOf(::AttendanceRepositoryImpl).bind<AttendanceRepository>()
 
     factory { AppPreferences(get()) }
     factory { SplashViewModel(get()) }
@@ -63,4 +70,5 @@ val sharedModules = module {
     factory { DetailMeetingViewModel(get()) }
     factory { ProfileViewModel(get()) }
     factory { DashboardViewModel(get()) }
+    factory { AttendanceViewModel(get()) }
 }
