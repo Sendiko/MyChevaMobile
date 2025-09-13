@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import org.chevalierlab.my.attendance.domain.AttendanceRepository
@@ -34,7 +35,14 @@ class AttendanceViewModel(
                 event.eventId,
                 event.userId
             )
+
+            is AttendanceEvent.OnFlashClicked -> changeFlashState(event.isFlashOn)
         }
+    }
+
+    private fun changeFlashState(flashOn: Boolean) {
+        println("AttendanceViewModel: flash state: $flashOn")
+        _state.update { it.copy(isFlashOn = flashOn) }
     }
 
     private fun clearState() {

@@ -10,6 +10,7 @@ data class AttendanceState(
     val eventId: String = "",
     val token: String = "",
     val isRequestSuccess: Boolean = false,
-    val isScanning: Boolean = true
+    val isScanning: Boolean = true,
+    val isFlashOn: Boolean = false,
 )
 
