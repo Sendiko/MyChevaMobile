@@ -43,6 +43,7 @@ import com.kashif.qrscannerplugin.rememberQRScannerPlugin
 import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.code_scan_square
+import org.chevalierlab.my.core.ui.components.CenteredAppBar
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.jetbrains.compose.resources.painterResource
@@ -101,26 +102,9 @@ fun SharedTransitionScope.AttendanceScreen(
                     animatedVisibilityScope = animatedContentScope
                 ),
             topBar = {
-                CenterAlignedTopAppBar(
-                    title = {
-                        Text(
-                            text = "Absensi",
-                            fontFamily = PoppinsFamily(),
-                        )
-                    },
-                    navigationIcon = {
-                        IconButton(onClick = onNavigateBack) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                contentDescription = "Back"
-                            )
-                        }
-                    },
-                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                        containerColor = Color.Transparent,
-                        titleContentColor = Color.Black,
-                        navigationIconContentColor = Color.Black
-                    )
+                CenteredAppBar(
+                    title = "Presensi",
+                    onNavigateBack = onNavigateBack
                 )
             },
             containerColor = Color.Transparent

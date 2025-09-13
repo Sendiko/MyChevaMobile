@@ -34,6 +34,11 @@ import org.chevalierlab.my.profile.data.datasource.ProfileDataSourceImpl
 import org.chevalierlab.my.profile.data.repository.ProfileRepositoryImpl
 import org.chevalierlab.my.profile.domain.ProfileRepository
 import org.chevalierlab.my.profile.presentation.ProfileViewModel
+import org.chevalierlab.my.roadmap.data.datasource.RoadMapDataSource
+import org.chevalierlab.my.roadmap.data.datasource.RoadMapDataSourceImpl
+import org.chevalierlab.my.roadmap.data.repository.RoadMapRepositoryImpl
+import org.chevalierlab.my.roadmap.domain.RoadMapRepository
+import org.chevalierlab.my.roadmap.presentation.RoadMapViewModel
 import org.chevalierlab.my.splashscreen.data.SplashRepositoryImpl
 import org.chevalierlab.my.splashscreen.domain.SplashRepository
 import org.chevalierlab.my.splashscreen.presentation.SplashViewModel
@@ -61,6 +66,8 @@ val sharedModules = module {
     singleOf(::DashboardRepositoryImpl).bind<DashboardRepository>()
     singleOf(::AttendanceDataSourceImpl).bind<AttendanceDataSource>()
     singleOf(::AttendanceRepositoryImpl).bind<AttendanceRepository>()
+    singleOf(::RoadMapDataSourceImpl).bind<RoadMapDataSource>()
+    singleOf(::RoadMapRepositoryImpl).bind<RoadMapRepository>()
 
     factory { AppPreferences(get()) }
     factory { SplashViewModel(get()) }
@@ -71,4 +78,5 @@ val sharedModules = module {
     factory { ProfileViewModel(get()) }
     factory { DashboardViewModel(get()) }
     factory { AttendanceViewModel(get()) }
+    factory { RoadMapViewModel(get()) }
 }

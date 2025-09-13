@@ -41,6 +41,7 @@ fun UsernameSheet(
     }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        containerColor = Neutral50
     ) {
         Column(
             modifier = Modifier.padding(16.dp),

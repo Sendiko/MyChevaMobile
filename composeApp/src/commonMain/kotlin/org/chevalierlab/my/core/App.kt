@@ -32,6 +32,8 @@ import org.chevalierlab.my.meeting.main.presentation.MeetingsScreen
 import org.chevalierlab.my.meeting.main.presentation.MeetingsViewModel
 import org.chevalierlab.my.profile.presentation.ProfileScreen
 import org.chevalierlab.my.profile.presentation.ProfileViewModel
+import org.chevalierlab.my.roadmap.presentation.RoadMapScreen
+import org.chevalierlab.my.roadmap.presentation.RoadMapViewModel
 import org.chevalierlab.my.splashscreen.presentation.SplashScreen
 import org.chevalierlab.my.splashscreen.presentation.SplashViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
@@ -169,6 +171,18 @@ fun App() {
                             onEvent = viewModel::onEvent,
                             onNavigateBack = { navController.navigateUp() },
                             animatedContentScope = this
+                        )
+                    }
+                    composable<RoadmapScreen> {
+                        val viewModel = koinViewModel<RoadMapViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+
+                        RoadMapScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            animationVisibility = this,
+                            onNavigateBack = { navController.navigateUp() },
+                            divisionId = it.toRoute<RoadmapScreen>().divisionId,
                         )
                     }
                 }

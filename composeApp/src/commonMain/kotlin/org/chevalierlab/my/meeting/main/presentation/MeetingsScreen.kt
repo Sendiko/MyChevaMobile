@@ -1,13 +1,17 @@
 package org.chevalierlab.my.meeting.main.presentation
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -67,8 +71,10 @@ fun SharedTransitionScope.MeetingsScreen(
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
     LaunchedEffect(key1 = state.token) {
-        if (state.token.isNotBlank())
+        if (state.token.isNotBlank()) {
+            delay(300)
             onEvent(MeetingEvent.OnLoadSchedule(state.token))
+        }
     }
 
     LaunchedEffect(key1 = state.notificationMessage) {
@@ -110,118 +116,126 @@ fun SharedTransitionScope.MeetingsScreen(
                 )
             },
             content = { paddingValues ->
-                LazyColumn(
-                    contentPadding = paddingValues,
-                    modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
-                ) {
-                    item {
-                        CustomTextField(
-                            value = state.searchText,
-                            onValueChange = { onEvent(MeetingEvent.OnSearchTextChanged(it)) },
-                            onClearClick = { onEvent(MeetingEvent.OnClearFilter) },
-                            type = TextFieldType.White,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp),
-                            label = "Cari..",
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = Icons.Rounded.Search,
-                                    contentDescription = "cari"
-                                )
-                            }
-                        )
-                    }
-                    item {
-                        AnimatedVisibility(!state.isLoading && state.meetings.isEmpty()) {
-                            Box(
-                                modifier = Modifier.fillMaxSize(),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Image(
-                                    modifier = Modifier.size(256.dp),
-                                    painter = painterResource(Res.drawable.empty),
-                                    contentDescription = "Konten tidak ditemukan."
-                                )
-                            }
-                        }
-                    }
-                    item {
-                        LazyRow(
-                            contentPadding = PaddingValues(horizontal = 16.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.padding(bottom = 16.dp)
+                AnimatedContent(
+                    targetState = state.meetings.isEmpty() && !state.isLoading,
+                    transitionSpec = { fadeIn().togetherWith(fadeOut()) }
+                ) { isEmpty ->
+                    if (isEmpty) {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
                         ) {
-                            val dates = state.meetings.distinctBy {
-                                it.date
-                            }
-                            item {
-                                (1..5).forEach { _ ->
-                                    AnimatedVisibility(
-                                        visible = state.isLoading && state.meetings.isEmpty(),
-                                        enter = expandHorizontally(),
-                                        exit = shrinkHorizontally()
-                                    ) {
-                                        CalendarSkeleton(modifier = Modifier.padding(end = 16.dp))
-                                    }
-                                }
-                            }
-                            items(dates) {
-                                Surface(
-                                    shape = RoundedCornerShape(8.dp),
-                                    color = Primary500
-                                ) {
-                                    Column(
-                                        modifier = Modifier.padding(8.dp),
-                                        horizontalAlignment = Alignment.CenterHorizontally
-                                    ) {
-                                        Text(
-                                            text = formatDateString(
-                                                it.date.substring(0, 10)
-                                            ).substring(0, 2),
-                                            fontWeight = FontWeight.Bold,
-                                            fontFamily = PoppinsFamily(),
-                                            color = Neutral50
-                                        )
-                                        Text(
-                                            text = formatDateString(
-                                                it.date.substring(0, 10)
-                                            ).substring(2, 6),
-                                            fontWeight = FontWeight.Normal,
-                                            fontFamily = PoppinsFamily(),
-                                            color = Neutral50,
-                                            fontSize = 16.sp
-                                        )
-                                    }
-                                }
-                            }
+                            Image(
+                                modifier = Modifier.size(256.dp),
+                                painter = painterResource(Res.drawable.empty),
+                                contentDescription = "Konten tidak ditemukan."
+                            )
                         }
-                    }
-                    item {
-                        repeat(5) {
-                            AnimatedVisibility(
-                                visible = state.isLoading && state.meetings.isEmpty(),
-                                enter = expandVertically(),
-                                exit = shrinkVertically()
-                            ) {
-                                CalendarSkeleton(
+                    } else {
+                        LazyColumn(
+                            contentPadding = paddingValues,
+                            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
+                        ) {
+                            item {
+                                CustomTextField(
+                                    value = state.searchText,
+                                    onValueChange = { onEvent(MeetingEvent.OnSearchTextChanged(it)) },
+                                    onClearClick = { onEvent(MeetingEvent.OnClearFilter) },
+                                    type = TextFieldType.White,
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
+                                        .padding(horizontal = 16.dp),
+                                    label = "Cari..",
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Search,
+                                            contentDescription = "cari"
+                                        )
+                                    }
                                 )
                             }
+                            item {
+                                LazyRow(
+                                    contentPadding = PaddingValues(horizontal = 16.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    modifier = Modifier.padding(bottom = 16.dp)
+                                ) {
+                                    val dates = state.meetings.distinctBy {
+                                        it.date
+                                    }
+                                    item {
+                                        (1..5).forEach { _ ->
+                                            AnimatedVisibility(
+                                                visible = state.isLoading && state.meetings.isEmpty(),
+                                                enter = expandHorizontally(),
+                                                exit = shrinkHorizontally()
+                                            ) {
+                                                CalendarSkeleton(modifier = Modifier.padding(end = 16.dp))
+                                            }
+                                        }
+                                    }
+                                    items(dates) {
+                                        Surface(
+                                            shape = RoundedCornerShape(8.dp),
+                                            color = Primary500
+                                        ) {
+                                            Column(
+                                                modifier = Modifier.padding(8.dp),
+                                                horizontalAlignment = Alignment.CenterHorizontally
+                                            ) {
+                                                Text(
+                                                    text = formatDateString(
+                                                        it.date.substring(0, 10)
+                                                    ).substring(0, 2),
+                                                    fontWeight = FontWeight.Bold,
+                                                    fontFamily = PoppinsFamily(),
+                                                    color = Neutral50
+                                                )
+                                                Text(
+                                                    text = formatDateString(
+                                                        it.date.substring(0, 10)
+                                                    ).substring(2, 6),
+                                                    fontWeight = FontWeight.Normal,
+                                                    fontFamily = PoppinsFamily(),
+                                                    color = Neutral50,
+                                                    fontSize = 16.sp
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            item {
+                                repeat(5) {
+                                    AnimatedVisibility(
+                                        visible = state.isLoading && state.meetings.isEmpty(),
+                                        enter = expandVertically(),
+                                        exit = shrinkVertically()
+                                    ) {
+                                        CalendarSkeleton(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
+                                        )
+                                    }
+                                }
+                            }
+                            items(state.meetings) { meeting ->
+                                MeetingCard(
+                                    modifier = Modifier.padding(
+                                        start = 16.dp,
+                                        end = 16.dp,
+                                        bottom = 16.dp
+                                    ),
+                                    meeting = meeting,
+                                    onClick = { meetingId ->
+                                        onNavigate(meetingId)
+                                    }
+                                )
+                            }
+
                         }
                     }
-                    items(state.meetings) { meeting ->
-                        MeetingCard(
-                            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                            meeting = meeting,
-                            onClick = { meetingId ->
-                                onNavigate(meetingId)
-                            }
-                        )
-                    }
-
                 }
 
             }
