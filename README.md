@@ -51,6 +51,52 @@ Relevant entry points:
   - KMP bridge: composeApp/src/iosMain/kotlin/org/chevalierlab/my/MainViewController.kt
 - Shared UI root: composeApp/src/commonMain/kotlin/org/chevalierlab/my/core/App.kt
 
+## Architecture: Clean Architecture (per feature)
+This project follows a pragmatic Clean Architecture approach organized per feature inside the shared KMP module. Each feature separates concerns into Presentation, Domain, and Data layers, with dependencies flowing inward only.
+
+- Presentation layer (Compose + ViewModels)
+  - What: UI composables and UI state holders (e.g., ViewModels) that interact with domain abstractions.
+  - Where: composeApp/src/commonMain/kotlin/org/chevalierlab/my/<feature>/presentation
+  - Depends on: Domain (interfaces and models), DI wiring.
+
+- Domain layer (business entities and contracts)
+  - What: Platform-agnostic business models and repository interfaces.
+  - Where: composeApp/src/commonMain/kotlin/org/chevalierlab/my/<feature>/domain
+  - Depends on: Nothing framework-specific; pure Kotlin.
+  - Note: If/when use cases (interactors) are introduced, place them here. Currently, the codebase shows domain models (for example, RoadMap.kt) and repository interfaces per feature.
+
+- Data layer (implementations and external services)
+  - What: Repository implementations, DTOs, mappers, and data sources (network via Ktor, local via DataStore, etc.). Maps DTOs to domain models.
+  - Where: composeApp/src/commonMain/kotlin/org/chevalierlab/my/<feature>/data
+  - Depends on: Ktor, DataStore, and other libraries; implements Domain interfaces.
+
+Dependency direction
+- Presentation -> Domain (interfaces, models)
+- Domain <- Data (Data implements Domain interfaces)
+- Presentation should not depend on Data directly.
+
+Example: Roadmap feature
+- Data DTOs: composeApp/src/commonMain/kotlin/org/chevalierlab/my/roadmap/data/dto
+- Data repository impl: composeApp/src/commonMain/kotlin/org/chevalierlab/my/roadmap/data/repository/RoadMapRepositoryImpl.kt
+- Domain model: composeApp/src/commonMain/kotlin/org/chevalierlab/my/roadmap/domain/models/RoadMap.kt
+- Presentation UI: composeApp/src/commonMain/kotlin/org/chevalierlab/my/roadmap/presentation
+
+Dependency Injection (Koin)
+- Koin modules wire interfaces to implementations and provide ViewModels. See composeApp/src/commonMain/kotlin/org/chevalierlab/my/core/di.
+
+Why Clean Architecture here?
+- Testability: Domain is pure Kotlin and easy to test.
+- Separation of concerns: UI, business rules, and IO are clearly separated.
+- Replaceability: Data sources (e.g., network or local) can change with minimal impact on Presentation.
+
+Adding a new feature (quick guide)
+1. Create feature package at composeApp/src/commonMain/kotlin/org/chevalierlab/my/<newFeature>.
+2. Inside it, add domain/, data/, and presentation/ subpackages.
+3. Define Domain models and repository interfaces.
+4. Implement Data layer (DTOs, repository impls, mappers) and map to Domain models.
+5. Build Presentation (composables, ViewModel) that depends on Domain interfaces only.
+6. Register bindings in Koin modules.
+
 ## Setup
 1. Clone the repository
 2. Open the project in Android Studio or IntelliJ IDEA (KMP support recommended)
