@@ -1,5 +1,10 @@
 package org.chevalierlab.my.core.di
 
+import org.chevalierlab.my.announcement.data.datasource.AnnouncementDataSource
+import org.chevalierlab.my.announcement.data.datasource.AnnouncementDataSourceImpl
+import org.chevalierlab.my.announcement.data.repository.AnnouncementRepositoryImpl
+import org.chevalierlab.my.announcement.domain.AnnouncementRepository
+import org.chevalierlab.my.announcement.presentation.AnnouncementViewModel
 import org.chevalierlab.my.attendance.data.datasource.AttendanceDataSource
 import org.chevalierlab.my.attendance.data.datasource.AttendanceDataSourceImpl
 import org.chevalierlab.my.attendance.data.repository.AttendanceRepositoryImpl
@@ -68,6 +73,8 @@ val sharedModules = module {
     singleOf(::AttendanceRepositoryImpl).bind<AttendanceRepository>()
     singleOf(::RoadMapDataSourceImpl).bind<RoadMapDataSource>()
     singleOf(::RoadMapRepositoryImpl).bind<RoadMapRepository>()
+    singleOf(::AnnouncementDataSourceImpl).bind<AnnouncementDataSource>()
+    singleOf(::AnnouncementRepositoryImpl).bind<AnnouncementRepository>()
 
     factory { AppPreferences(get()) }
     factory { SplashViewModel(get()) }
@@ -79,4 +86,5 @@ val sharedModules = module {
     factory { DashboardViewModel(get()) }
     factory { AttendanceViewModel(get()) }
     factory { RoadMapViewModel(get()) }
+    factory { AnnouncementViewModel(get()) }
 }

@@ -16,6 +16,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import org.chevalierlab.my.announcement.presentation.AnnouncementScreen
+import org.chevalierlab.my.announcement.presentation.AnnouncementViewModel
 import org.chevalierlab.my.attendance.presentation.AttendanceScreen
 import org.chevalierlab.my.attendance.presentation.AttendanceViewModel
 import org.chevalierlab.my.auth.login.presentation.LoginScreen
@@ -183,6 +185,21 @@ fun App() {
                             animationVisibility = this,
                             onNavigateBack = { navController.navigateUp() },
                             divisionId = it.toRoute<RoadmapScreen>().divisionId,
+                        )
+                    }
+                    composable<AnnouncementScreen>() {
+                        val viewModel = koinViewModel<AnnouncementViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+
+                        AnnouncementScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            onNavigate = { destination ->
+                                if (destination == null) {
+                                    navController.navigateUp()
+                                } else navController.navigate(destination)
+                            },
+                            animatedContentScope = this
                         )
                     }
                 }

@@ -1,5 +1,6 @@
 package org.chevalierlab.my.core.ui.components
 
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -19,7 +20,8 @@ import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 fun CenteredAppBar(
     title: String,
     scrollBehavior: TopAppBarScrollBehavior? = null,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    actions: @Composable (RowScope.() -> Unit) = {}
 ) {
     CenterAlignedTopAppBar(
         title = { Text(text = title, fontFamily = PoppinsFamily()) },
@@ -36,6 +38,7 @@ fun CenteredAppBar(
             containerColor = Neutral50,
             titleContentColor = Neutral900,
             navigationIconContentColor = Neutral900
-        )
+        ),
+        actions = actions
     )
 }
