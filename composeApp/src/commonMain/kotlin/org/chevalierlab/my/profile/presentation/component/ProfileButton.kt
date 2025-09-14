@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.chevalierlab.my.core.navigation.EditPasswordScreen
 import org.chevalierlab.my.core.navigation.EditUsernameScreen
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.chevalierlab.my.core.ui.theme.Primary500
 
@@ -34,11 +35,10 @@ fun ProfileButtons(
             shape = RoundedCornerShape(8.dp),
             border = BorderStroke(width = 1.dp, color = Primary500)
         ) {
-            Text(
+            PoppinsText(
                 text = "Ubah username",
                 fontSize = 14.sp,
-                fontFamily = PoppinsFamily()
-            )
+             )
         }
         Spacer(modifier = Modifier.width(16.dp))
         OutlinedButton(
@@ -50,11 +50,10 @@ fun ProfileButtons(
             shape = RoundedCornerShape(8.dp),
             border = BorderStroke(width = 1.dp, color = Primary500)
         ) {
-            Text(
+            PoppinsText(
                 text = "Ubah password",
                 fontSize = 14.sp,
-                fontFamily = PoppinsFamily(),
-            )
+             )
         }
     }
 }

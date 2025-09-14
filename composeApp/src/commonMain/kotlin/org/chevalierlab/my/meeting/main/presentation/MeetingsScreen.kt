@@ -47,7 +47,9 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.empty
+import org.chevalierlab.my.core.ui.components.CenteredAppBar
 import org.chevalierlab.my.core.ui.components.CustomTextField
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.components.TextFieldType
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.Neutral200
@@ -96,23 +98,10 @@ fun SharedTransitionScope.MeetingsScreen(
                     animatedVisibilityScope = animatedVisibilityScope
                 ),
             topBar = {
-                CenterAlignedTopAppBar(
-                    navigationIcon = {
-                        IconButton(onClick = { onNavigate("") }) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                contentDescription = "back"
-                            )
-                        }
-                    },
-                    title = { Text(text = "Jadwal", fontFamily = PoppinsFamily()) },
+                CenteredAppBar(
+                    title = "Jadwal",
                     scrollBehavior = scrollBehavior,
-                    colors = TopAppBarDefaults.largeTopAppBarColors(
-                        scrolledContainerColor = Neutral200,
-                        containerColor = Neutral50,
-                        titleContentColor = Neutral900,
-                        navigationIconContentColor = Neutral900
-                    ),
+                    onNavigateBack = { onNavigate("") },
                 )
             },
             content = { paddingValues ->
@@ -191,13 +180,12 @@ fun SharedTransitionScope.MeetingsScreen(
                                                     fontFamily = PoppinsFamily(),
                                                     color = Neutral50
                                                 )
-                                                Text(
+                                                PoppinsText(
                                                     text = formatDateString(
                                                         it.date.substring(0, 10)
                                                     ).substring(2, 6),
                                                     fontWeight = FontWeight.Normal,
-                                                    fontFamily = PoppinsFamily(),
-                                                    color = Neutral50,
+                                                     color = Neutral50,
                                                     fontSize = 16.sp
                                                 )
                                             }

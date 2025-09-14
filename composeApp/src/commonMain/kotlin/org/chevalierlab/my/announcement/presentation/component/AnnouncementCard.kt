@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import org.chevalierlab.my.announcement.presentation.AnnouncementUi
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.Neutral50
 import org.chevalierlab.my.core.ui.theme.Neutral900
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
@@ -58,23 +59,20 @@ fun AnnouncementCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Column {
-                    Text(
+                    PoppinsText(
                         text = announcement.username,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = PoppinsFamily()
                     )
-                    Text(
+                    PoppinsText(
                         text = timeAgo(announcement.time),
                         color = androidx.compose.ui.graphics.Color.Gray,
-                        fontFamily = PoppinsFamily()
                     )
                 }
             }
-            Text(
+            PoppinsText(
                 text = announcement.content,
                 modifier = Modifier.fillMaxWidth(),
-                fontFamily = PoppinsFamily()
             )
             IconButton(onClick = { onAddBookMark() }) {
                 Icon(

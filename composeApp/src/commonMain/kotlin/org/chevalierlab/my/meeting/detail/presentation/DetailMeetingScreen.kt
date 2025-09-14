@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.chevalierlab.my.core.ui.components.LargeTopBar
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.Neutral900
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
@@ -151,16 +152,14 @@ fun DescriptionSection(
     description: String,
 ) {
     Column {
-        Text(
+        PoppinsText(
             text = "Tentang",
             fontWeight = FontWeight.Bold,
-            fontFamily = PoppinsFamily()
-        )
-        Text(
+         )
+        PoppinsText(
             text = description,
             fontSize = 16.sp,
-            fontFamily = PoppinsFamily()
-        )
+         )
     }
 }
 
@@ -171,16 +170,14 @@ fun DetailSection(
 ) {
     val uriHandler = LocalUriHandler.current
     Column {
-        Text(
+        PoppinsText(
             text = "Detail lainnya",
             fontWeight = FontWeight.Bold,
-            fontFamily = PoppinsFamily()
-        )
-        Text(
+         )
+        PoppinsText(
             text = details,
             fontSize = 16.sp,
-            fontFamily = PoppinsFamily(),
-            modifier = Modifier.clickable {
+             modifier = Modifier.clickable {
                 if (type == "online" && isValidUrl(details))
                     uriHandler.openUri(details)
             }
@@ -201,18 +198,16 @@ fun LocationSection(
         Column(
             modifier = Modifier.padding(8.dp)
         ) {
-            Text(
+            PoppinsText(
                 text = "Pelaksanaan",
                 fontSize = 14.sp,
-                fontFamily = PoppinsFamily(),
-                color = Neutral900,
+                 color = Neutral900,
                 fontWeight = FontWeight.SemiBold
             )
-            Text(
+            PoppinsText(
                 text = type,
                 fontSize = 14.sp,
-                fontFamily = PoppinsFamily(),
-                color = Neutral900
+                 color = Neutral900
             )
         }
     }
@@ -231,18 +226,16 @@ fun DateSection(
         Column(
             modifier = Modifier.padding(8.dp)
         ) {
-            Text(
+            PoppinsText(
                 text = "Hari/Tanggal",
                 fontSize = 14.sp,
-                fontFamily = PoppinsFamily(),
-                color = Neutral900,
+                 color = Neutral900,
                 fontWeight = FontWeight.SemiBold
             )
-            Text(
+            PoppinsText(
                 text = formatDateString(date),
                 fontSize = 14.sp,
-                fontFamily = PoppinsFamily(),
-                color = Neutral900
+                 color = Neutral900
             )
         }
     }
@@ -261,18 +254,16 @@ fun TimeSection(
         Column(
             modifier = Modifier.padding(8.dp)
         ) {
-            Text(
+            PoppinsText(
                 text = "Waktu",
                 fontSize = 14.sp,
-                fontFamily = PoppinsFamily(),
-                color = Neutral900,
+                 color = Neutral900,
                 fontWeight = FontWeight.SemiBold
             )
-            Text(
+            PoppinsText(
                 text = time,
                 fontSize = 14.sp,
-                fontFamily = PoppinsFamily(),
-                color = Neutral900
+                 color = Neutral900
             )
         }
     }

@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.chevalierlab.my.core.ui.components.CustomTextField
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.Neutral50
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.chevalierlab.my.core.ui.theme.Primary500
@@ -47,10 +48,9 @@ fun UsernameSheet(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text(
+            PoppinsText(
                 text = "Ubah username",
-                fontFamily = PoppinsFamily(),
-                fontSize = 18.sp
+                 fontSize = 18.sp
             )
             CustomTextField(
                 modifier = Modifier.fillMaxWidth(),
@@ -75,14 +75,13 @@ fun UsernameSheet(
                 shape = RoundedCornerShape(8.dp),
                 enabled = !isLoading
             ) {
-                Text(
+                PoppinsText(
                     text = when {
                         isLoading -> "Loading.."
                         isSuccess -> "Username berhasil diubah."
                         else -> "Ubah"
                     },
-                    fontFamily = PoppinsFamily()
-                )
+                 )
             }
         }
     }

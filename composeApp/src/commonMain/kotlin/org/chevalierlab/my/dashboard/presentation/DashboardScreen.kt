@@ -25,6 +25,7 @@ import kotlinx.datetime.toLocalDateTime
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.chevalier_logo
 import org.chevalierlab.my.core.navigation.*
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.*
 import org.chevalierlab.my.dashboard.presentation.components.EmptyMeetingCard
@@ -97,10 +98,10 @@ fun SharedTransitionScope.DashboardScreen(
                                 modifier = Modifier
                                     .size(36.dp)
                             )
-                            Text(
+                            PoppinsText(
                                 text = "MyCheva",
-                                fontFamily = PoppinsFamily(),
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                color = Neutral50
                             )
                         }
                     },
@@ -191,10 +192,9 @@ fun SharedTransitionScope.DashboardScreen(
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         item {
-                            Text(
+                            PoppinsText(
                                 text = "Acara minggu ini",
                                 fontWeight = FontWeight.Bold,
-                                fontFamily = PoppinsFamily()
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             AnimatedContent(
@@ -231,10 +231,9 @@ fun SharedTransitionScope.DashboardScreen(
                             }
                         }
                         item {
-                            Text(
+                            PoppinsText(
                                 text = "Menu",
                                 fontWeight = FontWeight.Bold,
-                                fontFamily = PoppinsFamily()
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Row(

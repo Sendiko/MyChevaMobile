@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.Info
 import org.chevalierlab.my.core.ui.theme.Neutral50
 import org.chevalierlab.my.core.ui.theme.Neutral900
@@ -51,20 +52,18 @@ fun MeetingCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
+                PoppinsText(
                     text = meeting.name,
-                    fontFamily = PoppinsFamily(),
-                    fontSize = 18.sp,
+                     fontSize = 18.sp,
                     modifier = Modifier.weight(1f)
                 )
                 Surface(
                     color = Info,
                     shape = RoundedCornerShape(8.dp)
                 ) {
-                    Text(
+                    PoppinsText(
                         text = meeting.type.uppercase(),
-                        fontFamily = PoppinsFamily(),
-                        fontSize = 12.sp,
+                         fontSize = 12.sp,
                         modifier = Modifier
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                         color = Neutral50
@@ -80,14 +79,13 @@ fun MeetingCard(
                     imageVector = Icons.Rounded.CalendarToday,
                     contentDescription = "event"
                 )
-                Text(
+                PoppinsText(
                     text = "${
                         formatDateString(
                             meeting.date.take(10)
                         )
                     }, ${meeting.time.take(5)}",
-                    fontFamily = PoppinsFamily()
-                )
+                 )
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),

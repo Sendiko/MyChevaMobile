@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.Neutral300
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.jetbrains.compose.ui.tooling.preview.Preview
@@ -37,11 +38,10 @@ fun EmptyMeetingCard(modifier: Modifier = Modifier) {
                 modifier = Modifier.size(48.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
-            Text(
+            PoppinsText(
                 text = "Tidak ada pertemuan",
                 fontSize = 16.sp,
-                fontFamily = PoppinsFamily()
-            )
+             )
         }
     }
 }

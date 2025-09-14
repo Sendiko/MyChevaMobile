@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.Neutral900
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.chevalierlab.my.core.ui.theme.Primary300
@@ -34,16 +35,14 @@ fun RoadMapCard(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text(
+            PoppinsText(
                 text = roadmap.title,
-                fontFamily = PoppinsFamily(),
-                fontWeight = FontWeight.Bold,
+                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp
             )
-            Text(
+            PoppinsText(
                 text = roadmap.desc,
-                fontFamily = PoppinsFamily(),
-            )
+             )
         }
     }
 }

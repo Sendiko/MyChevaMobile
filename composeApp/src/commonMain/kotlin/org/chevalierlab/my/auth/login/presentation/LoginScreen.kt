@@ -26,6 +26,7 @@ import mychevamobile.composeapp.generated.resources.chv
 import org.chevalierlab.my.core.navigation.MainGraph
 import org.chevalierlab.my.core.ui.components.CustomPasswordTextField
 import org.chevalierlab.my.core.ui.components.CustomTextField
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.chevalierlab.my.core.ui.theme.Primary500
@@ -79,18 +80,16 @@ fun LoginScreen(
                     Column(
                         modifier = Modifier.padding(bottom = 16.dp)
                     ) {
-                        Text(
+                        PoppinsText(
                             text = "Login",
                             fontSize = 24.sp,
                             modifier = Modifier.fillMaxWidth(),
-                            fontFamily = PoppinsFamily(),
                             fontWeight = Bold
                         )
-                        Text(
+                        PoppinsText(
                             text = "Silahkan login dengan username dan password",
                             fontSize = 16.sp,
                             modifier = Modifier.fillMaxWidth(),
-                            fontFamily = PoppinsFamily(),
                         )
                     }
                     CustomTextField(
@@ -135,7 +134,7 @@ fun LoginScreen(
                             )
                         },
                     )
-                    Text(
+                    PoppinsText(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable {
@@ -144,7 +143,6 @@ fun LoginScreen(
                         fontSize = 14.sp,
                         text = "Lupa Password?",
                         textAlign = TextAlign.End,
-                        fontFamily = PoppinsFamily(),
                         textDecoration = TextDecoration.Underline,
                     )
                     Button(
@@ -156,11 +154,10 @@ fun LoginScreen(
                             .padding(vertical = 16.dp),
                         onClick = { onEvent(LoginEvent.OnLogin) },
                         content = {
-                            Text(
+                            PoppinsText(
                                 text = "Login",
                                 fontSize = 16.sp,
                                 fontWeight = Bold,
-                                fontFamily = PoppinsFamily()
                             )
                         },
                         shape = RoundedCornerShape(8.dp),

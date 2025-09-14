@@ -19,6 +19,7 @@ import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.chv
 import org.chevalierlab.my.core.ui.components.CustomTextField
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.chevalierlab.my.core.ui.theme.Primary500
@@ -68,19 +69,17 @@ fun ResetPasswordScreen(
             Column(
                 modifier = Modifier.padding(horizontal = 16.dp)
             ) {
-                Text(
+                PoppinsText(
                     text = "Reset Password",
                     fontSize = 24.sp,
                     modifier = Modifier.fillMaxWidth(),
-                    fontFamily = PoppinsFamily(),
-                    fontWeight = Bold
+                     fontWeight = Bold
                 )
-                Text(
+                PoppinsText(
                     text = "Gunakan email anda untuk reset password",
                     fontSize = 16.sp,
                     modifier = Modifier.fillMaxWidth(),
-                    fontFamily = PoppinsFamily(),
-                )
+                 )
             }
             CustomTextField(
                 label = "Masukkan email anda",
@@ -117,12 +116,11 @@ fun ResetPasswordScreen(
                     .padding(horizontal = 16.dp),
                 onClick = onNavigateBack,
                 content = {
-                    Text(
+                    PoppinsText(
                         text = "Kembali ke halaman login",
                         fontWeight = FontWeight.Normal,
                         textAlign = TextAlign.Center,
-                        fontFamily = PoppinsFamily(),
-                        color = Primary950
+                         color = Primary950
                     )
                 },
             )

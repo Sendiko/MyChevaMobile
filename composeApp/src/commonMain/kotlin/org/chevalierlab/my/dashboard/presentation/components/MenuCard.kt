@@ -13,6 +13,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.Neutral50
 import org.chevalierlab.my.core.ui.theme.Neutral900
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
@@ -43,10 +44,9 @@ fun MenuCard(
                 contentDescription = label,
                 modifier = Modifier.size(48.dp)
             )
-            Text(
+            PoppinsText(
                 text = label,
-                fontFamily = PoppinsFamily(),
-                fontSize = 16.sp
+                 fontSize = 16.sp
             )
         }
     }

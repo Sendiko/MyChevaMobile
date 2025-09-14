@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.datetime.*
 import kotlinx.datetime.LocalDate
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
@@ -40,12 +41,11 @@ fun Calendar(paddingValues: PaddingValues) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
+        PoppinsText(
             text = monthName,
             fontSize = 32.sp,
             fontWeight = FontWeight.Bold,
-            fontFamily = PoppinsFamily()
-        )
+         )
         Spacer(modifier = Modifier.height(16.dp))
 
         Row(
@@ -56,13 +56,12 @@ fun Calendar(paddingValues: PaddingValues) {
         ) {
             weekDays.forEach { date ->
                 val dayShortName = date.dayOfWeek.name.take(3)
-                Text(
+                PoppinsText(
                     text = dayShortName,
                     fontSize = 16.sp,
                     modifier = Modifier.weight(1f),
                     textAlign = TextAlign.Center,
-                    fontFamily = PoppinsFamily()
-                )
+                 )
             }
         }
 
@@ -79,13 +78,12 @@ fun Calendar(paddingValues: PaddingValues) {
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     val isToday = date == today
-                    Text(
+                    PoppinsText(
                         text = "${date.day}",
                         fontSize = 16.sp,
                         fontWeight = if (isToday) FontWeight.Bold else FontWeight.Normal,
                         color = if (isToday) Color.Blue else Color.Black,
-                        fontFamily = PoppinsFamily()
-                    )
+                     )
                     Spacer(
                         modifier = Modifier
                             .height(2.dp)

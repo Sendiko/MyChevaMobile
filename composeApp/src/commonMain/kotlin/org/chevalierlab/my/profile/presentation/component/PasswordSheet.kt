@@ -15,7 +15,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.chevalierlab.my.core.ui.components.CustomPasswordTextField
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.Error
 import org.chevalierlab.my.core.ui.theme.Neutral50
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
@@ -60,19 +60,17 @@ fun PasswordSheet(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text(
+            PoppinsText(
                 text = "Ubah password",
-                fontFamily = PoppinsFamily(),
                 fontSize = 18.sp
             )
             AnimatedVisibility(visible = isError) {
                 Card(
                     colors = CardDefaults.cardColors(containerColor = Error, contentColor = Neutral50)
                 ) {
-                    Text(
+                    PoppinsText(
                         text = "Password salah, mohon ulangi.",
-                        fontFamily = PoppinsFamily(),
-                        modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
+                         modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
                         fontSize = 12.sp
                     )
                 }
@@ -115,14 +113,13 @@ fun PasswordSheet(
                 shape = RoundedCornerShape(8.dp),
                 enabled = !isLoading
             ) {
-                Text(
+                PoppinsText(
                     text = when {
                         isLoading -> "Loading.."
                         isSuccess -> "Password berhasil diubah."
                         else -> "Ubah"
                     },
-                    fontFamily = PoppinsFamily()
-                )
+                 )
             }
         }
     }

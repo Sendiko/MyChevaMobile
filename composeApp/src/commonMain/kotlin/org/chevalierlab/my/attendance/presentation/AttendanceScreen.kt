@@ -44,6 +44,7 @@ import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.code_scan_square
 import org.chevalierlab.my.core.ui.components.CenteredAppBar
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.jetbrains.compose.resources.painterResource
@@ -138,9 +139,8 @@ fun SharedTransitionScope.AttendanceScreen(
                         .CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    Text(
+                    PoppinsText(
                         text = "Silakan scan kode QR untuk absensi",
-                        fontFamily = PoppinsFamily(),
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Image(

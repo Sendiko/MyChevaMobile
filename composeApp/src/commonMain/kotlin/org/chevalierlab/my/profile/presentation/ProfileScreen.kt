@@ -27,6 +27,7 @@ import org.chevalierlab.my.core.navigation.DashboardScreen
 import org.chevalierlab.my.core.navigation.EditPasswordScreen
 import org.chevalierlab.my.core.navigation.EditUsernameScreen
 import org.chevalierlab.my.core.navigation.SplashScreen
+import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.*
 import org.chevalierlab.my.profile.presentation.component.UsernameSheet
@@ -115,7 +116,7 @@ fun ProfileScreen(
                                     contentColor = Neutral50
                                 )
                             ) {
-                                Text(text = "Logout", fontFamily = PoppinsFamily())
+                                PoppinsText(text = "Logout", color = Neutral50)
                             }
                         }
                     )
