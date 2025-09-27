@@ -1,4 +1,4 @@
-package com.mycheva.app.forum.replies.presentation
+package org.chevalierlab.my.forum.replies.presentation
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -25,9 +25,6 @@ import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.components.TextFieldType
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.forum.main.presentation.ForumUi
-import org.chevalierlab.my.forum.replies.presentation.RepliesEvent
-import org.chevalierlab.my.forum.replies.presentation.RepliesState
-import org.chevalierlab.my.forum.replies.presentation.RepliesUi
 import org.chevalierlab.my.forum.replies.presentation.component.PostCard
 import org.chevalierlab.my.forum.replies.presentation.component.RepliesCard
 
