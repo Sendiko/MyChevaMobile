@@ -26,6 +26,8 @@ import org.chevalierlab.my.dashboard.data.datasource.DashboardDataSourceImpl
 import org.chevalierlab.my.dashboard.data.repository.DashboardRepositoryImpl
 import org.chevalierlab.my.dashboard.domain.DashboardRepository
 import org.chevalierlab.my.dashboard.presentation.DashboardViewModel
+import org.chevalierlab.my.forum.core.data.datasource.ForumDataSource
+import org.chevalierlab.my.forum.core.data.datasource.ForumDataSourceImpl
 import org.chevalierlab.my.meeting.core.data.datasource.MeetingDataSource
 import org.chevalierlab.my.meeting.core.data.datasource.MeetingDataSourceImpl
 import org.chevalierlab.my.meeting.detail.data.DetailMeetingRepositoryImpl
@@ -50,6 +52,7 @@ import org.chevalierlab.my.splashscreen.presentation.SplashViewModel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
+import org.koin.dsl.binds
 import org.koin.dsl.module
 
 expect val platformModules: Module
@@ -75,6 +78,7 @@ val sharedModules = module {
     singleOf(::RoadMapRepositoryImpl).bind<RoadMapRepository>()
     singleOf(::AnnouncementDataSourceImpl).bind<AnnouncementDataSource>()
     singleOf(::AnnouncementRepositoryImpl).bind<AnnouncementRepository>()
+    singleOf(::ForumDataSourceImpl).bind<ForumDataSource>()
 
     factory { AppPreferences(get()) }
     factory { SplashViewModel(get()) }
