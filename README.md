@@ -56,18 +56,18 @@ This project follows a pragmatic Clean Architecture approach organized per featu
 
 - Presentation layer (Compose + ViewModels)
   - What: UI composables and UI state holders (e.g., ViewModels) that interact with domain abstractions.
-  - Where: composeApp/src/commonMain/kotlin/org/chevalierlab/my/<feature>/presentation
+  - Where: composeApp/src/commonMain/kotlin/org/chevalierlab/my/{feature}/presentation
   - Depends on: Domain (interfaces and models), DI wiring.
 
 - Domain layer (business entities and contracts)
   - What: Platform-agnostic business models and repository interfaces.
-  - Where: composeApp/src/commonMain/kotlin/org/chevalierlab/my/<feature>/domain
+  - Where: composeApp/src/commonMain/kotlin/org/chevalierlab/my/{feature}/domain
   - Depends on: Nothing framework-specific; pure Kotlin.
   - Note: If/when use cases (interactors) are introduced, place them here. Currently, the codebase shows domain models (for example, RoadMap.kt) and repository interfaces per feature.
 
 - Data layer (implementations and external services)
   - What: Repository implementations, DTOs, mappers, and data sources (network via Ktor, local via DataStore, etc.). Maps DTOs to domain models.
-  - Where: composeApp/src/commonMain/kotlin/org/chevalierlab/my/<feature>/data
+  - Where: composeApp/src/commonMain/kotlin/org/chevalierlab/my/{feature}/data
   - Depends on: Ktor, DataStore, and other libraries; implements Domain interfaces.
 
 Dependency direction
