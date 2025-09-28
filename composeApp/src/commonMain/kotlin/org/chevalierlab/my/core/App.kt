@@ -28,6 +28,12 @@ import org.chevalierlab.my.core.navigation.*
 import org.chevalierlab.my.core.ui.theme.MyChevaTheme
 import org.chevalierlab.my.dashboard.presentation.DashboardScreen
 import org.chevalierlab.my.dashboard.presentation.DashboardViewModel
+import org.chevalierlab.my.forum.add.presentation.AddPostForumViewModel
+import org.chevalierlab.my.forum.add.presentation.AddPostScreen
+import org.chevalierlab.my.forum.main.presentation.ForumScreen
+import org.chevalierlab.my.forum.main.presentation.ForumViewModel
+import org.chevalierlab.my.forum.replies.presentation.RepliesScreen
+import org.chevalierlab.my.forum.replies.presentation.RepliesViewModel
 import org.chevalierlab.my.meeting.detail.presentation.DetailMeetingScreen
 import org.chevalierlab.my.meeting.detail.presentation.DetailMeetingViewModel
 import org.chevalierlab.my.meeting.main.presentation.MeetingsScreen
@@ -200,6 +206,42 @@ fun App() {
                                 } else navController.navigate(destination)
                             },
                             animatedContentScope = this
+                        )
+                    }
+                    composable<ForumScreen>() {
+                        val viewModel = koinViewModel<ForumViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+
+                        ForumScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            onNavigate = { destination ->
+                                if (destination == null) {
+                                    navController.navigateUp()
+                                } else {
+                                    navController.navigate(destination)
+                                }
+                            },
+                            animatedContentScope = this
+                        )
+                    }
+                    composable<PostScreen> {
+                        val viewModel = koinViewModel<AddPostForumViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+                        AddPostScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            onNavigateBack = { navController.navigateUp() }
+                        )
+                    }
+                    composable<RepliesScreen> {
+                        val viewModel = koinViewModel<RepliesViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+                        RepliesScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            onNavigateBack = { navController.navigateUp() },
+                            forumId = it.toRoute<RepliesScreen>().forumId,
                         )
                     }
                 }
