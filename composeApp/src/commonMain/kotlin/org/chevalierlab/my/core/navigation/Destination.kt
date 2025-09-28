@@ -57,13 +57,13 @@ data object BookmarkScreen
 data object ForumScreen
 
 @Serializable
-data class CommentScreen(
+data class RepliesScreen(
     val forumId: String,
 )
 
 @Serializable
 data class PostScreen(
-    val imageUrl: String
+val imageUrl: String
 )
 
 @Serializable

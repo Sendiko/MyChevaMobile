@@ -18,13 +18,13 @@ fun RoleChip(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(100.dp),
         color = Primary500
     ) {
         PoppinsText(
             text = role,
-            modifier = Modifier.padding(8.dp, 4.dp),
-            fontSize = 14.sp,
+            modifier = Modifier.padding(6.dp, 2.dp),
+            fontSize = 12.sp,
             color = Neutral100
         )
     }

@@ -20,9 +20,10 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.empty
-import org.chevalierlab.my.core.navigation.CommentScreen
+import org.chevalierlab.my.core.navigation.RepliesScreen
 import org.chevalierlab.my.core.navigation.PostScreen
 import org.chevalierlab.my.core.ui.components.CardSkeleton
+import org.chevalierlab.my.core.ui.components.CenteredAppBar
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.TextFieldType
 import org.chevalierlab.my.core.ui.layout.NotificationBox
@@ -68,22 +69,10 @@ fun SharedTransitionScope.ForumScreen(
                     animatedVisibilityScope = animatedContentScope
                 ),
             topBar = {
-                CenterAlignedTopAppBar(
-                    title = {
-                        Text(
-                            text = "Forum",
-                            fontFamily = PoppinsFamily()
-                        )
-                    },
+                CenteredAppBar(
                     scrollBehavior = scrollBehavior,
-                    navigationIcon = {
-                        IconButton(onClick = { onNavigate(null) }) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                contentDescription = "back"
-                            )
-                        }
-                    }
+                    title = "Forum",
+                    onNavigateBack = { onNavigate(null) },
                 )
             },
             floatingActionButton = {
@@ -162,7 +151,7 @@ fun SharedTransitionScope.ForumScreen(
                             forum = ForumUi.fromDomain(post),
                             modifier = Modifier.padding(bottom = 16.dp),
                             onNavigate = {
-                                onNavigate(CommentScreen(forumId = it))
+                                onNavigate(RepliesScreen(forumId = it))
                             }
                         )
                     }

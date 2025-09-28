@@ -120,7 +120,7 @@ fun ResetPasswordScreen(
                         text = "Kembali ke halaman login",
                         fontWeight = FontWeight.Normal,
                         textAlign = TextAlign.Center,
-                         color = Primary950
+                        color = Primary950
                     )
                 },
             )

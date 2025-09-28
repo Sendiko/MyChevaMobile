@@ -60,7 +60,7 @@ fun CustomTextField(
         textStyle = TextStyle(fontFamily = PoppinsFamily()),
         shape = RoundedCornerShape(8.dp),
         supportingText = {
-            Text(text = supportingText, fontFamily = PoppinsFamily())
+            Text(text = supportingText, fontFamily = PoppinsFamily(), color = contentColor)
         },
         colors = OutlinedTextFieldDefaults.colors(
             unfocusedContainerColor = containerColor,
@@ -183,7 +183,7 @@ fun CustomPasswordTextField(
             }
         },
         placeholder = {
-            Text(text = label, fontFamily = PoppinsFamily())
+            Text(text = label, fontFamily = PoppinsFamily(), color = contentColor)
         },
         visualTransformation = if (isVisible) VisualTransformation.None else PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(

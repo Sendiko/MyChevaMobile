@@ -1,19 +1,8 @@
 package org.chevalierlab.my.core.ui.layout.library
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.*
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,10 +10,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.chevalierlab.my.core.ui.theme.Error
+import org.chevalierlab.my.core.ui.theme.Info
+import org.chevalierlab.my.core.ui.theme.Neutral50
+import org.chevalierlab.my.core.ui.theme.Neutral900
+import org.chevalierlab.my.core.ui.theme.Success
 
 /**
  * Sendiko's custom notification composables!.
@@ -58,7 +51,7 @@ fun ContentBoxWithNotification(
     contentErrorColor: Color = MaterialTheme.colorScheme.onErrorContainer,
     loadingContainerColor: Color = MaterialTheme.colorScheme.tertiaryContainer,
     loadingContentColor: Color = MaterialTheme.colorScheme.onTertiaryContainer,
-    textStyle: TextStyle = TextStyle()
+    textStyle: TextStyle = TextStyle(),
 ) {
     Box {
         content()
@@ -66,17 +59,14 @@ fun ContentBoxWithNotification(
             message = message,
             isVisible = message.isNotBlank() && !isLoading,
             isErrorNotification = isErrorNotification,
+            textStyle = textStyle,
             errorContainerColor = errorContainerColor,
+            contentErrorColor = contentErrorColor,
             containerColor = containerColor,
             contentColor = contentColor,
-            contentErrorColor = contentErrorColor,
-            textStyle = textStyle
         )
         LoadingIndicator(
             isLoading = isLoading,
-            containerColor = loadingContainerColor,
-            contentColor = loadingContentColor,
-            textStyle = textStyle
         )
     }
 }
@@ -101,7 +91,6 @@ fun Notification(
     contentErrorColor: Color = MaterialTheme.colorScheme.onErrorContainer,
     textStyle: TextStyle = TextStyle()
 ) {
-    val density = LocalDensity.current
     val statusBarHeight: Dp = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     AnimatedVisibility(
         visible = isVisible,
@@ -134,36 +123,23 @@ fun Notification(
 @Composable
 fun LoadingIndicator(
     isLoading: Boolean,
-    containerColor: Color = MaterialTheme.colorScheme.tertiaryContainer,
-    contentColor: Color = MaterialTheme.colorScheme.onTertiaryContainer,
-    textStyle: TextStyle = TextStyle()
 ) {
     AnimatedVisibility(
         visible = isLoading,
-        enter = expandVertically(),
-        exit = shrinkVertically()
+        enter = fadeIn(),
+        exit = fadeOut()
     ) {
         Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .background(containerColor),
+                .fillMaxSize()
+                .background(Neutral900.copy(alpha = 0.5f)),
+            contentAlignment = Alignment.Center,
             content = {
-                Row(
-                    modifier = Modifier.padding(top = 28.dp + 8.dp, end = 8.dp, start = 8.dp, bottom = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "Loading",
-                        color = contentColor,
-                        style = textStyle
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(24.dp),
-                        strokeWidth = 1.dp,
-                        color = contentColor
-                    )
-                }
+                CircularProgressIndicator(
+                    modifier = Modifier.size(48.dp),
+                    strokeWidth = 2.dp,
+                    color = Info
+                )
             }
         )
     }

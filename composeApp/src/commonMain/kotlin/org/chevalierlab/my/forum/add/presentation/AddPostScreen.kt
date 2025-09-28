@@ -22,6 +22,9 @@ import org.chevalierlab.my.core.ui.components.LargeTopBar
 import org.chevalierlab.my.core.ui.components.PlainTextField
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.layout.NotificationBox
+import org.chevalierlab.my.core.ui.theme.Neutral300
+import org.chevalierlab.my.core.ui.theme.Neutral50
+import org.chevalierlab.my.core.ui.theme.Neutral700
 import org.chevalierlab.my.core.ui.theme.Primary500
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -91,7 +94,9 @@ fun AddPostScreen(
                         ) {
                             Button(
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = Primary500
+                                    containerColor = Primary500,
+                                    disabledContainerColor = Neutral300,
+                                    disabledContentColor = Neutral700
                                 ),
                                 modifier = Modifier
                                     .weight(1f),
@@ -125,6 +130,7 @@ fun AddPostScreen(
                                     PoppinsText(
                                         text = "Kirim",
                                         fontWeight = Bold,
+                                        color = Neutral50
                                     )
                                 },
                                 shape = RoundedCornerShape(8.dp),

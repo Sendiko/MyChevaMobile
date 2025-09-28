@@ -27,6 +27,7 @@ import org.chevalierlab.my.core.navigation.MainGraph
 import org.chevalierlab.my.core.ui.components.CustomPasswordTextField
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.PoppinsText
+import org.chevalierlab.my.core.ui.components.PrimaryButton
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.chevalierlab.my.core.ui.theme.Primary500
@@ -145,23 +146,13 @@ fun LoginScreen(
                         textAlign = TextAlign.End,
                         textDecoration = TextDecoration.Underline,
                     )
-                    Button(
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Primary500
-                        ),
+                    PrimaryButton(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 16.dp),
                         onClick = { onEvent(LoginEvent.OnLogin) },
-                        content = {
-                            PoppinsText(
-                                text = "Login",
-                                fontSize = 16.sp,
-                                fontWeight = Bold,
-                            )
-                        },
-                        shape = RoundedCornerShape(8.dp),
-                        enabled = !state.isLoading
+                        enabled = !state.isLoading,
+                        text = "Login"
                     )
                 }
             }
