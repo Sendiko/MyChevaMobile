@@ -20,6 +20,7 @@ import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.chv
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.PoppinsText
+import org.chevalierlab.my.core.ui.components.PrimaryButton
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.chevalierlab.my.core.ui.theme.Primary500
@@ -93,21 +94,14 @@ fun ResetPasswordScreen(
                     Icon(imageVector = Icons.Default.Email, contentDescription = "email")
                 }
             )
-            Button(
-                colors = ButtonDefaults
-                    .buttonColors(
-                        containerColor = Primary500
-                    ),
+            PrimaryButton(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
                 onClick = {
                     onEvent(ResetPasswordEvent.OnResetPassword(state.token, state.emailText))
                 },
-                content = {
-                    Text(text = "Reset Password", fontFamily = PoppinsFamily())
-                },
-                shape = RoundedCornerShape(8.dp)
+                text = "Reset Password",
             )
             Spacer(modifier = Modifier.height(32.dp))
             TextButton(

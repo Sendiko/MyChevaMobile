@@ -169,6 +169,7 @@ class ProfileViewModel(
                 isEditUsernameSuccess = false,
                 isChangingPassword = false,
                 isChangingPasswordSuccess = false,
+                isPasswordNotMatch = false
             )
         }
     }

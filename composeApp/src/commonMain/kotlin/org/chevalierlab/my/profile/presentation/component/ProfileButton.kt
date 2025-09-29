@@ -38,6 +38,7 @@ fun ProfileButtons(
             PoppinsText(
                 text = "Ubah username",
                 fontSize = 14.sp,
+                color = Primary500
              )
         }
         Spacer(modifier = Modifier.width(16.dp))
@@ -53,6 +54,7 @@ fun ProfileButtons(
             PoppinsText(
                 text = "Ubah password",
                 fontSize = 14.sp,
+                color = Primary500
              )
         }
     }

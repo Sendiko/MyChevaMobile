@@ -16,6 +16,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.chevalierlab.my.core.ui.components.CustomPasswordTextField
 import org.chevalierlab.my.core.ui.components.PoppinsText
+import org.chevalierlab.my.core.ui.components.PrimaryButton
 import org.chevalierlab.my.core.ui.theme.Error
 import org.chevalierlab.my.core.ui.theme.Neutral50
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
@@ -52,6 +54,12 @@ fun PasswordSheet(
     var isNewPassVisible by remember {
         mutableStateOf(false)
     }
+    LaunchedEffect(isError) {
+        if (isError) {
+            pass = ""
+            newPass = ""
+        }
+    }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         containerColor = Neutral50
@@ -66,12 +74,14 @@ fun PasswordSheet(
             )
             AnimatedVisibility(visible = isError) {
                 Card(
+                    modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = Error, contentColor = Neutral50)
                 ) {
                     PoppinsText(
                         text = "Password salah, mohon ulangi.",
-                         modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
-                        fontSize = 12.sp
+                        modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
+                        fontSize = 12.sp,
+                        color = Neutral50,
                     )
                 }
             }
@@ -103,24 +113,16 @@ fun PasswordSheet(
                 },
                 isVisible = isNewPassVisible
             )
-            Button(
+            PrimaryButton(
                 modifier = Modifier.fillMaxWidth(),
                 onClick = { onChange(pass, newPass) },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Primary500,
-                    contentColor = Neutral50
-                ),
-                shape = RoundedCornerShape(8.dp),
-                enabled = !isLoading
-            ) {
-                PoppinsText(
-                    text = when {
-                        isLoading -> "Loading.."
-                        isSuccess -> "Password berhasil diubah."
-                        else -> "Ubah"
-                    },
-                 )
-            }
+                enabled = !isLoading,
+                text = when {
+                    isLoading -> "Loading.."
+                    isSuccess -> "Password berhasil diubah."
+                    else -> "Ubah"
+                }
+            )
         }
     }
 }

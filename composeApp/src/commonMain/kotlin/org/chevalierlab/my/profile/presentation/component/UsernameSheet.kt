@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.PoppinsText
+import org.chevalierlab.my.core.ui.components.PrimaryButton
 import org.chevalierlab.my.core.ui.theme.Neutral50
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.chevalierlab.my.core.ui.theme.Primary500
@@ -50,7 +51,7 @@ fun UsernameSheet(
         ) {
             PoppinsText(
                 text = "Ubah username",
-                 fontSize = 18.sp
+                fontSize = 18.sp
             )
             CustomTextField(
                 modifier = Modifier.fillMaxWidth(),
@@ -65,24 +66,16 @@ fun UsernameSheet(
                     )
                 }
             )
-            Button(
+            PrimaryButton(
                 modifier = Modifier.fillMaxWidth(),
                 onClick = { onChange(username) },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Primary500,
-                    contentColor = Neutral50
-                ),
-                shape = RoundedCornerShape(8.dp),
+                text = when {
+                    isLoading -> "Loading.."
+                    isSuccess -> "Username berhasil diubah."
+                    else -> "Ubah"
+                },
                 enabled = !isLoading
-            ) {
-                PoppinsText(
-                    text = when {
-                        isLoading -> "Loading.."
-                        isSuccess -> "Username berhasil diubah."
-                        else -> "Ubah"
-                    },
-                 )
-            }
+            )
         }
     }
 }
