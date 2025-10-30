@@ -11,6 +11,7 @@ class AppPreferences(
     private val dataStore: DataStore<Preferences>
 ) {
     private val tokenKey = stringPreferencesKey("token")
+    private val fcmTokenKey = stringPreferencesKey("fcm_token")
     private val userIdKey = stringPreferencesKey("userId")
 
     suspend fun saveUserId(userId: String) {
@@ -41,6 +42,18 @@ class AppPreferences(
     fun getToken(): Flow<String> {
         return dataStore.data.map {
             it[tokenKey]?:""
+        }
+    }
+
+    suspend fun saveFcmToken(token: String) {
+        dataStore.edit { preferences ->
+            preferences[fcmTokenKey] = token
+        }
+    }
+
+    fun getFcmToken(): Flow<String> {
+        return dataStore.data.map {
+            it[fcmTokenKey]?:""
         }
     }
 }

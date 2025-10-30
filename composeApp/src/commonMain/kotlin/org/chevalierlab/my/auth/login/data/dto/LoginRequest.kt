@@ -11,5 +11,11 @@ data class LoginRequest(
 
     @SerialName("name")
     val name: String,
+
+    @SerialName("fcmToken")
+    val fcmToken: String,
+
+    @SerialName("mobile")
+    val mobile: Boolean,
 )
 

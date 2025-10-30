@@ -13,4 +13,5 @@ data class LoginState(
     val passwordText: String = "",
     val passwordTextState: TextFieldError = TextFieldError(),
     val isPasswordVisible: Boolean = false,
+    val fcmToken: String = "",
 )

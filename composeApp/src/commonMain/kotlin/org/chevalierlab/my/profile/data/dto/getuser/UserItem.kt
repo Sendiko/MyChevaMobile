@@ -10,9 +10,6 @@ data class UserItem(
     @SerialName("profileUrl")
     val profileUrl: String?,
 
-    @SerialName("password")
-    val password: String,
-
     @SerialName("name")
     val name: String,
 
