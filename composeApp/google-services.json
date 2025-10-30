@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "290061929671",
+    "project_id": "mychevamobile",
+    "storage_bucket": "mychevamobile.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:290061929671:android:a21a3b4aa65889e7c5c2e2",
+        "android_client_info": {
+          "package_name": "org.chevalierlab.my"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCOTPObFPEa6_lG6Ui60qGMUCA7AYauzgo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

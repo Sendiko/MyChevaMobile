@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.gmsGoogleServices)
 }
 
 kotlin {
@@ -43,6 +44,9 @@ kotlin {
             implementation(libs.camera.view)
             implementation(libs.accompanist.permission)
             implementation(libs.mlkit.barcode.scanning)
+
+            /* Firebase Messaging */
+            implementation(libs.firebase.messaging)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -83,6 +87,9 @@ kotlin {
             /* CameraK + QR Scanning (for iOS) */
             implementation(libs.camerak)
             implementation(libs.ocr.plugin)
+
+            /* Firebase */
+            implementation(project.dependencies.platform(libs.firebase.bom))
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
