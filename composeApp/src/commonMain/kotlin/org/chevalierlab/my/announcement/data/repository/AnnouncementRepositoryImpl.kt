@@ -31,6 +31,6 @@ class AnnouncementRepositoryImpl(
     }
 
     override suspend fun addBookmark(announcement: Announcement): Boolean {
-        TODO("Not yet implemented")
+        return false
     }
 }

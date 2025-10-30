@@ -125,7 +125,7 @@ fun DetailMeetingScreen(
                             exit = fadeOut()
                         ) {
                             DescriptionSection(
-                                description = state.meeting!!.place
+                                description = state.meeting!!.description
                             )
                         }
                     }

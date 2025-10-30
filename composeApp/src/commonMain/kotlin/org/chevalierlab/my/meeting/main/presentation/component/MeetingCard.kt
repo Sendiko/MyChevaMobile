@@ -115,6 +115,7 @@ private fun MeetingCardPrev() {
         time = "00.00",
         type = "ONSITE",
         place = "Indonesia",
+        description = ""
     )
 
     MeetingCard(meeting = data, onClick = {})

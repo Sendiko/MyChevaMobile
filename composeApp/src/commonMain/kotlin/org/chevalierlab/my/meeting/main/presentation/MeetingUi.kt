@@ -9,6 +9,7 @@ data class MeetingUi(
     val time: String,
     val type: String,
     val place: String,
+    val description: String
 ) {
     fun toDomain(): Meeting {
         return Meeting(
@@ -18,7 +19,8 @@ data class MeetingUi(
             type = type,
             place = place,
             id = id,
-            divisionId = 0
+            divisionId = 0,
+            description = ""
         )
     }
 
@@ -30,7 +32,8 @@ data class MeetingUi(
                 time = meeting.time,
                 type = meeting.type,
                 place = meeting.place,
-                id = meeting.id
+                id = meeting.id,
+                description = meeting.description
             )
         }
     }

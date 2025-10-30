@@ -46,7 +46,8 @@ fun MeetingsItem.toDomain(): Meeting {
         type = type,
         place = details,
         id = id.toString(),
-        divisionId = divisionId
+        divisionId = divisionId,
+        description = desc
     )
 }
 
