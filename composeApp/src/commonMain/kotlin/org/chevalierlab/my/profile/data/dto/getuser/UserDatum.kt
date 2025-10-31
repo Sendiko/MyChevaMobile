@@ -14,7 +14,7 @@ data class UserDatum(
     val major: String,
 
     @SerialName("imageUrl")
-    val imageUrl: String,
+    val imageUrl: String?,
 
     @SerialName("fullName")
     val fullName: String,

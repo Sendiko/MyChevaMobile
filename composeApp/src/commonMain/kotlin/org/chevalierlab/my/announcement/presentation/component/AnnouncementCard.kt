@@ -52,7 +52,7 @@ fun AnnouncementCard(
                 AsyncImage(
                     model = announcement.profileUrl,
                     modifier = Modifier
-                        .size(48.dp)
+                        .size(64.dp)
                         .clip(CircleShape),
                     contentDescription = null,
                     contentScale = ContentScale.Crop
@@ -61,7 +61,7 @@ fun AnnouncementCard(
                 Column {
                     PoppinsText(
                         text = announcement.username,
-                        fontSize = 20.sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                     )
                     PoppinsText(

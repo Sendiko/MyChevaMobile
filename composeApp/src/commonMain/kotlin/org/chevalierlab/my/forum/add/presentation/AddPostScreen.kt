@@ -105,6 +105,7 @@ fun AddPostScreen(
                                     PoppinsText(
                                         text = "Unggah gambar",
                                         fontWeight = Bold,
+                                        color = Neutral50
                                     )
                                 },
                                 shape = RoundedCornerShape(8.dp),

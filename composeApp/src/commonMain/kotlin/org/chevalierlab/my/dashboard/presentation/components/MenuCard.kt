@@ -14,7 +14,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.chevalierlab.my.core.ui.components.PoppinsText
+import org.chevalierlab.my.core.ui.theme.Neutral300
 import org.chevalierlab.my.core.ui.theme.Neutral50
+import org.chevalierlab.my.core.ui.theme.Neutral700
 import org.chevalierlab.my.core.ui.theme.Neutral900
 import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 
@@ -33,7 +35,9 @@ fun MenuCard(
         enabled = enabled,
         colors = CardDefaults.cardColors(
             containerColor = Neutral50,
-            contentColor = Neutral900
+            contentColor = Neutral900,
+            disabledContentColor = Neutral700,
+            disabledContainerColor = Neutral300,
         )
     ) {
         Column(
