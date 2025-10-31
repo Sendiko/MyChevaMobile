@@ -73,6 +73,14 @@ fun AnnouncementCard(
                     )
                 }
             }
+            AsyncImage(
+                model = "$LIVE_SERVER/public${announcement.imageUrl}",
+                modifier = Modifier.fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp)),
+                contentDescription = announcement.title,
+                contentScale = ContentScale.Crop
+            )
+            Spacer(modifier = Modifier.height(8.dp))
             PoppinsText(
                 text = announcement.title,
                 modifier = Modifier.fillMaxWidth(),
@@ -83,14 +91,6 @@ fun AnnouncementCard(
             PoppinsText(
                 text = announcement.content,
                 modifier = Modifier.fillMaxWidth(),
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            AsyncImage(
-                model = "$LIVE_SERVER/public${announcement.imageUrl}",
-                modifier = Modifier.fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp)),
-                contentDescription = announcement.title,
-                contentScale = ContentScale.Crop
             )
         }
     }
