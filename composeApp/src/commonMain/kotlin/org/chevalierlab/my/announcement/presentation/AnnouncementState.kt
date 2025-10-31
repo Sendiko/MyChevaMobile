@@ -4,7 +4,7 @@ import org.chevalierlab.my.core.ui.utils.UiText
 
 data class AnnouncementState(
     val announcements: List<AnnouncementUi> = emptyList(),
-    val isLoading: Boolean = false,
+    val isLoading: Boolean = true,
     val notificationMessage: UiText = UiText.DynamicString(""),
     val isRequestError: Boolean = false,
     val token: String = "",

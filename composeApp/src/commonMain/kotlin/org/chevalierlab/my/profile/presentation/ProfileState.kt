@@ -14,7 +14,7 @@ data class ProfileState(
     val major: String = "",
     val division: String = "",
     val token: String = "",
-    val isLoading: Boolean = false,
+    val isLoading: Boolean = true,
     val isError: Boolean = false,
     val notificationMessage: UiText = UiText.DynamicString(""),
     val isLogoutSuccess: Boolean = false,

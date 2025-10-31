@@ -2,6 +2,7 @@ package org.chevalierlab.my.announcement.presentation.component
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material3.Card
@@ -20,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import org.chevalierlab.my.announcement.presentation.AnnouncementUi
+import org.chevalierlab.my.core.network.LIVE_SERVER
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.Neutral50
 import org.chevalierlab.my.core.ui.theme.Neutral900
@@ -34,6 +36,7 @@ fun AnnouncementCard(
     onAddBookMark: () -> Unit,
 ) {
     Card(
+        shape = CardDefaults.shape,
         modifier = modifier
             .shadow(elevation = 4.dp, shape = CardDefaults.shape),
         colors = CardDefaults.cardColors(
@@ -54,7 +57,7 @@ fun AnnouncementCard(
                     modifier = Modifier
                         .size(64.dp)
                         .clip(CircleShape),
-                    contentDescription = null,
+                    contentDescription = announcement.username,
                     contentScale = ContentScale.Crop
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -71,15 +74,24 @@ fun AnnouncementCard(
                 }
             }
             PoppinsText(
+                text = announcement.title,
+                modifier = Modifier.fillMaxWidth(),
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            PoppinsText(
                 text = announcement.content,
                 modifier = Modifier.fillMaxWidth(),
             )
-            IconButton(onClick = { onAddBookMark() }) {
-                Icon(
-                    imageVector = Icons.Default.BookmarkBorder,
-                    contentDescription = "add to bookmark"
-                )
-            }
+            Spacer(modifier = Modifier.height(8.dp))
+            AsyncImage(
+                model = "$LIVE_SERVER/public${announcement.imageUrl}",
+                modifier = Modifier.fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp)),
+                contentDescription = announcement.title,
+                contentScale = ContentScale.Crop
+            )
         }
     }
 }

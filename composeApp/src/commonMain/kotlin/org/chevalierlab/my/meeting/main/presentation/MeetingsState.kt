@@ -5,7 +5,7 @@ import org.chevalierlab.my.meeting.main.presentation.MeetingUi
 
 data class MeetingsState(
     val meetings: List<MeetingUi> = emptyList(),
-    val isLoading: Boolean = false,
+    val isLoading: Boolean = true,
     val notificationMessage: UiText = UiText.DynamicString(""),
     val isRequestFailed: Boolean = false,
     val token: String = "",

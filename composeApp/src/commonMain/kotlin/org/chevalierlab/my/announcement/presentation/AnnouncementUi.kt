@@ -10,6 +10,7 @@ data class AnnouncementUi(
     val title: String,
     val content: String,
     val isBookmarked: Boolean = false,
+    val imageUrl: String? = null,
 ) {
 
     fun toDomain(): Announcement {
@@ -21,7 +22,7 @@ data class AnnouncementUi(
             title = time,
             content = content,
             isBookmarked = isBookmarked,
-            imageUrl = ""
+            imageUrl = imageUrl ?: ""
         )
     }
     companion object {
@@ -33,7 +34,8 @@ data class AnnouncementUi(
                 time = announcement.timeStamp,
                 content = announcement.content,
                 title = announcement.title,
-                isBookmarked = announcement.isBookmarked
+                isBookmarked = announcement.isBookmarked,
+                imageUrl = announcement.imageUrl
             )
         }
     }
