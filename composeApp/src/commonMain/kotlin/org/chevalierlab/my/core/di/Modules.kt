@@ -1,10 +1,11 @@
 package org.chevalierlab.my.core.di
 
-import org.chevalierlab.my.announcement.data.datasource.AnnouncementDataSource
-import org.chevalierlab.my.announcement.data.datasource.AnnouncementDataSourceImpl
-import org.chevalierlab.my.announcement.data.repository.AnnouncementRepositoryImpl
-import org.chevalierlab.my.announcement.domain.AnnouncementRepository
-import org.chevalierlab.my.announcement.presentation.AnnouncementViewModel
+import org.chevalierlab.my.announcement.main.data.core.AnnouncementDao
+import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementRemoteDataSource
+import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementRemoteDataSourceImpl
+import org.chevalierlab.my.announcement.main.data.repository.AnnouncementRepositoryImpl
+import org.chevalierlab.my.announcement.main.domain.AnnouncementRepository
+import org.chevalierlab.my.announcement.main.presentation.AnnouncementViewModel
 import org.chevalierlab.my.attendance.data.datasource.AttendanceDataSource
 import org.chevalierlab.my.attendance.data.datasource.AttendanceDataSourceImpl
 import org.chevalierlab.my.attendance.data.repository.AttendanceRepositoryImpl
@@ -21,6 +22,7 @@ import org.chevalierlab.my.auth.resetpassword.data.repository.ResetPasswordRepos
 import org.chevalierlab.my.auth.resetpassword.presentation.ResetPasswordViewModel
 import org.chevalierlab.my.core.network.HttpClientFactory
 import org.chevalierlab.my.core.preferences.AppPreferences
+import org.chevalierlab.my.core.room.MyChevaDatabase
 import org.chevalierlab.my.dashboard.data.datasource.DashboardDataSource
 import org.chevalierlab.my.dashboard.data.datasource.DashboardDataSourceImpl
 import org.chevalierlab.my.dashboard.data.repository.DashboardRepositoryImpl
@@ -84,8 +86,8 @@ val sharedModules = module {
     singleOf(::AttendanceRepositoryImpl).bind<AttendanceRepository>()
     singleOf(::RoadMapDataSourceImpl).bind<RoadMapDataSource>()
     singleOf(::RoadMapRepositoryImpl).bind<RoadMapRepository>()
-    singleOf(::AnnouncementDataSourceImpl).bind<AnnouncementDataSource>()
-    singleOf(::AnnouncementRepositoryImpl).bind<AnnouncementRepository>()
+    singleOf(::AnnouncementRemoteDataSourceImpl).bind<org.chevalierlab.my.announcement.main.data.datasource.AnnouncementRemoteDataSource>()
+    singleOf(::AnnouncementRepositoryImpl).bind<org.chevalierlab.my.announcement.main.domain.AnnouncementRepository>()
     singleOf(::ForumDataSourceImpl).bind<ForumDataSource>()
     singleOf(::ForumRepositoryImpl).bind<ForumRepository>()
     singleOf(::AddPostRepositoryImpl).bind<AddPostRepository>()
@@ -101,7 +103,7 @@ val sharedModules = module {
     factory { DashboardViewModel(get()) }
     factory { AttendanceViewModel(get()) }
     factory { RoadMapViewModel(get()) }
-    factory { AnnouncementViewModel(get()) }
+    factory { _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementViewModel(get()) }
     factory { ForumViewModel(get()) }
     factory { AddPostForumViewModel(get()) }
     factory { RepliesViewModel(get()) }
