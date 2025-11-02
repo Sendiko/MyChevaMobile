@@ -19,6 +19,7 @@ import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.empty
 import org.chevalierlab.my.announcement.main.presentation.component.AnnouncementCard
+import org.chevalierlab.my.core.navigation.BookmarkScreen
 import org.chevalierlab.my.core.ui.components.CardSkeleton
 import org.chevalierlab.my.core.ui.components.CenteredAppBar
 import org.chevalierlab.my.core.ui.components.CustomTextField
@@ -67,7 +68,7 @@ fun SharedTransitionScope.AnnouncementScreen(
                     title = "Announcements",
                     actions = {
                         IconButton(
-                            onClick = { }
+                            onClick = { onNavigate(BookmarkScreen) }
                         ) {
                             Icon(Icons.Rounded.Bookmark, contentDescription = null)
                         }

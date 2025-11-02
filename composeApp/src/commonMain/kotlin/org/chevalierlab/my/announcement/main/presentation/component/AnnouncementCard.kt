@@ -3,6 +3,11 @@ package org.chevalierlab.my.announcement.main.presentation.component
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Icon
+import androidx.compose.material.IconButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
@@ -40,7 +45,8 @@ fun AnnouncementCard(
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
-            horizontalAlignment = Alignment.End
+            horizontalAlignment = Alignment.End,
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -68,25 +74,30 @@ fun AnnouncementCard(
                 }
             }
             AsyncImage(
-
                 model = "$LIVE_SERVER/public${announcement.imageUrl}",
                 modifier = Modifier.fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp)),
                 contentDescription = announcement.title,
                 contentScale = ContentScale.Crop
             )
-            Spacer(modifier = Modifier.height(8.dp))
             PoppinsText(
                 text = announcement.title,
                 modifier = Modifier.fillMaxWidth(),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
             )
-            Spacer(modifier = Modifier.height(8.dp))
             PoppinsText(
                 text = announcement.content,
                 modifier = Modifier.fillMaxWidth(),
             )
+            IconButton(
+                onClick = onAddBookMark
+            ) {
+                Icon(
+                    imageVector = if (announcement.isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                    contentDescription = "add to bookmark"
+                )
+            }
         }
     }
 }

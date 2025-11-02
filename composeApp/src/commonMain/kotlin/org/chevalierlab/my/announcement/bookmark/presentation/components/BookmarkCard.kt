@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.BookmarkRemove
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
@@ -28,7 +29,8 @@ fun BookmarkCard(
 ) {
     Column(
         modifier = modifier,
-        horizontalAlignment = Alignment.End
+        horizontalAlignment = Alignment.End,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -56,12 +58,18 @@ fun BookmarkCard(
             }
         }
         PoppinsText(
+            text = bookmark.title,
+            modifier = Modifier.fillMaxWidth(),
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+        )
+        PoppinsText(
             text = bookmark.content,
             modifier = Modifier.fillMaxWidth()
         )
         IconButton(onClick = { onRemoveBookmark() }) {
             Icon(
-                imageVector = Icons.Default.BookmarkBorder,
+                imageVector = Icons.Default.BookmarkRemove,
                 contentDescription = "add to boormark"
             )
         }

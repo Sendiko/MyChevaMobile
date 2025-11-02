@@ -19,10 +19,10 @@ import org.chevalierlab.my.core.ui.utils.UiText
 import org.chevalierlab.my.core.ui.utils.asUiText
 
 class AnnouncementViewModel(
-    private val repo: AnnouncementRepository,
+    private val repository: AnnouncementRepository,
 ) : ViewModel() {
 
-    private val _token = repo.getToken()
+    private val _token = repository.getToken()
     private val _state = MutableStateFlow(AnnouncementState())
     val state = combine(_token, _state) { token, state ->
         state.copy(token = token)
@@ -41,9 +41,8 @@ class AnnouncementViewModel(
     }
 
     private fun addBookmark(announcement: Announcement) {
-
         viewModelScope.launch(Dispatchers.IO) {
-            val save = repo.addBookmark(announcement)
+            val save = repository.addBookmark(announcement)
             if (save)
                 _state.update {
                     it.copy(
@@ -72,7 +71,7 @@ class AnnouncementViewModel(
     private fun loadAnnouncements(token: String) {
         _state.update { it.copy(isLoading = true) }
         viewModelScope.launch(Dispatchers.IO) {
-            repo.fetchAnnouncements(token)
+            repository.fetchAnnouncements(token)
                 .onSuccess { result ->
                     _state.update { state ->
                         state.copy(

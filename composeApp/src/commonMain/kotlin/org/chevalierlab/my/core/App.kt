@@ -16,6 +16,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import org.chevalierlab.my.announcement.bookmark.presentation.BookmarkScreen
+import org.chevalierlab.my.announcement.bookmark.presentation.BookmarkViewModel
 import org.chevalierlab.my.announcement.main.presentation.AnnouncementScreen
 import org.chevalierlab.my.announcement.main.presentation.AnnouncementViewModel
 import org.chevalierlab.my.attendance.presentation.AttendanceScreen
@@ -170,7 +172,7 @@ fun App() {
                             }
                         )
                     }
-                    composable<AttendanceScreen>() {
+                    composable<AttendanceScreen> {
                         val viewModel = koinViewModel<AttendanceViewModel>()
                         val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -193,8 +195,8 @@ fun App() {
                             divisionId = it.toRoute<RoadmapScreen>().divisionId,
                         )
                     }
-                    composable<AnnouncementScreen>() {
-                        val viewModel = koinViewModel<org.chevalierlab.my.announcement.main.presentation.AnnouncementViewModel>()
+                    composable<AnnouncementScreen> {
+                        val viewModel = koinViewModel<AnnouncementViewModel>()
                         val state by viewModel.state.collectAsStateWithLifecycle()
 
                         AnnouncementScreen(
@@ -208,7 +210,21 @@ fun App() {
                             animatedContentScope = this
                         )
                     }
-                    composable<ForumScreen>() {
+                    composable<BookmarkScreen> {
+                        val viewModel = koinViewModel<BookmarkViewModel>()
+                        val state by viewModel.state.collectAsStateWithLifecycle()
+
+                        BookmarkScreen(
+                            state = state,
+                            onEvent = viewModel::onEvent,
+                            onNavigate = {
+                                if (it == null) {
+                                    navController.navigateUp()
+                                } else navController.navigate(it)
+                            }
+                        )
+                    }
+                    composable<ForumScreen> {
                         val viewModel = koinViewModel<ForumViewModel>()
                         val state by viewModel.state.collectAsStateWithLifecycle()
 

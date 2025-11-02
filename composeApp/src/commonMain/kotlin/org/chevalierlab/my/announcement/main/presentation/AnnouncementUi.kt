@@ -19,7 +19,7 @@ data class AnnouncementUi(
             profileUrl = profileUrl,
             username = username,
             timeStamp = time,
-            title = time,
+            title = title,
             content = content,
             isBookmarked = isBookmarked,
             imageUrl = imageUrl ?: ""

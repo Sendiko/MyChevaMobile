@@ -1,6 +1,9 @@
 package org.chevalierlab.my.core.di
 
+import org.chevalierlab.my.announcement.bookmark.presentation.BookmarkViewModel
 import org.chevalierlab.my.announcement.main.data.core.AnnouncementDao
+import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementLocalDataSource
+import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementLocalDataSourceImpl
 import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementRemoteDataSource
 import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementRemoteDataSourceImpl
 import org.chevalierlab.my.announcement.main.data.repository.AnnouncementRepositoryImpl
@@ -86,8 +89,9 @@ val sharedModules = module {
     singleOf(::AttendanceRepositoryImpl).bind<AttendanceRepository>()
     singleOf(::RoadMapDataSourceImpl).bind<RoadMapDataSource>()
     singleOf(::RoadMapRepositoryImpl).bind<RoadMapRepository>()
-    singleOf(::AnnouncementRemoteDataSourceImpl).bind<org.chevalierlab.my.announcement.main.data.datasource.AnnouncementRemoteDataSource>()
-    singleOf(::AnnouncementRepositoryImpl).bind<org.chevalierlab.my.announcement.main.domain.AnnouncementRepository>()
+    singleOf(::AnnouncementRemoteDataSourceImpl).bind<AnnouncementRemoteDataSource>()
+    singleOf(::AnnouncementLocalDataSourceImpl).bind<AnnouncementLocalDataSource>()
+    singleOf(::AnnouncementRepositoryImpl).bind<AnnouncementRepository>()
     singleOf(::ForumDataSourceImpl).bind<ForumDataSource>()
     singleOf(::ForumRepositoryImpl).bind<ForumRepository>()
     singleOf(::AddPostRepositoryImpl).bind<AddPostRepository>()
@@ -103,7 +107,8 @@ val sharedModules = module {
     factory { DashboardViewModel(get()) }
     factory { AttendanceViewModel(get()) }
     factory { RoadMapViewModel(get()) }
-    factory { _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementViewModel(get()) }
+    factory { AnnouncementViewModel(get()) }
+    factory { BookmarkViewModel(get()) }
     factory { ForumViewModel(get()) }
     factory { AddPostForumViewModel(get()) }
     factory { RepliesViewModel(get()) }
