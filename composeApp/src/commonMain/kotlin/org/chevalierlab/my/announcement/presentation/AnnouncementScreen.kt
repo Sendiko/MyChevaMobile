@@ -73,6 +73,7 @@ fun SharedTransitionScope.AnnouncementScreen(
                         }
                     },
                     onNavigateBack = { onNavigate(null) },
+                    scrollBehavior = scrollBehavior
                 )
             },
             content = { paddingValues ->

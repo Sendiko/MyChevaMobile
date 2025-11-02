@@ -74,6 +74,7 @@ fun AnnouncementCard(
                 }
             }
             AsyncImage(
+                
                 model = "$LIVE_SERVER/public${announcement.imageUrl}",
                 modifier = Modifier.fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp)),

@@ -37,7 +37,8 @@ fun CenteredAppBar(
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
             containerColor = Neutral50,
             titleContentColor = Neutral900,
-            navigationIconContentColor = Neutral900
+            navigationIconContentColor = Neutral900,
+            scrolledContainerColor = Neutral50,
         ),
         actions = actions
     )

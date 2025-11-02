@@ -8,7 +8,7 @@ data class DashboardState(
     val latestEvent: MeetingUi? = null,
     val token: String = "",
     val userId: String = "",
-    val isLoading: Boolean = false,
+    val isLoading: Boolean = true,
     val isRequestFailed: Boolean = false,
     val notificationMessage: UiText = UiText.DynamicString(""),
     val divisionId: String = "",
