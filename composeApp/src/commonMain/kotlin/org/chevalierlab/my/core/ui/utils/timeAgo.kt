@@ -8,7 +8,7 @@ import kotlin.time.Instant
 @OptIn(ExperimentalTime::class)
 fun timeAgo(timestamp: String): String {
     val dateTime: Instant = Instant.parse(timestamp)
-    val now: kotlin.time.Instant = Clock.System.now()
+    val now: Instant = Clock.System.now()
     val duration: Duration = now - dateTime
 
     return when {

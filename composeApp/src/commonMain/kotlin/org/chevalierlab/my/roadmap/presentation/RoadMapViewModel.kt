@@ -38,7 +38,7 @@ class RoadMapViewModel(
                         state.copy(
                             roadMaps = result.filter { roadmaps ->
                                 roadmaps.divisionId.toString() == divisionId
-                            }.map { RoadMapUi.Companion.fromDomain(it) },
+                            }.map { RoadMapUi.fromDomain(it) },
                             isLoading = false
                         )
                     }

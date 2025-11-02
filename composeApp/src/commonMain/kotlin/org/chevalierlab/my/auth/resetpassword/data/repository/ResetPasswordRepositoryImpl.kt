@@ -16,9 +16,7 @@ class ResetPasswordRepositoryImpl(
         email: String
     ): Result<String, DataError.Remote> {
         val request = ResetPasswordRequest(email)
-        val response = dataSource.resetPassword(request)
-
-        return when (response) {
+        return when (val response = dataSource.resetPassword(request)) {
             is Result.Success -> {
                 Result.Success(response.data.message)
             }
