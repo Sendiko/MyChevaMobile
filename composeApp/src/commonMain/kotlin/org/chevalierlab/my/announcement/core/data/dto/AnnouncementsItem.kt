@@ -1,8 +1,8 @@
-package org.chevalierlab.my.announcement.main.data.dto
+package org.chevalierlab.my.announcement.core.data.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import org.chevalierlab.my.announcement.main.domain.models.Announcement
+import org.chevalierlab.my.announcement.core.domain.models.Announcement
 
 @Serializable
 data class AnnouncementsItem(

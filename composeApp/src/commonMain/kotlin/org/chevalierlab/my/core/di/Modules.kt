@@ -1,12 +1,12 @@
 package org.chevalierlab.my.core.di
 
 import org.chevalierlab.my.announcement.bookmark.presentation.BookmarkViewModel
-import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementLocalDataSource
-import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementLocalDataSourceImpl
-import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementRemoteDataSource
-import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementRemoteDataSourceImpl
-import org.chevalierlab.my.announcement.main.data.repository.AnnouncementRepositoryImpl
-import org.chevalierlab.my.announcement.main.domain.AnnouncementRepository
+import org.chevalierlab.my.announcement.core.data.datasource.AnnouncementLocalDataSource
+import org.chevalierlab.my.announcement.core.data.datasource.AnnouncementLocalDataSourceImpl
+import org.chevalierlab.my.announcement.core.data.datasource.AnnouncementRemoteDataSource
+import org.chevalierlab.my.announcement.core.data.datasource.AnnouncementRemoteDataSourceImpl
+import org.chevalierlab.my.announcement.core.data.repository.AnnouncementRepositoryImpl
+import org.chevalierlab.my.announcement.core.domain.AnnouncementRepository
 import org.chevalierlab.my.announcement.main.presentation.AnnouncementViewModel
 import org.chevalierlab.my.attendance.data.datasource.AttendanceDataSource
 import org.chevalierlab.my.attendance.data.datasource.AttendanceDataSourceImpl

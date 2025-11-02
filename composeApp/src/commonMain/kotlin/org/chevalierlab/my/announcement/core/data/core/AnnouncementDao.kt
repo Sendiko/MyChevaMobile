@@ -1,4 +1,4 @@
-package org.chevalierlab.my.announcement.main.data.core
+package org.chevalierlab.my.announcement.core.data.core
 
 import androidx.room.Dao
 import androidx.room.Delete

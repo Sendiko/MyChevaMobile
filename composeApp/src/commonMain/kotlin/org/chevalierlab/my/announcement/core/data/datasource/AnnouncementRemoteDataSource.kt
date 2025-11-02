@@ -1,6 +1,6 @@
-package org.chevalierlab.my.announcement.main.data.datasource
+package org.chevalierlab.my.announcement.core.data.datasource
 
-import org.chevalierlab.my.announcement.main.data.dto.AnnouncementResponse
+import org.chevalierlab.my.announcement.core.data.dto.AnnouncementResponse
 import org.chevalierlab.my.core.network.utils.DataError
 import org.chevalierlab.my.core.network.utils.Result
 

@@ -1,8 +1,8 @@
-package org.chevalierlab.my.announcement.main.data.datasource
+package org.chevalierlab.my.announcement.core.data.datasource
 
 import kotlinx.coroutines.flow.Flow
-import org.chevalierlab.my.announcement.main.data.core.AnnouncementDao
-import org.chevalierlab.my.announcement.main.data.core.AnnouncementEntity
+import org.chevalierlab.my.announcement.core.data.core.AnnouncementDao
+import org.chevalierlab.my.announcement.core.data.core.AnnouncementEntity
 
 class AnnouncementLocalDataSourceImpl(
     private val announcementDao: AnnouncementDao

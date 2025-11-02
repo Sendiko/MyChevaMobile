@@ -1,9 +1,9 @@
-package org.chevalierlab.my.announcement.main.data.datasource
+package org.chevalierlab.my.announcement.core.data.datasource
 
 import io.ktor.client.HttpClient
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
-import org.chevalierlab.my.announcement.main.data.dto.AnnouncementResponse
+import org.chevalierlab.my.announcement.core.data.dto.AnnouncementResponse
 import org.chevalierlab.my.core.network.LIVE_SERVER
 import org.chevalierlab.my.core.network.utils.DataError
 import org.chevalierlab.my.core.network.utils.Result

@@ -1,6 +1,6 @@
 package org.chevalierlab.my.announcement.bookmark.presentation
 
-import org.chevalierlab.my.announcement.main.domain.models.Announcement
+import org.chevalierlab.my.announcement.core.domain.models.Announcement
 
 data class BookmarkUi(
     val id: String,

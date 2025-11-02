@@ -1,8 +1,8 @@
-package org.chevalierlab.my.announcement.main.data.core
+package org.chevalierlab.my.announcement.core.data.core
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import org.chevalierlab.my.announcement.main.domain.models.Announcement
+import org.chevalierlab.my.announcement.core.domain.models.Announcement
 
 @Entity(tableName = "announcement")
 data class AnnouncementEntity(

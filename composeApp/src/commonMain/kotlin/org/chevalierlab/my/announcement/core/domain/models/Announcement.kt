@@ -1,4 +1,4 @@
-package org.chevalierlab.my.announcement.main.domain.models
+package org.chevalierlab.my.announcement.core.domain.models
 
 data class Announcement(
     val id: Int,

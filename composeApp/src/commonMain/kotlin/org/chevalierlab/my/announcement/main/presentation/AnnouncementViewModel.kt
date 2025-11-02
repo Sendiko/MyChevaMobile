@@ -2,7 +2,7 @@ package org.chevalierlab.my.announcement.main.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import org.chevalierlab.my.announcement.main.domain.AnnouncementRepository
+import org.chevalierlab.my.announcement.core.domain.AnnouncementRepository
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.chevalierlab.my.announcement.main.domain.models.Announcement
+import org.chevalierlab.my.announcement.core.domain.models.Announcement
 import org.chevalierlab.my.core.network.utils.onError
 import org.chevalierlab.my.core.network.utils.onSuccess
 import org.chevalierlab.my.core.ui.utils.UiText

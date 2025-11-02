@@ -1,13 +1,13 @@
-package org.chevalierlab.my.announcement.main.data.repository
+package org.chevalierlab.my.announcement.core.data.repository
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import org.chevalierlab.my.announcement.main.data.core.AnnouncementEntity
-import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementLocalDataSource
-import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementRemoteDataSource
-import org.chevalierlab.my.announcement.main.data.dto.toDomain
-import org.chevalierlab.my.announcement.main.domain.AnnouncementRepository
-import org.chevalierlab.my.announcement.main.domain.models.Announcement
+import org.chevalierlab.my.announcement.core.data.core.AnnouncementEntity
+import org.chevalierlab.my.announcement.core.data.datasource.AnnouncementLocalDataSource
+import org.chevalierlab.my.announcement.core.data.datasource.AnnouncementRemoteDataSource
+import org.chevalierlab.my.announcement.core.data.dto.toDomain
+import org.chevalierlab.my.announcement.core.domain.AnnouncementRepository
+import org.chevalierlab.my.announcement.core.domain.models.Announcement
 import org.chevalierlab.my.core.network.utils.DataError
 import org.chevalierlab.my.core.network.utils.Result
 import org.chevalierlab.my.core.preferences.AppPreferences

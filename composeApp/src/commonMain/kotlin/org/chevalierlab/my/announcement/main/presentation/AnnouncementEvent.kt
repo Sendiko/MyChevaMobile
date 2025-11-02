@@ -1,6 +1,6 @@
 package org.chevalierlab.my.announcement.main.presentation
 
-import org.chevalierlab.my.announcement.main.domain.models.Announcement
+import org.chevalierlab.my.announcement.core.domain.models.Announcement
 
 sealed class AnnouncementEvent {
     data class OnAddBookmark(val announcement: Announcement): AnnouncementEvent()

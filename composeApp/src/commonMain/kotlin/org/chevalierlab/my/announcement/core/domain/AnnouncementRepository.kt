@@ -1,7 +1,7 @@
-package org.chevalierlab.my.announcement.main.domain
+package org.chevalierlab.my.announcement.core.domain
 
 import kotlinx.coroutines.flow.Flow
-import org.chevalierlab.my.announcement.main.domain.models.Announcement
+import org.chevalierlab.my.announcement.core.domain.models.Announcement
 import org.chevalierlab.my.core.network.utils.DataError
 import org.chevalierlab.my.core.network.utils.Result
 

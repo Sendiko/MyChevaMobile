@@ -2,8 +2,8 @@ package org.chevalierlab.my.core.room
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import org.chevalierlab.my.announcement.main.data.core.AnnouncementDao
-import org.chevalierlab.my.announcement.main.data.core.AnnouncementEntity
+import org.chevalierlab.my.announcement.core.data.core.AnnouncementDao
+import org.chevalierlab.my.announcement.core.data.core.AnnouncementEntity
 
 @Database(
     entities = [
