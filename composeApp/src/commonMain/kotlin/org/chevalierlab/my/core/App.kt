@@ -16,8 +16,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import org.chevalierlab.my.announcement.presentation.AnnouncementScreen
-import org.chevalierlab.my.announcement.presentation.AnnouncementViewModel
+import org.chevalierlab.my.announcement.main.presentation.AnnouncementScreen
+import org.chevalierlab.my.announcement.main.presentation.AnnouncementViewModel
 import org.chevalierlab.my.attendance.presentation.AttendanceScreen
 import org.chevalierlab.my.attendance.presentation.AttendanceViewModel
 import org.chevalierlab.my.auth.login.presentation.LoginScreen
@@ -194,7 +194,7 @@ fun App() {
                         )
                     }
                     composable<AnnouncementScreen>() {
-                        val viewModel = koinViewModel<AnnouncementViewModel>()
+                        val viewModel = koinViewModel<org.chevalierlab.my.announcement.main.presentation.AnnouncementViewModel>()
                         val state by viewModel.state.collectAsStateWithLifecycle()
 
                         AnnouncementScreen(

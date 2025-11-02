@@ -1,4 +1,4 @@
-package org.chevalierlab.my.announcement.data.dto
+package org.chevalierlab.my.announcement.main.data.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

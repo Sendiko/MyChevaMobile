@@ -1,6 +1,6 @@
-package org.chevalierlab.my.announcement.presentation
+package org.chevalierlab.my.announcement.main.presentation
 
-import org.chevalierlab.my.announcement.domain.models.Announcement
+import org.chevalierlab.my.announcement.main.domain.models.Announcement
 
 data class AnnouncementUi(
     val id: String,
@@ -13,8 +13,8 @@ data class AnnouncementUi(
     val imageUrl: String? = null,
 ) {
 
-    fun toDomain(): Announcement {
-        return Announcement(
+    fun toDomain(): org.chevalierlab.my.announcement.main.domain.models.Announcement {
+        return _root_ide_package_.org.chevalierlab.my.announcement.main.domain.models.Announcement(
             id = id.toInt(),
             profileUrl = profileUrl,
             username = username,
@@ -26,8 +26,8 @@ data class AnnouncementUi(
         )
     }
     companion object {
-        fun fromDomain(announcement: Announcement): AnnouncementUi {
-            return AnnouncementUi(
+        fun fromDomain(announcement: org.chevalierlab.my.announcement.main.domain.models.Announcement): org.chevalierlab.my.announcement.main.presentation.AnnouncementUi {
+            return _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementUi(
                 id = announcement.id.toString(),
                 profileUrl = announcement.profileUrl,
                 username = announcement.username,

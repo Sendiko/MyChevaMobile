@@ -1,4 +1,4 @@
-package org.chevalierlab.my.announcement.data.dto
+package org.chevalierlab.my.announcement.main.data.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -10,7 +10,7 @@ data class AnnouncementResponse(
     val message: String,
 
     @SerialName("announcements")
-    val announcements: List<AnnouncementsItem>,
+    val announcements: List<org.chevalierlab.my.announcement.main.data.dto.AnnouncementsItem>,
 
     @SerialName("status")
     val status: Int

@@ -1,4 +1,4 @@
-package org.chevalierlab.my.announcement.presentation.component
+package org.chevalierlab.my.announcement.main.presentation.component
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -20,7 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import org.chevalierlab.my.announcement.presentation.AnnouncementUi
+import org.chevalierlab.my.announcement.main.presentation.AnnouncementUi
 import org.chevalierlab.my.core.network.LIVE_SERVER
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.Neutral50
@@ -32,7 +32,7 @@ import org.chevalierlab.my.core.ui.utils.timeAgo
 @Composable
 fun AnnouncementCard(
     modifier: Modifier = Modifier,
-    announcement: AnnouncementUi,
+    announcement: org.chevalierlab.my.announcement.main.presentation.AnnouncementUi,
     onAddBookMark: () -> Unit,
 ) {
     Card(

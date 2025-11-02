@@ -1,8 +1,8 @@
-package org.chevalierlab.my.announcement.data.dto
+package org.chevalierlab.my.announcement.main.data.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import org.chevalierlab.my.announcement.domain.models.Announcement
+import org.chevalierlab.my.announcement.main.domain.models.Announcement
 
 @Serializable
 data class AnnouncementsItem(
@@ -23,7 +23,7 @@ data class AnnouncementsItem(
     val userId: Int,
 
     @SerialName("user")
-    val userItem: UserItem,
+    val userItem: org.chevalierlab.my.announcement.main.data.dto.UserItem,
 
     @SerialName("content")
     val content: String,
@@ -32,8 +32,8 @@ data class AnnouncementsItem(
     val updatedAt: String,
 )
 
-fun AnnouncementsItem.toDomain(): Announcement {
-    return Announcement(
+fun org.chevalierlab.my.announcement.main.data.dto.AnnouncementsItem.toDomain(): org.chevalierlab.my.announcement.main.domain.models.Announcement {
+    return _root_ide_package_.org.chevalierlab.my.announcement.main.domain.models.Announcement(
         id = this.id,
         profileUrl = this.userItem.profileUrl ?: "",
         username = this.userItem.name,

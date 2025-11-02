@@ -1,4 +1,4 @@
-package org.chevalierlab.my.announcement.presentation
+package org.chevalierlab.my.announcement.main.presentation
 
 import androidx.compose.animation.*
 import androidx.compose.foundation.Image
@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.empty
-import org.chevalierlab.my.announcement.presentation.component.AnnouncementCard
+import org.chevalierlab.my.announcement.main.presentation.component.AnnouncementCard
 import org.chevalierlab.my.core.ui.components.CardSkeleton
 import org.chevalierlab.my.core.ui.components.CenteredAppBar
 import org.chevalierlab.my.core.ui.components.CustomTextField
@@ -29,8 +29,8 @@ import org.jetbrains.compose.resources.painterResource
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
 @Composable
 fun SharedTransitionScope.AnnouncementScreen(
-    state: AnnouncementState,
-    onEvent: (AnnouncementEvent) -> Unit,
+    state: org.chevalierlab.my.announcement.main.presentation.AnnouncementState,
+    onEvent: (org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent) -> Unit,
     onNavigate: (destination: Any?) -> Unit,
     animatedContentScope: AnimatedContentScope
 ) {
@@ -39,14 +39,14 @@ fun SharedTransitionScope.AnnouncementScreen(
     LaunchedEffect(key1 = state.token) {
         if (state.token.isNotBlank()) {
             delay(300)
-            onEvent(AnnouncementEvent.OnLoadAnnouncements(state.token))
+            onEvent(_root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent.OnLoadAnnouncements(state.token))
         }
     }
 
     LaunchedEffect(key1 = state.notificationMessage) {
         if (state.notificationMessage.asString().isNotBlank()) {
             delay(2000)
-            onEvent(AnnouncementEvent.OnClearState)
+            onEvent(_root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent.OnClearState)
         }
     }
 
@@ -114,10 +114,14 @@ fun SharedTransitionScope.AnnouncementScreen(
                         }
                     }
                     items(state.announcements) { announcement ->
-                        AnnouncementCard(
+                        _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.component.AnnouncementCard(
                             announcement = announcement,
                             onAddBookMark = {
-                                onEvent(AnnouncementEvent.OnAddBookmark(announcement.toDomain()))
+                                onEvent(
+                                    _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent.OnAddBookmark(
+                                        announcement.toDomain()
+                                    )
+                                )
                             },
                             modifier = Modifier.padding(horizontal = 16.dp)
                         )

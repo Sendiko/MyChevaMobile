@@ -1,8 +1,8 @@
-package org.chevalierlab.my.announcement.presentation
+package org.chevalierlab.my.announcement.main.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import org.chevalierlab.my.announcement.domain.AnnouncementRepository
+import org.chevalierlab.my.announcement.main.domain.AnnouncementRepository
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -12,33 +12,35 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.chevalierlab.my.announcement.domain.models.Announcement
+import org.chevalierlab.my.announcement.main.domain.models.Announcement
 import org.chevalierlab.my.core.network.utils.onError
 import org.chevalierlab.my.core.network.utils.onSuccess
 import org.chevalierlab.my.core.ui.utils.UiText
 import org.chevalierlab.my.core.ui.utils.asUiText
 
 class AnnouncementViewModel(
-    private val repo: AnnouncementRepository,
+    private val repo: org.chevalierlab.my.announcement.main.domain.AnnouncementRepository,
 ) : ViewModel() {
 
     private val _token = repo.getToken()
-    private val _state = MutableStateFlow(AnnouncementState())
+    private val _state = MutableStateFlow(_root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementState())
     val state = combine(_token, _state) { token, state ->
         state.copy(token = token)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AnnouncementState())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),
+        _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementState()
+    )
 
-    fun onEvent(event: AnnouncementEvent) {
+    fun onEvent(event: org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent) {
         when (event) {
-            AnnouncementEvent.OnClearState -> clearState()
+            _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent.OnClearState -> clearState()
 
-            is AnnouncementEvent.OnAddBookmark -> addBookmark(event.announcement)
+            is org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent.OnAddBookmark -> addBookmark(event.announcement)
 
-            is AnnouncementEvent.OnLoadAnnouncements -> loadAnnouncements(event.token)
+            is org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent.OnLoadAnnouncements -> loadAnnouncements(event.token)
         }
     }
 
-    private fun addBookmark(announcement: Announcement) {
+    private fun addBookmark(announcement: org.chevalierlab.my.announcement.main.domain.models.Announcement) {
 
         viewModelScope.launch(Dispatchers.IO) {
             val save = repo.addBookmark(announcement)
@@ -70,11 +72,11 @@ class AnnouncementViewModel(
     private fun loadAnnouncements(token: String) {
         _state.update { it.copy(isLoading = true) }
         viewModelScope.launch(Dispatchers.IO) {
-            repo.getAnnouncements(token)
+            repo.fetchAnnouncements(token)
                 .onSuccess { result ->
                     _state.update { state ->
                         state.copy(
-                            announcements = result.map { AnnouncementUi.fromDomain(it) },
+                            announcements = result.map { _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementUi.Companion.fromDomain(it) },
                             isLoading = false
                         )
                     }
