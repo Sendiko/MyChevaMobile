@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.chevalierlab.my.announcement.main.domain.AnnouncementRepository
-import org.chevalierlab.my.announcement.main.domain.models.Announcement
 
 class BookmarkViewModel(
     private val repository: AnnouncementRepository

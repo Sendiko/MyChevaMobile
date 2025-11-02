@@ -1,7 +1,6 @@
 package org.chevalierlab.my.core.di
 
 import org.chevalierlab.my.announcement.bookmark.presentation.BookmarkViewModel
-import org.chevalierlab.my.announcement.main.data.core.AnnouncementDao
 import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementLocalDataSource
 import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementLocalDataSourceImpl
 import org.chevalierlab.my.announcement.main.data.datasource.AnnouncementRemoteDataSource
@@ -25,7 +24,6 @@ import org.chevalierlab.my.auth.resetpassword.data.repository.ResetPasswordRepos
 import org.chevalierlab.my.auth.resetpassword.presentation.ResetPasswordViewModel
 import org.chevalierlab.my.core.network.HttpClientFactory
 import org.chevalierlab.my.core.preferences.AppPreferences
-import org.chevalierlab.my.core.room.MyChevaDatabase
 import org.chevalierlab.my.dashboard.data.datasource.DashboardDataSource
 import org.chevalierlab.my.dashboard.data.datasource.DashboardDataSourceImpl
 import org.chevalierlab.my.dashboard.data.repository.DashboardRepositoryImpl

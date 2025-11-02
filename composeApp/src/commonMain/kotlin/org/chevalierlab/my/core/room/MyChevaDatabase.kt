@@ -7,12 +7,12 @@ import org.chevalierlab.my.announcement.main.data.core.AnnouncementEntity
 
 @Database(
     entities = [
-        _root_ide_package_.org.chevalierlab.my.announcement.main.data.core.AnnouncementEntity::class
+        AnnouncementEntity::class
     ],
     version = 1
 )
 abstract class MyChevaDatabase : RoomDatabase() {
 
-    abstract fun announcementDao(): org.chevalierlab.my.announcement.main.data.core.AnnouncementDao
+    abstract fun announcementDao(): AnnouncementDao
 
 }

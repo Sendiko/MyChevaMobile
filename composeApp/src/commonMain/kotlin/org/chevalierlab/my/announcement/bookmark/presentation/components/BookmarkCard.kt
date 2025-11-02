@@ -3,7 +3,6 @@ package org.chevalierlab.my.announcement.bookmark.presentation.components
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.BookmarkRemove
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
