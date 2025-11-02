@@ -9,12 +9,12 @@ interface AnnouncementRepository {
 
     fun getToken(): Flow<String>
 
-    suspend fun fetchAnnouncements(token: String): Result<List<org.chevalierlab.my.announcement.main.domain.models.Announcement>, DataError.Remote>
+    suspend fun fetchAnnouncements(token: String): Result<List<Announcement>, DataError.Remote>
 
-    fun loadAnnouncements(): Flow<List<org.chevalierlab.my.announcement.main.domain.models.Announcement>>
+    fun loadAnnouncements(): Flow<List<Announcement>>
 
-    suspend fun addBookmark(announcement: org.chevalierlab.my.announcement.main.domain.models.Announcement): Boolean
+    suspend fun addBookmark(announcement: Announcement): Boolean
 
-    suspend fun removeBookmark(announcement: org.chevalierlab.my.announcement.main.domain.models.Announcement): Boolean
+    suspend fun removeBookmark(announcement: Announcement): Boolean
 
 }

@@ -7,5 +7,5 @@ import org.chevalierlab.my.core.network.utils.Result
 interface AnnouncementRemoteDataSource {
     suspend fun getAnnouncements(
         token: String,
-    ): Result<org.chevalierlab.my.announcement.main.data.dto.AnnouncementResponse, DataError.Remote>
+    ): Result<AnnouncementResponse, DataError.Remote>
 }

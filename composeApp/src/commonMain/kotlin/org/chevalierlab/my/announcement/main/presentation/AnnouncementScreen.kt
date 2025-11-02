@@ -29,8 +29,8 @@ import org.jetbrains.compose.resources.painterResource
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
 @Composable
 fun SharedTransitionScope.AnnouncementScreen(
-    state: org.chevalierlab.my.announcement.main.presentation.AnnouncementState,
-    onEvent: (org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent) -> Unit,
+    state: AnnouncementState,
+    onEvent: (AnnouncementEvent) -> Unit,
     onNavigate: (destination: Any?) -> Unit,
     animatedContentScope: AnimatedContentScope
 ) {
@@ -39,14 +39,14 @@ fun SharedTransitionScope.AnnouncementScreen(
     LaunchedEffect(key1 = state.token) {
         if (state.token.isNotBlank()) {
             delay(300)
-            onEvent(_root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent.OnLoadAnnouncements(state.token))
+            onEvent(AnnouncementEvent.OnLoadAnnouncements(state.token))
         }
     }
 
     LaunchedEffect(key1 = state.notificationMessage) {
         if (state.notificationMessage.asString().isNotBlank()) {
             delay(2000)
-            onEvent(_root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent.OnClearState)
+            onEvent(AnnouncementEvent.OnClearState)
         }
     }
 
@@ -114,11 +114,11 @@ fun SharedTransitionScope.AnnouncementScreen(
                         }
                     }
                     items(state.announcements) { announcement ->
-                        _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.component.AnnouncementCard(
+                        AnnouncementCard(
                             announcement = announcement,
                             onAddBookMark = {
                                 onEvent(
-                                    _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent.OnAddBookmark(
+                                    AnnouncementEvent.OnAddBookmark(
                                         announcement.toDomain()
                                     )
                                 )

@@ -5,10 +5,10 @@ import org.chevalierlab.my.announcement.main.data.core.AnnouncementEntity
 
 interface AnnouncementLocalDataSource {
 
-    fun getAnnouncementsList(): Flow<List<org.chevalierlab.my.announcement.main.data.core.AnnouncementEntity>>
+    fun getAnnouncementsList(): Flow<List<AnnouncementEntity>>
 
-    suspend fun addAnnouncement(announcement: org.chevalierlab.my.announcement.main.data.core.AnnouncementEntity)
+    suspend fun addAnnouncement(announcement: AnnouncementEntity)
 
-    suspend fun deleteAnnouncement(announcement: org.chevalierlab.my.announcement.main.data.core.AnnouncementEntity)
+    suspend fun deleteAnnouncement(announcement: AnnouncementEntity)
 
 }

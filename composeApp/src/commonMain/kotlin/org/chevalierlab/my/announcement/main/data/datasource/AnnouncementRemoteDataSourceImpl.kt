@@ -11,9 +11,9 @@ import org.chevalierlab.my.core.network.utils.safeCall
 
 class AnnouncementRemoteDataSourceImpl(
     private val client: HttpClient
-): org.chevalierlab.my.announcement.main.data.datasource.AnnouncementRemoteDataSource {
-    override suspend fun getAnnouncements(token: String): Result<org.chevalierlab.my.announcement.main.data.dto.AnnouncementResponse, DataError.Remote> {
-        return safeCall<org.chevalierlab.my.announcement.main.data.dto.AnnouncementResponse> {
+): AnnouncementRemoteDataSource {
+    override suspend fun getAnnouncements(token: String): Result<AnnouncementResponse, DataError.Remote> {
+        return safeCall<AnnouncementResponse> {
             client.get("$LIVE_SERVER/announcement") {
                 bearerAuth(token)
             }

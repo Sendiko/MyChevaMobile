@@ -19,28 +19,28 @@ import org.chevalierlab.my.core.ui.utils.UiText
 import org.chevalierlab.my.core.ui.utils.asUiText
 
 class AnnouncementViewModel(
-    private val repo: org.chevalierlab.my.announcement.main.domain.AnnouncementRepository,
+    private val repo: AnnouncementRepository,
 ) : ViewModel() {
 
     private val _token = repo.getToken()
-    private val _state = MutableStateFlow(_root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementState())
+    private val _state = MutableStateFlow(AnnouncementState())
     val state = combine(_token, _state) { token, state ->
         state.copy(token = token)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),
-        _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementState()
+        AnnouncementState()
     )
 
-    fun onEvent(event: org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent) {
+    fun onEvent(event: AnnouncementEvent) {
         when (event) {
-            _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent.OnClearState -> clearState()
+            AnnouncementEvent.OnClearState -> clearState()
 
-            is org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent.OnAddBookmark -> addBookmark(event.announcement)
+            is AnnouncementEvent.OnAddBookmark -> addBookmark(event.announcement)
 
-            is org.chevalierlab.my.announcement.main.presentation.AnnouncementEvent.OnLoadAnnouncements -> loadAnnouncements(event.token)
+            is AnnouncementEvent.OnLoadAnnouncements -> loadAnnouncements(event.token)
         }
     }
 
-    private fun addBookmark(announcement: org.chevalierlab.my.announcement.main.domain.models.Announcement) {
+    private fun addBookmark(announcement: Announcement) {
 
         viewModelScope.launch(Dispatchers.IO) {
             val save = repo.addBookmark(announcement)
@@ -76,7 +76,7 @@ class AnnouncementViewModel(
                 .onSuccess { result ->
                     _state.update { state ->
                         state.copy(
-                            announcements = result.map { _root_ide_package_.org.chevalierlab.my.announcement.main.presentation.AnnouncementUi.Companion.fromDomain(it) },
+                            announcements = result.map { AnnouncementUi.fromDomain(it) },
                             isLoading = false
                         )
                     }

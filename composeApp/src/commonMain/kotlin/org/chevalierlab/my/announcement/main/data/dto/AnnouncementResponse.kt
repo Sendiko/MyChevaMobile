@@ -10,7 +10,7 @@ data class AnnouncementResponse(
     val message: String,
 
     @SerialName("announcements")
-    val announcements: List<org.chevalierlab.my.announcement.main.data.dto.AnnouncementsItem>,
+    val announcements: List<AnnouncementsItem>,
 
     @SerialName("status")
     val status: Int

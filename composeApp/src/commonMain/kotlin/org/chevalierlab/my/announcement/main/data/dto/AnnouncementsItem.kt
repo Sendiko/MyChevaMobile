@@ -23,7 +23,7 @@ data class AnnouncementsItem(
     val userId: Int,
 
     @SerialName("user")
-    val userItem: org.chevalierlab.my.announcement.main.data.dto.UserItem,
+    val userItem: UserItem,
 
     @SerialName("content")
     val content: String,
@@ -32,8 +32,8 @@ data class AnnouncementsItem(
     val updatedAt: String,
 )
 
-fun org.chevalierlab.my.announcement.main.data.dto.AnnouncementsItem.toDomain(): org.chevalierlab.my.announcement.main.domain.models.Announcement {
-    return _root_ide_package_.org.chevalierlab.my.announcement.main.domain.models.Announcement(
+fun AnnouncementsItem.toDomain(): Announcement {
+    return Announcement(
         id = this.id,
         profileUrl = this.userItem.profileUrl ?: "",
         username = this.userItem.name,

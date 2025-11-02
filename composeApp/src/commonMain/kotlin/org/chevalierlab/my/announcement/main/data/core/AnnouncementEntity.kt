@@ -15,8 +15,8 @@ data class AnnouncementEntity(
     val content: String,
     val imageUrl: String = "",
 ) {
-    fun toDomain(): org.chevalierlab.my.announcement.main.domain.models.Announcement {
-        return _root_ide_package_.org.chevalierlab.my.announcement.main.domain.models.Announcement(
+    fun toDomain(): Announcement {
+        return Announcement(
             id = id,
             profileUrl = profileUrl,
             username = username,

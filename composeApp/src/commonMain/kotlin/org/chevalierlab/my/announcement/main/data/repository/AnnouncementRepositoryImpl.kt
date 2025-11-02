@@ -15,35 +15,35 @@ import kotlin.collections.map
 
 class AnnouncementRepositoryImpl(
     private val appPreferences: AppPreferences,
-    private val remoteDataSource: org.chevalierlab.my.announcement.main.data.datasource.AnnouncementRemoteDataSource,
-    private val localDataSource: org.chevalierlab.my.announcement.main.data.datasource.AnnouncementLocalDataSource
-): org.chevalierlab.my.announcement.main.domain.AnnouncementRepository {
+    private val remoteDataSource: AnnouncementRemoteDataSource,
+    private val localDataSource: AnnouncementLocalDataSource
+): AnnouncementRepository {
     override fun getToken(): Flow<String> {
         return appPreferences.getToken()
     }
 
-    override suspend fun fetchAnnouncements(token: String): Result<List<org.chevalierlab.my.announcement.main.domain.models.Announcement>, DataError.Remote> {
+    override suspend fun fetchAnnouncements(token: String): Result<List<Announcement>, DataError.Remote> {
         return when (val response = remoteDataSource.getAnnouncements(token)) {
-            is org.chevalierlab.my.core.network.utils.Result.Success -> {
+            is Result.Success -> {
                 val data = response.data
                 Result.Success(data.announcements.map { it.toDomain() })
             }
-            is org.chevalierlab.my.core.network.utils.Result.Error -> {
+            is Result.Error -> {
                 Result.Error(response.error)
             }
         }
     }
 
-    override fun loadAnnouncements(): Flow<List<org.chevalierlab.my.announcement.main.domain.models.Announcement>> {
+    override fun loadAnnouncements(): Flow<List<Announcement>> {
         return localDataSource.getAnnouncementsList().map { announcements ->
             announcements.map { it.toDomain() }
         }
     }
 
-    override suspend fun addBookmark(announcement: org.chevalierlab.my.announcement.main.domain.models.Announcement): Boolean {
+    override suspend fun addBookmark(announcement: Announcement): Boolean {
         try {
             val announcementEntity =
-                _root_ide_package_.org.chevalierlab.my.announcement.main.data.core.AnnouncementEntity(
+                AnnouncementEntity(
                     id = announcement.id,
                     profileUrl = announcement.profileUrl,
                     username = announcement.username,
@@ -58,10 +58,10 @@ class AnnouncementRepositoryImpl(
         }
     }
 
-    override suspend fun removeBookmark(announcement: org.chevalierlab.my.announcement.main.domain.models.Announcement): Boolean {
+    override suspend fun removeBookmark(announcement: Announcement): Boolean {
         try {
             val announcementEntity =
-                _root_ide_package_.org.chevalierlab.my.announcement.main.data.core.AnnouncementEntity(
+                AnnouncementEntity(
                     id = announcement.id,
                     profileUrl = announcement.profileUrl,
                     username = announcement.username,
