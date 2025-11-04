@@ -19,7 +19,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
-import mychevamobile.composeapp.generated.resources.empty
+import mychevamobile.composeapp.generated.resources.not_found
 import org.chevalierlab.my.core.navigation.RepliesScreen
 import org.chevalierlab.my.core.navigation.PostScreen
 import org.chevalierlab.my.core.ui.components.CardSkeleton
@@ -122,7 +122,7 @@ fun SharedTransitionScope.ForumScreen(
                             ) {
                                 Image(
                                     modifier = Modifier.size(256.dp),
-                                    painter = painterResource(Res.drawable.empty),
+                                    painter = painterResource(Res.drawable.not_found),
                                     contentDescription = "Konten tidak ditemukan."
                                 )
                             }

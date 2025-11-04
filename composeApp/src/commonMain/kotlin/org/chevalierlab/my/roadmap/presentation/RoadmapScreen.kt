@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.mycheva.app.roadmap.presentation.RoadMapEvent
 import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
-import mychevamobile.composeapp.generated.resources.empty
+import mychevamobile.composeapp.generated.resources.not_found
 import org.chevalierlab.my.core.ui.components.CardSkeleton
 import org.chevalierlab.my.core.ui.components.CenteredAppBar
 import org.chevalierlab.my.core.ui.layout.NotificationBox
@@ -86,7 +86,7 @@ fun SharedTransitionScope.RoadMapScreen(
                             ) {
                                 Image(
                                     modifier = Modifier.size(256.dp),
-                                    painter = painterResource(resource = Res.drawable.empty),
+                                    painter = painterResource(resource = Res.drawable.not_found),
                                     contentDescription = "Konten tidak ditemukan."
                                 )
                             }
