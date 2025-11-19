@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
-import mychevamobile.composeapp.generated.resources.empty
+import mychevamobile.composeapp.generated.resources.not_found
 import org.chevalierlab.my.core.ui.components.CenteredAppBar
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.PoppinsText
@@ -116,7 +116,7 @@ fun SharedTransitionScope.MeetingsScreen(
                         ) {
                             Image(
                                 modifier = Modifier.size(256.dp),
-                                painter = painterResource(Res.drawable.empty),
+                                painter = painterResource(Res.drawable.not_found),
                                 contentDescription = "Konten tidak ditemukan."
                             )
                         }

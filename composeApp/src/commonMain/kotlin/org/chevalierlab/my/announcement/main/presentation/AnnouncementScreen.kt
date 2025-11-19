@@ -17,7 +17,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
-import mychevamobile.composeapp.generated.resources.empty
+import mychevamobile.composeapp.generated.resources.not_found
 import org.chevalierlab.my.announcement.main.presentation.component.AnnouncementCard
 import org.chevalierlab.my.core.navigation.BookmarkScreen
 import org.chevalierlab.my.core.ui.components.CardSkeleton
@@ -108,7 +108,7 @@ fun SharedTransitionScope.AnnouncementScreen(
                             ) {
                                 Image(
                                     modifier = Modifier.size(256.dp),
-                                    painter = painterResource(resource = Res.drawable.empty),
+                                    painter = painterResource(resource = Res.drawable.not_found),
                                     contentDescription = "Konten tidak ditemukan."
                                 )
                             }
