@@ -24,7 +24,7 @@ data class LoginResponse(
 data class UserLoginItem(
 
     @SerialName("profileUrl")
-    val profileUrl: String,
+    val profileUrl: String?,
 
     @SerialName("name")
     val name: String,
@@ -37,7 +37,7 @@ fun LoginResponse.toDomain(): UserWithToken {
     return UserWithToken(
         id = userLoginItem.id,
         name = userLoginItem.name,
-        profileUrl = userLoginItem.profileUrl,
+        profileUrl = userLoginItem.profileUrl ?: "",
         token = token
     )
 }
