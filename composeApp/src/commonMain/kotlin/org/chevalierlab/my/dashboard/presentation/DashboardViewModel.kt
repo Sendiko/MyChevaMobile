@@ -106,9 +106,12 @@ class DashboardViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             repository.getUser(token, userId)
                 .onSuccess { user ->
+                    val name = if (user.data.fullName.split(" ").first() == "Muhammad" || user.data.fullName.split(" ").first() == "Mochammad") {
+                        user.data.fullName.split(" ")[1]
+                    } else user.data.fullName.split(" ").first()
                     _state.update {
                         it.copy(
-                            name = user.name,
+                            name = name,
                             isLoading = false,
                             divisionId = user.data.division.id.toString()
                         )
