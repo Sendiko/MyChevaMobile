@@ -3,6 +3,7 @@ package org.chevalierlab.my.forum.replies.presentation.component
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -14,6 +15,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.Neutral600
+import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 import org.chevalierlab.my.core.ui.theme.Primary500
 import org.chevalierlab.my.core.ui.utils.timeAgo
 import org.chevalierlab.my.forum.main.presentation.ForumUi
@@ -47,9 +49,16 @@ fun PostCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    PoppinsText(
-                        text = forum.username,
+                    val name = if (forum.data.data.fullName.split(" ").first() == "Muhammad" || forum.data.data.fullName.split(" ").first() == "Mochamad")
+                        forum.data.data.fullName.split(" ")[1]
+                    else forum.data.data.fullName.split(" ").first()
+                    Text(
+                        text = name,
+                        fontFamily = PoppinsFamily(),
                         fontSize = 18.sp
+                    )
+                    Text(
+                        text = "@${forum.username}"
                     )
                 }
                 PoppinsText(

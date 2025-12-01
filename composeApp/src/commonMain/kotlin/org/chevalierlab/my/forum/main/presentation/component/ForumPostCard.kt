@@ -54,10 +54,16 @@ fun ForumPostCard(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
+                        val name = if (forum.data.data.fullName.split(" ").first() == "Muhammad" || forum.data.data.fullName.split(" ").first() == "Mochamad")
+                            forum.data.data.fullName.split(" ")[1]
+                        else forum.data.data.fullName.split(" ").first()
                         Text(
-                            text = forum.username,
+                            text = name,
                             fontFamily = PoppinsFamily(),
                             fontSize = 18.sp
+                        )
+                        Text(
+                            text = "@${forum.username}"
                         )
                     }
                     PoppinsText(
