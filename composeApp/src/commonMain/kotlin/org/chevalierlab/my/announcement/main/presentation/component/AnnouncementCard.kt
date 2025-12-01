@@ -3,13 +3,13 @@ package org.chevalierlab.my.announcement.main.presentation.component
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,8 +20,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import org.chevalierlab.my.BASE_URL
 import org.chevalierlab.my.announcement.main.presentation.AnnouncementUi
-import org.chevalierlab.my.core.network.LIVE_SERVER
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.Neutral50
 import org.chevalierlab.my.core.ui.theme.Neutral900
@@ -74,7 +74,7 @@ fun AnnouncementCard(
                 }
             }
             AsyncImage(
-                model = "$LIVE_SERVER/public${announcement.imageUrl}",
+                model = "$BASE_URL/public${announcement.imageUrl}",
                 modifier = Modifier.fillMaxWidth()
                     .clip(RoundedCornerShape(8.dp)),
                 contentDescription = announcement.title,
