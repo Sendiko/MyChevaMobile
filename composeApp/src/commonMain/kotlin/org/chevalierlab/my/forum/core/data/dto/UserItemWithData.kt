@@ -1,11 +1,12 @@
 package org.chevalierlab.my.forum.core.data.dto
 
-import org.chevalierlab.my.forum.core.domain.UserWithRole
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import org.chevalierlab.my.forum.main.data.dto.UserDatumOnly
+import org.chevalierlab.my.forum.main.data.dto.UserItemWithDataOnly
 
 @Serializable
-data class UserItemWithRole(
+data class UserItemWithData(
 
     @SerialName("profileUrl")
     val profileUrl: String,
@@ -19,14 +20,16 @@ data class UserItemWithRole(
     @SerialName("id")
     val id: Int,
 
-    @SerialName("Role")
-    val roleItem: RoleItem
+    @SerialName("UserDatum")
+    val userData: UserDatumOnly
 )
 
-fun UserItemWithRole.toDomain(): UserWithRole {
-    return UserWithRole(
+fun UserItemWithData.toDomain(): UserItemWithDataOnly {
+    return UserItemWithDataOnly(
         name = name,
         profileUrl = profileUrl,
-        role = roleItem.toDomain()
+        password = password,
+        id = id,
+        userData = userData,
     )
 }

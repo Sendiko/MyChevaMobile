@@ -17,7 +17,6 @@ import org.chevalierlab.my.core.ui.theme.Neutral600
 import org.chevalierlab.my.core.ui.theme.Primary500
 import org.chevalierlab.my.core.ui.utils.timeAgo
 import org.chevalierlab.my.forum.main.presentation.ForumUi
-import org.chevalierlab.my.forum.main.presentation.component.RoleChip
 
 @Composable
 fun PostCard(
@@ -52,7 +51,6 @@ fun PostCard(
                         text = forum.username,
                         fontSize = 18.sp
                     )
-                    RoleChip(role = forum.role)
                 }
                 PoppinsText(
                     text = timeAgo(forum.time),

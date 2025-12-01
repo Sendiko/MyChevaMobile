@@ -1,8 +1,7 @@
 package org.chevalierlab.my.forum.main.presentation
 
 import org.chevalierlab.my.forum.core.domain.Forum
-import org.chevalierlab.my.forum.core.domain.Role
-import org.chevalierlab.my.forum.core.domain.UserWithRole
+import org.chevalierlab.my.forum.main.domain.models.UserOnly
 
 data class ForumUi(
     val id: String,
@@ -11,19 +10,17 @@ data class ForumUi(
     val time: String,
     val content: String,
     val comment: String,
-    val role: String,
+    val data: UserOnly
 ) {
     fun toDomain(): Forum {
         return Forum(
             id = id,
             profileUrl = profileUrl,
-            user = UserWithRole(
+            user = UserOnly(
                 name = username,
                 profileUrl = profileUrl,
-                role = Role(
-                    id = 0,
-                    name = role
-                )
+                id = data.id,
+                data = data.data,
             ),
             time = time,
             content = content,
@@ -39,7 +36,7 @@ data class ForumUi(
                 time = forum.time,
                 content = forum.content,
                 comment = forum.comment,
-                role = forum.user.role.name
+                data = forum.user
             )
         }
     }

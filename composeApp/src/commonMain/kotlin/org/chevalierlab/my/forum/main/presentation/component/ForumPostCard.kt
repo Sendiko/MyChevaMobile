@@ -59,7 +59,6 @@ fun ForumPostCard(
                             fontFamily = PoppinsFamily(),
                             fontSize = 18.sp
                         )
-                        RoleChip(role = forum.role)
                     }
                     PoppinsText(
                         text = timeAgo(forum.time),

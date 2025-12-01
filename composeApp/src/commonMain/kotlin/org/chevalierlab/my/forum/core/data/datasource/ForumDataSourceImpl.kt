@@ -3,6 +3,7 @@ package org.chevalierlab.my.forum.core.data.datasource
 import com.mycheva.app.forum.replies.data.dto.PostReplyRequest
 import io.ktor.client.*
 import io.ktor.client.request.*
+import org.chevalierlab.my.APP_VERSION
 import org.chevalierlab.my.core.network.utils.DataError
 import org.chevalierlab.my.core.network.utils.Result
 import org.chevalierlab.my.core.network.utils.safeCall
@@ -17,7 +18,7 @@ class ForumDataSourceImpl(
 ) : ForumDataSource {
     override suspend fun getForums(token: String): Result<GetForumsResponse, DataError.Remote> {
         return safeCall<GetForumsResponse> {
-            client.get("forum") {
+            client.get("forum?version=${APP_VERSION}") {
                 bearerAuth(token)
             }
         }
@@ -40,7 +41,7 @@ class ForumDataSourceImpl(
         forumId: String
     ): Result<GetForumResponse, DataError.Remote> {
         return safeCall<GetForumResponse> {
-            client.get("forum/$forumId") {
+            client.get("forum/$forumId?version=$APP_VERSION") {
                 bearerAuth(token)
             }
         }

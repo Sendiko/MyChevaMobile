@@ -12,10 +12,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import org.chevalierlab.my.forum.replies.presentation.RepliesUi
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.utils.timeAgo
-import org.chevalierlab.my.forum.main.presentation.component.RoleChip
+import org.chevalierlab.my.forum.replies.presentation.RepliesUi
 
 @Composable
 fun RepliesCard(
@@ -54,7 +53,6 @@ fun RepliesCard(
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp
                     )
-                    RoleChip(role = comment.role)
                 }
             }
             PoppinsText(

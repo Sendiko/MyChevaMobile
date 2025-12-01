@@ -1,8 +1,10 @@
 package org.chevalierlab.my.forum.core.data.dto
 
-import org.chevalierlab.my.forum.replies.domain.Replies
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import org.chevalierlab.my.forum.main.data.dto.UserItemWithDataOnly
+import org.chevalierlab.my.forum.main.data.dto.toDomain
+import org.chevalierlab.my.forum.replies.domain.Replies
 
 @Serializable
 data class RepliesItem(
@@ -26,9 +28,8 @@ data class RepliesItem(
     val updatedAt: String,
 
     @SerialName("user")
-    val userItemWithRole: UserItemWithRole,
-
-    )
+    val userItemWithData: UserItemWithDataOnly
+)
 
 fun RepliesItem.toDomain(): Replies {
     return Replies(
@@ -36,7 +37,7 @@ fun RepliesItem.toDomain(): Replies {
         userId = userId,
         forumId = forumId,
         content = content,
-        user = userItemWithRole.toDomain(),
+        user = userItemWithData.toDomain(),
         time = createdAt
     )
 }

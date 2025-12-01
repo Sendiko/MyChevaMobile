@@ -50,8 +50,8 @@ object HttpClientFactory {
                 }
             }
             defaultRequest {
-                url(BASE_URL)
                 contentType(ContentType.Application.Json)
+                url(BASE_URL)
             }
         }
     }

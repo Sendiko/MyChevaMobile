@@ -1,8 +1,10 @@
 package org.chevalierlab.my.forum.core.data.dto
 
-import org.chevalierlab.my.forum.core.domain.Forum
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import org.chevalierlab.my.forum.core.domain.Forum
+import org.chevalierlab.my.forum.main.data.dto.UserItemWithDataOnly
+import org.chevalierlab.my.forum.main.data.dto.toDomain
 
 @Serializable
 data class ForumItems(
@@ -17,7 +19,7 @@ data class ForumItems(
     val userId: Int,
 
     @SerialName("user")
-    val userItemWithRole: UserItemWithRole,
+    val userItemWithDataOnly: UserItemWithDataOnly,
 
     @SerialName("Replies")
     val replies: List<RepliesItem>,
@@ -32,8 +34,8 @@ data class ForumItems(
 fun ForumItems.toDomain(): Forum {
     return Forum(
         id = id.toString(),
-        profileUrl = userItemWithRole.profileUrl,
-        user = userItemWithRole.toDomain(),
+        profileUrl = userItemWithDataOnly.profileUrl,
+        user = userItemWithDataOnly.toDomain(),
         time = createdAt,
         content = content,
         comment = replies.size.toString()

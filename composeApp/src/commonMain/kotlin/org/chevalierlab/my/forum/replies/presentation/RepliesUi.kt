@@ -1,5 +1,6 @@
 package org.chevalierlab.my.forum.replies.presentation
 
+import org.chevalierlab.my.forum.main.domain.models.UserDataOnly
 import org.chevalierlab.my.forum.replies.domain.Replies
 
 data class RepliesUi(
@@ -8,7 +9,7 @@ data class RepliesUi(
     val username: String,
     val time: String,
     val content: String,
-    val role: String,
+    val data: UserDataOnly
 ) {
     companion object {
         fun fromDomain(replies: Replies): RepliesUi {
@@ -18,7 +19,7 @@ data class RepliesUi(
                 username = replies.user.name,
                 time = replies.time,
                 content = replies.content,
-                role = replies.user.role.name
+                data = replies.user.data
             )
         }
     }
