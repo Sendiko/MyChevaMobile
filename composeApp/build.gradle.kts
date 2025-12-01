@@ -156,9 +156,20 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
+    signingConfigs {
+        register("release") {
+            storeFile = file(localProps.getProperty("store.file"))
+            storePassword = localProps.getProperty("store.password")
+            keyAlias = localProps.getProperty("key.alias")
+            keyPassword = localProps.getProperty("key.password")
+        }
+    }
+
     buildTypes {
         getByName("release") {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
