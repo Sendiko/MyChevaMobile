@@ -21,12 +21,16 @@ import org.jetbrains.compose.resources.painterResource
 fun SplashScreen(
     modifier: Modifier = Modifier,
     state: SplashScreenState,
-    onNavigate: (destination: Any) -> Unit
+    onNavigate: (destination: Any) -> Unit,
+    onEvent: (SplashEvent) -> Unit
 ) {
-    LaunchedEffect(key1 = state.token) {
+    LaunchedEffect(key1 = state.token, key2 = state.isLoading) {
         if (state.token.isNotBlank()) {
             delay(1000)
-            onNavigate(MainGraph)
+            onEvent(SplashEvent.OnGetLatestAppVersion)
+            if (!state.isLoading) {
+                onNavigate(MainGraph)
+            }
         } else {
             delay(1000)
             onNavigate(LoginScreen)
