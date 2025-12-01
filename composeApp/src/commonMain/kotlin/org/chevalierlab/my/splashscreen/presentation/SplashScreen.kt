@@ -19,7 +19,6 @@ import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun SplashScreen(
-    modifier: Modifier = Modifier,
     state: SplashScreenState,
     onNavigate: (destination: Any) -> Unit,
     onEvent: (SplashEvent) -> Unit

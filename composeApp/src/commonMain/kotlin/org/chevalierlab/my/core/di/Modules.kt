@@ -59,6 +59,8 @@ import org.chevalierlab.my.roadmap.data.repository.RoadMapRepositoryImpl
 import org.chevalierlab.my.roadmap.domain.RoadMapRepository
 import org.chevalierlab.my.roadmap.presentation.RoadMapViewModel
 import org.chevalierlab.my.splashscreen.data.SplashRepositoryImpl
+import org.chevalierlab.my.splashscreen.data.datasource.SplashDataSource
+import org.chevalierlab.my.splashscreen.data.datasource.SplashDataSourceImpl
 import org.chevalierlab.my.splashscreen.domain.SplashRepository
 import org.chevalierlab.my.splashscreen.presentation.SplashViewModel
 import org.koin.core.module.Module
@@ -71,6 +73,7 @@ expect val platformModules: Module
 val sharedModules = module {
     single { HttpClientFactory.create(get()) }
 
+    singleOf(::SplashDataSourceImpl).bind<SplashDataSource>()
     singleOf(::SplashRepositoryImpl).bind<SplashRepository>()
     singleOf(::LoginDataSourceImpl).bind<LoginDataSource>()
     singleOf(::LoginRepositoryImpl).bind<LoginRepository>()
