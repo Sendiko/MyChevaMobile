@@ -3,32 +3,33 @@ agp = "8.12.3"
 android-compileSdk = "36"
 android-minSdk = "24"
 android-targetSdk = "36"
-androidx-activity = "1.11.0"
+androidx-activity = "1.12.0"
 androidx-appcompat = "1.7.1"
 androidx-core = "1.17.0"
 androidx-espresso = "3.7.0"
-androidx-lifecycle = "2.9.5"
+androidx-lifecycle = "2.9.6"
 androidx-testExt = "1.3.0"
 camerak = "0.0.12"
-composeMultiplatform = "1.9.2"
+composeMultiplatform = "1.9.3"
 junit = "4.13.2"
 kotlin = "2.2.21"
 navigationCompose = "2.9.1"
-datastore = "1.1.7"
+datastore = "1.2.0"
 kotlinxSerializationJson = "1.9.0"
 koin = "4.1.1"
-ktor = "3.3.1"
+ktor = "3.3.3"
 barcodeScanning = "17.3.0"
 camera = "1.5.1"
 accompanist = "0.37.3"
 kotlinxDatetime = "0.7.1"
 coil = "3.3.0"
 qr_scanner_plugin = "0.0.8"
-firebase-bom = "34.5.0"
+firebase-bom = "34.6.0"
 google-services-plugin = "4.4.4"
-room = "2.8.3"
-sqlite = "2.6.1"
+room = "2.8.4"
+sqlite = "2.6.2"
 ksp = "2.2.21-2.0.4"
+buildConfig = "6.0.6" # Check for latest version
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -102,3 +103,4 @@ kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", versio
 gmsGoogleServices = { id = "com.google.gms.google-services", version.ref = "google-services-plugin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 room = { id = "androidx.room", version.ref = "room" }
+buildConfig = { id = "com.github.gmazzo.buildconfig", version.ref = "buildConfig" }

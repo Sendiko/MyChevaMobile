@@ -9,6 +9,24 @@ plugins {
     alias(libs.plugins.gmsGoogleServices)
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
+    alias(libs.plugins.buildConfig)
+}
+
+version = "1.0.0-rc02"
+val versionCode = "10"
+
+buildConfig {
+    // 1. Set the package name where the BuildConfig class will be generated
+    packageName("org.chevalierlab.my")
+
+    // 2. Define the source set (usually commonMain so all platforms can see it)
+    useKotlinOutput { topLevelConstants = true } // Optional: makes fields top-level consts
+
+    // 3. Create the field
+    buildConfigField("String", "APP_VERSION", "\"${project.version}\"")
+
+    // You can also add integer version codes
+     buildConfigField("int", "APP_VERSION_CODE", versionCode)
 }
 
 kotlin {
@@ -119,8 +137,8 @@ android {
         applicationId = "org.chevalierlab.my"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 9
-        versionName = "1.0.0-rc01"
+        versionName = "1.0.0-rc02"
+        versionCode = 10
     }
     packaging {
         resources {
