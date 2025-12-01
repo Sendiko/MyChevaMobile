@@ -83,6 +83,7 @@ fun App() {
 
                         SplashScreen(
                             state = state,
+                            onEvent = viewModel::onEvent,
                             onNavigate = {
                                 navController.navigate(it) {
                                     popUpTo(it) { inclusive = true }

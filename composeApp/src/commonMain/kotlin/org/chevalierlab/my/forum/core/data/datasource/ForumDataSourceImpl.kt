@@ -1,12 +1,8 @@
 package org.chevalierlab.my.forum.core.data.datasource
 
 import com.mycheva.app.forum.replies.data.dto.PostReplyRequest
-import io.ktor.client.HttpClient
-import io.ktor.client.request.bearerAuth
-import io.ktor.client.request.get
-import io.ktor.client.request.post
-import io.ktor.client.request.setBody
-import org.chevalierlab.my.core.network.LIVE_SERVER
+import io.ktor.client.*
+import io.ktor.client.request.*
 import org.chevalierlab.my.core.network.utils.DataError
 import org.chevalierlab.my.core.network.utils.Result
 import org.chevalierlab.my.core.network.utils.safeCall
@@ -21,7 +17,7 @@ class ForumDataSourceImpl(
 ) : ForumDataSource {
     override suspend fun getForums(token: String): Result<GetForumsResponse, DataError.Remote> {
         return safeCall<GetForumsResponse> {
-            client.get("$LIVE_SERVER/forum") {
+            client.get("forum") {
                 bearerAuth(token)
             }
         }
@@ -32,7 +28,7 @@ class ForumDataSourceImpl(
         request: ForumPostRequest
     ): Result<ForumPostResponse, DataError.Remote> {
         return safeCall<ForumPostResponse> {
-            client.post("$LIVE_SERVER/forum") {
+            client.post("forum") {
                 bearerAuth(token)
                 setBody(request)
             }
@@ -44,7 +40,7 @@ class ForumDataSourceImpl(
         forumId: String
     ): Result<GetForumResponse, DataError.Remote> {
         return safeCall<GetForumResponse> {
-            client.get("$LIVE_SERVER/forum/$forumId") {
+            client.get("forum/$forumId") {
                 bearerAuth(token)
             }
         }
@@ -55,7 +51,7 @@ class ForumDataSourceImpl(
         request: PostReplyRequest
     ): Result<PostReplyResponse, DataError.Remote> {
         return safeCall<PostReplyResponse> {
-            client.post("$LIVE_SERVER/replies") {
+            client.post("replies") {
                 bearerAuth(token)
                 setBody(request)
             }

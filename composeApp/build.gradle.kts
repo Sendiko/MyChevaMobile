@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.*
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -15,6 +16,13 @@ plugins {
 version = "1.0.0-rc02"
 val versionCode = "10"
 
+val localProps = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) load(file.inputStream())
+}
+val env = project.findProperty("env") as? String ?: "dev"
+val baseUrl = localProps.getProperty("$env.baseUrl") ?: ""
+
 buildConfig {
     // 1. Set the package name where the BuildConfig class will be generated
     packageName("org.chevalierlab.my")
@@ -26,7 +34,10 @@ buildConfig {
     buildConfigField("String", "APP_VERSION", "\"${project.version}\"")
 
     // You can also add integer version codes
-     buildConfigField("int", "APP_VERSION_CODE", versionCode)
+    buildConfigField("int", "APP_VERSION_CODE", versionCode)
+
+    buildConfigField("BASE_URL", baseUrl)
+    buildConfigField("IS_PROD", env == "prod")
 }
 
 kotlin {
@@ -35,7 +46,7 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
-    
+
     listOf(
         iosArm64(),
         iosSimulatorArm64()
@@ -45,7 +56,7 @@ kotlin {
             isStatic = true
         }
     }
-    
+
     sourceSets {
         androidMain.dependencies {
             implementation(compose.preview)

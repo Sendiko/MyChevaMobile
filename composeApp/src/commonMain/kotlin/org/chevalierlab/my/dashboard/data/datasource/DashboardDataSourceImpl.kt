@@ -2,7 +2,6 @@ package org.chevalierlab.my.dashboard.data.datasource
 
 import io.ktor.client.*
 import io.ktor.client.request.*
-import org.chevalierlab.my.core.network.LIVE_SERVER
 import org.chevalierlab.my.core.network.utils.DataError
 import org.chevalierlab.my.core.network.utils.Result
 import org.chevalierlab.my.core.network.utils.safeCall
@@ -17,7 +16,7 @@ class DashboardDataSourceImpl(
         id: String
     ): Result<GetUserResponse, DataError.Remote> {
         return safeCall<GetUserResponse> {
-            client.get("$LIVE_SERVER/userdata/$id") {
+            client.get("userdata/$id") {
                 bearerAuth(token)
             }
         }
@@ -25,7 +24,7 @@ class DashboardDataSourceImpl(
 
     override suspend fun getMeetings(token: String): Result<GetMeetingsResponse, DataError.Remote> {
         return safeCall<GetMeetingsResponse> {
-            client.get("$LIVE_SERVER/event") {
+            client.get("event") {
                 bearerAuth(token)
             }
         }
