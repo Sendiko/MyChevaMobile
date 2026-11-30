@@ -4,10 +4,9 @@ import java.util.*
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.kotlinSerialization)
-    alias(libs.plugins.androidApplication)
+    alias(libs.plugins.androidKmpLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    alias(libs.plugins.gmsGoogleServices)
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
     alias(libs.plugins.buildConfig)
@@ -41,10 +40,20 @@ buildConfig {
 }
 
 kotlin {
-    androidTarget {
+    android {
+        namespace = "org.chevalierlab.my.shared"
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        minSdk = libs.versions.android.minSdk.get().toInt()
+
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)
         }
+
+        androidResources {
+            enable = true
+        }
+
+        withHostTest { }
     }
 
     listOf(
@@ -60,11 +69,9 @@ kotlin {
     sourceSets {
         androidMain.dependencies {
             implementation(compose.preview)
-            implementation(libs.androidx.activity.compose)
 
             /* Koin Android */
             implementation(libs.koin.android)
-            implementation(libs.koin.androidx.compose)
 
             /* Ktor OkHttp */
             implementation(libs.ktor.client.okhttp)
@@ -75,9 +82,6 @@ kotlin {
             implementation(libs.camera.view)
             implementation(libs.accompanist.permission)
             implementation(libs.mlkit.barcode.scanning)
-
-            /* Firebase Messaging */
-            implementation(libs.firebase.messaging)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -140,50 +144,14 @@ kotlin {
     }
 }
 
-android {
-    namespace = "org.chevalierlab.my"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
-
-    defaultConfig {
-        applicationId = "org.chevalierlab.my"
-        minSdk = libs.versions.android.minSdk.get().toInt()
-        targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionName = "1.0.0-rc02"
-        versionCode = 10
-    }
-    packaging {
-        resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
-        }
-    }
-
-    signingConfigs {
-        register("release") {
-            storeFile = file(localProps.getProperty("store.file"))
-            storePassword = localProps.getProperty("store.password")
-            keyAlias = localProps.getProperty("key.alias")
-            keyPassword = localProps.getProperty("key.password")
-        }
-    }
-
-    buildTypes {
-        getByName("release") {
-            isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("release")
-        }
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-}
-
 room {
     schemaDirectory("$projectDir/schemas")
 }
 
 dependencies {
-    ksp(libs.room.compiler)
-    debugImplementation(compose.uiTooling)
+    add("kspAndroid", libs.room.compiler)
+    add("kspIosArm64", libs.room.compiler)
+    add("kspIosSimulatorArm64", libs.room.compiler)
+    "androidRuntimeClasspath"(compose.uiTooling)
 }
 
