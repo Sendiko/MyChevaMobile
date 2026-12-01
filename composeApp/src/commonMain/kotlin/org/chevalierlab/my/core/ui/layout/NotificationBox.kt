@@ -1,14 +1,9 @@
 package org.chevalierlab.my.core.ui.layout
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.TextStyle
 import org.chevalierlab.my.core.ui.layout.library.ContentBoxWithNotification
-import org.chevalierlab.my.core.ui.theme.Error
-import org.chevalierlab.my.core.ui.theme.Info
-import org.chevalierlab.my.core.ui.theme.Neutral50
-import org.chevalierlab.my.core.ui.theme.PoppinsFamily
-import org.chevalierlab.my.core.ui.theme.Success
+import org.chevalierlab.my.core.ui.theme.ChevaTheme
 
 @Composable
 fun NotificationBox(
@@ -17,17 +12,18 @@ fun NotificationBox(
     isLoading: Boolean = false,
     content: @Composable () -> Unit
 ) {
+    val extendedColors = ChevaTheme.colors
     ContentBoxWithNotification(
         message = message,
         isErrorNotification = isErrorNotification,
         isLoading = isLoading,
-        containerColor = Success,
-        contentColor = Neutral50,
-        errorContainerColor = Error,
-        contentErrorColor = Neutral50,
-        loadingContainerColor = Info,
-        loadingContentColor = Neutral50,
-        textStyle = TextStyle(fontFamily = PoppinsFamily()),
+        containerColor = extendedColors.success,
+        contentColor = extendedColors.onSuccess,
+        errorContainerColor = MaterialTheme.colorScheme.error,
+        contentErrorColor = MaterialTheme.colorScheme.onError,
+        loadingContainerColor = extendedColors.info,
+        loadingContentColor = extendedColors.onInfo,
+        textStyle = MaterialTheme.typography.bodyMedium,
         content = content
     )
 }

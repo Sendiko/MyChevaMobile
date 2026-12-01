@@ -16,7 +16,7 @@ fun PoppinsText(
     text: String,
     fontSize: TextUnit = TextUnit.Unspecified,
     fontWeight: FontWeight = FontWeight.Normal,
-    color: Color = Color.Black,
+    color: Color = Color.Unspecified,
     textAlign: TextAlign = TextAlign.Start,
     textDecoration: TextDecoration = TextDecoration.None
 ) {

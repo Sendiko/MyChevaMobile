@@ -1,20 +1,22 @@
 package org.chevalierlab.my.core.ui.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight.Companion.Bold
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.chevalierlab.my.auth.login.presentation.LoginEvent
-import org.chevalierlab.my.core.ui.theme.Neutral400
-import org.chevalierlab.my.core.ui.theme.Neutral50
-import org.chevalierlab.my.core.ui.theme.Neutral600
-import org.chevalierlab.my.core.ui.theme.Primary500
+import org.chevalierlab.my.core.ui.theme.ChevaMotion
+import org.chevalierlab.my.core.ui.theme.ChevaShapes
+import org.chevalierlab.my.core.ui.theme.ChevaSpacing
 
 @Composable
 fun PrimaryButton(
@@ -23,26 +25,49 @@ fun PrimaryButton(
     text: String,
     enabled: Boolean = true,
 ) {
+    val containerColor by animateColorAsState(
+        targetValue = if (enabled) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerHigh
+        },
+        animationSpec = ChevaMotion.stateChangeSpec(),
+        label = "PrimaryButtonContainer",
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (enabled) {
+            MaterialTheme.colorScheme.onPrimary
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+        },
+        animationSpec = ChevaMotion.stateChangeSpec(),
+        label = "PrimaryButtonContent",
+    )
+
     Button(
         colors = ButtonDefaults.buttonColors(
-            containerColor = Primary500,
-            contentColor = Neutral50,
-            disabledContainerColor = Neutral400,
-            disabledContentColor = Neutral600
+            containerColor = containerColor,
+            contentColor = contentColor,
+            disabledContainerColor = containerColor,
+            disabledContentColor = contentColor,
         ),
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 16.dp),
+            .padding(vertical = ChevaSpacing.gutterLg)
+            .heightIn(min = ChevaSpacing.minTouchTarget),
         onClick = onClick,
-        content = {
-            PoppinsText(
-                text = text,
-                fontSize = 16.sp,
-                fontWeight = Bold,
-                color = Neutral50
-            )
-        },
-        shape = RoundedCornerShape(8.dp),
-        enabled = enabled
-    )
+        shape = ChevaShapes.Md,
+        enabled = enabled,
+        contentPadding = PaddingValues(
+            horizontal = ChevaSpacing.pageMargin,
+            vertical = ChevaSpacing.gutterMd,
+        ),
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }

@@ -1,8 +1,19 @@
 package org.chevalierlab.my.core.ui.layout.library
 
-import androidx.compose.animation.*
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -13,11 +24,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.chevalierlab.my.core.ui.theme.Error
-import org.chevalierlab.my.core.ui.theme.Info
-import org.chevalierlab.my.core.ui.theme.Neutral50
-import org.chevalierlab.my.core.ui.theme.Neutral900
-import org.chevalierlab.my.core.ui.theme.Success
+import org.chevalierlab.my.core.ui.theme.ChevaMotion
+import org.chevalierlab.my.core.ui.theme.ChevaSpacing
 
 /**
  * Sendiko's custom notification composables!.
@@ -67,6 +75,7 @@ fun ContentBoxWithNotification(
         )
         LoadingIndicator(
             isLoading = isLoading,
+            indicatorColor = loadingContainerColor,
         )
     }
 }
@@ -94,8 +103,8 @@ fun Notification(
     val statusBarHeight: Dp = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     AnimatedVisibility(
         visible = isVisible,
-        enter = expandVertically(),
-        exit = shrinkVertically()
+        enter = expandVertically(animationSpec = ChevaMotion.surfaceEnterSpec()),
+        exit = shrinkVertically(animationSpec = ChevaMotion.surfaceExitSpec())
     ) {
         Box(
             modifier = Modifier
@@ -104,7 +113,12 @@ fun Notification(
             content = {
                 Text(
                     text = message,
-                    modifier = Modifier.padding(top = statusBarHeight + 8.dp, end = 8.dp, start = 8.dp, bottom = 8.dp),
+                    modifier = Modifier.padding(
+                        top = statusBarHeight + ChevaSpacing.gutterMd,
+                        end = ChevaSpacing.pageMargin,
+                        start = ChevaSpacing.pageMargin,
+                        bottom = ChevaSpacing.gutterMd,
+                    ),
                     color = if (isErrorNotification) contentErrorColor else contentColor,
                     style = textStyle
                 )
@@ -123,22 +137,23 @@ fun Notification(
 @Composable
 fun LoadingIndicator(
     isLoading: Boolean,
+    indicatorColor: Color = MaterialTheme.colorScheme.primary,
 ) {
     AnimatedVisibility(
         visible = isLoading,
-        enter = fadeIn(),
-        exit = fadeOut()
+        enter = fadeIn(animationSpec = ChevaMotion.surfaceEnterSpec()),
+        exit = fadeOut(animationSpec = ChevaMotion.surfaceExitSpec())
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Neutral900.copy(alpha = 0.5f)),
+                .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.5f)),
             contentAlignment = Alignment.Center,
             content = {
                 CircularProgressIndicator(
                     modifier = Modifier.size(48.dp),
-                    strokeWidth = 2.dp,
-                    color = Info
+                    strokeWidth = 3.dp,
+                    color = indicatorColor
                 )
             }
         )

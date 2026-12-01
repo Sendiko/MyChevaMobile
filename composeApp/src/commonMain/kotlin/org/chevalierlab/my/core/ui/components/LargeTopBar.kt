@@ -1,10 +1,11 @@
 package org.chevalierlab.my.core.ui.components
 
-import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
@@ -13,10 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import org.chevalierlab.my.core.navigation.BookmarkScreen
-import org.chevalierlab.my.core.ui.theme.Neutral200
-import org.chevalierlab.my.core.ui.theme.Neutral50
-import org.chevalierlab.my.core.ui.theme.Neutral900
-import org.chevalierlab.my.core.ui.theme.PoppinsFamily
+import org.chevalierlab.my.core.ui.theme.ChevaSpacing
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,31 +32,39 @@ fun LargeTopBar(
         title = {
             Text(
                 text = title,
-                fontFamily = PoppinsFamily(),
-                overflow = TextOverflow.Ellipsis
+                style = MaterialTheme.typography.headlineMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         },
         scrollBehavior = scrollBehavior,
         colors = TopAppBarDefaults.largeTopAppBarColors(
-            scrolledContainerColor = Neutral200,
-            containerColor = Neutral50,
-            titleContentColor = Neutral900,
-            navigationIconContentColor = Neutral900
+            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            containerColor = MaterialTheme.colorScheme.surface,
+            titleContentColor = MaterialTheme.colorScheme.onSurface,
+            navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+            actionIconContentColor = MaterialTheme.colorScheme.onSurface,
         ),
         navigationIcon = {
-            IconButton(onClick = { navigationAction(null) }) {
+            IconButton(
+                onClick = { navigationAction(null) },
+                modifier = Modifier.size(ChevaSpacing.minTouchTarget),
+            ) {
                 Icon(
                     imageVector = navigationIcon,
-                    contentDescription = "arrow back"
+                    contentDescription = "Kembali",
                 )
             }
         },
         actions = {
-            IconButton(onClick = { actionAction(BookmarkScreen) }) {
-                actionIcon?.let {
+            if (actionIcon != null) {
+                IconButton(
+                    onClick = { actionAction(BookmarkScreen) },
+                    modifier = Modifier.size(ChevaSpacing.minTouchTarget),
+                ) {
                     Icon(
-                        imageVector = it,
-                        contentDescription = "bookmark"
+                        imageVector = actionIcon,
+                        contentDescription = "Aksi",
                     )
                 }
             }

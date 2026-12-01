@@ -1,13 +1,12 @@
 package org.chevalierlab.my.core.ui.components
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.TextStyle
-import org.chevalierlab.my.core.ui.theme.Neutral900
-import org.chevalierlab.my.core.ui.theme.PoppinsFamily
 
 @Composable
 fun PlainTextField(
@@ -25,12 +24,20 @@ fun PlainTextField(
             focusedContainerColor = Color.Transparent,
             unfocusedIndicatorColor = Color.Transparent,
             focusedIndicatorColor = Color.Transparent,
+            focusedTextColor = MaterialTheme.colorScheme.onSurface,
+            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+            focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            cursorColor = MaterialTheme.colorScheme.primary,
         ),
         placeholder = {
-            PoppinsText(
+            Text(
                 text = placeholder,
+                style = MaterialTheme.typography.bodyLarge,
             )
         },
-        textStyle = TextStyle(fontFamily = PoppinsFamily(), color = Neutral900)
+        textStyle = MaterialTheme.typography.bodyLarge.copy(
+            color = MaterialTheme.colorScheme.onSurface,
+        ),
     )
 }

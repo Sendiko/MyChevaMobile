@@ -1,7 +1,6 @@
 package org.chevalierlab.my.core.ui.theme
 
 import android.app.Activity
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalView
@@ -20,10 +19,5 @@ actual fun MyChevaTheme(content: @Composable (() -> Unit)) {
         }
     }
 
-    MaterialTheme(
-        colorScheme = MyChevaColorScheme,
-        typography = PoppinsTypography()
-    ) {
-        content()
-    }
+    MyChevaThemeContent(content = content)
 }
