@@ -1,19 +1,28 @@
 package org.chevalierlab.my.auth.login.presentation
 
-import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material3.*
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight.Companion.Bold
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -29,13 +38,14 @@ import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.components.PrimaryButton
 import org.chevalierlab.my.core.ui.layout.NotificationBox
-import org.chevalierlab.my.core.ui.theme.PoppinsFamily
-import org.chevalierlab.my.core.ui.theme.Primary500
+import org.chevalierlab.my.core.ui.theme.ChevaOrange
+import org.chevalierlab.my.core.ui.theme.MyChevaTheme
+import org.chevalierlab.my.core.ui.theme.NeutralWhite
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import kotlin.time.Duration.Companion.seconds
 import org.chevalierlab.my.core.navigation.ResetPasswordScreen as ResetPasswordDestination
 
-@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun LoginScreen(
     state: LoginState,
@@ -45,14 +55,14 @@ fun LoginScreen(
 
     LaunchedEffect(key1 = state.isSignInFailed) {
         if (state.isSignInFailed) {
-            delay(1000)
+            delay(1.seconds)
             onEvent(LoginEvent.OnClearState)
         }
     }
 
     LaunchedEffect(key1 = state.isSignInSuccessful) {
         if (state.isSignInSuccessful) {
-            delay(1000)
+            delay(1.seconds)
             onNavigate(MainGraph)
         }
     }
@@ -62,98 +72,116 @@ fun LoginScreen(
         isErrorNotification = state.isSignInFailed,
         isLoading = state.isLoading,
         content = {
-            Scaffold {
+            Scaffold(
+                containerColor = ChevaOrange
+            ) {
                 Column(
                     verticalArrangement = Arrangement.Top,
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp),
+                        .fillMaxSize(),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Image(
                         modifier = Modifier
-                            .size(256.dp),
+                            .size(256.dp)
+                            .weight(1f),
                         painter = painterResource(
                             resource = Res.drawable.chv
                         ),
                         contentDescription = "logo cheva"
                     )
                     Column(
-                        modifier = Modifier.padding(bottom = 16.dp)
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(
+                                topEnd = 16.dp,
+                                topStart = 16.dp
+                            ))
+                            .background(NeutralWhite)
                     ) {
-                        PoppinsText(
-                            text = "Login",
-                            fontSize = 24.sp,
-                            modifier = Modifier.fillMaxWidth(),
-                            fontWeight = Bold
-                        )
-                        PoppinsText(
-                            text = "Silahkan login dengan username dan password",
-                            fontSize = 16.sp,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-                    CustomTextField(
-                        modifier = Modifier.fillMaxWidth(),
-                        value = state.usernameText,
-                        label = "Username",
-                        isError = state.usernameTextState.isError,
-                        supportingText = state.usernameTextState.errorMessage,
-                        onValueChange = {
-                            onEvent(LoginEvent.OnUsernameChanged(it))
-                        },
-                        onClearClick = {
-                            onEvent(LoginEvent.OnUsernameCleared)
-                        },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Default.Person,
-                                contentDescription = null
+                        Column(
+                            modifier = Modifier.padding(16.dp)
+                        ) {
+                            PoppinsText(
+                                text = "Selamat datang kembali!",
+                                fontSize = 24.sp,
+                                modifier = Modifier.fillMaxWidth(),
+                                fontWeight = Bold
                             )
-                        },
-                        keyboardOption = KeyboardOptions(
-                            keyboardType = KeyboardType.Text
-                        )
-                    )
-                    CustomPasswordTextField(
-                        modifier = Modifier.fillMaxWidth(),
-                        value = state.passwordText,
-                        label = "Password",
-                        isVisible = state.isPasswordVisible,
-                        isError = state.passwordTextState.isError,
-                        supportingText = state.passwordTextState.errorMessage,
-                        onValueChange = {
-                            onEvent(LoginEvent.OnPasswordChanged(it))
-                        },
-                        onPasswordToggle = {
-                            onEvent(LoginEvent.OnPasswordVisibilityToggle(it))
-                        },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Rounded.Lock,
-                                contentDescription = "password"
+                            PoppinsText(
+                                text = "Masuk dengan akun anggota Chevalier Lab untuk melanjutkan.",
+                                fontSize = 16.sp,
+                                modifier = Modifier.fillMaxWidth(),
                             )
-                        },
-                    )
-                    PoppinsText(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                onNavigate(ResetPasswordDestination)
+                        }
+                        CustomTextField(
+                            modifier = Modifier.fillMaxWidth()
+                                .padding(horizontal = 16.dp),
+                            value = state.usernameText,
+                            label = "Username",
+                            isError = state.usernameTextState.isError,
+                            supportingText = state.usernameTextState.errorMessage,
+                            onValueChange = {
+                                onEvent(LoginEvent.OnUsernameChanged(it))
                             },
-                        fontSize = 14.sp,
-                        text = "Lupa Password?",
-                        textAlign = TextAlign.End,
-                        textDecoration = TextDecoration.Underline,
-                    )
-                    PrimaryButton(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 16.dp),
-                        onClick = { onEvent(LoginEvent.OnLogin) },
-                        enabled = !state.isLoading,
-                        text = "Login"
-                    )
+                            onClearClick = {
+                                onEvent(LoginEvent.OnUsernameCleared)
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Outlined.Person,
+                                    contentDescription = null
+                                )
+                            },
+                            keyboardOption = KeyboardOptions(
+                                keyboardType = KeyboardType.Text
+                            )
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        CustomPasswordTextField(
+                            modifier = Modifier.fillMaxWidth()
+                                .padding(horizontal = 16.dp),
+                            value = state.passwordText,
+                            label = "Password",
+                            isVisible = state.isPasswordVisible,
+                            isError = state.passwordTextState.isError,
+                            supportingText = state.passwordTextState.errorMessage,
+                            onValueChange = {
+                                onEvent(LoginEvent.OnPasswordChanged(it))
+                            },
+                            onPasswordToggle = {
+                                onEvent(LoginEvent.OnPasswordVisibilityToggle(it))
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Outlined.Lock,
+                                    contentDescription = "Password"
+                                )
+                            },
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        PoppinsText(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    onNavigate(ResetPasswordDestination)
+                                }
+                                .padding(horizontal = 16.dp),
+                            fontSize = 14.sp,
+                            text = "Lupa Password?",
+                            textAlign = TextAlign.End,
+                            textDecoration = TextDecoration.Underline,
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        PrimaryButton(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp),
+                            onClick = { onEvent(LoginEvent.OnLogin) },
+                            enabled = !state.isLoading,
+                            text = "Login"
+                        )
+                        Spacer(Modifier.height(8.dp))
+                    }
                 }
             }
         }
@@ -163,5 +191,11 @@ fun LoginScreen(
 @Preview
 @Composable
 private fun LoginScreenPrev() {
-    LoginScreen(state = LoginState(), onNavigate = {}, onEvent = {})
+    MyChevaTheme {
+        LoginScreen(
+            state = LoginState(),
+            onNavigate = {},
+            onEvent = {}
+        )
+    }
 }

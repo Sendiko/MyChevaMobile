@@ -14,6 +14,8 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -378,14 +380,14 @@ fun CustomPasswordTextField(
             if (isVisible) {
                 IconButton(onClick = { onPasswordToggle(false) }) {
                     Icon(
-                        imageVector = Icons.Default.Visibility,
+                        imageVector = Icons.Outlined.Visibility,
                         contentDescription = "visible",
                     )
                 }
             } else {
                 IconButton(onClick = { onPasswordToggle(true) }) {
                     Icon(
-                        imageVector = Icons.Default.VisibilityOff,
+                        imageVector = Icons.Outlined.VisibilityOff,
                         contentDescription = "not visible",
                     )
                 }
