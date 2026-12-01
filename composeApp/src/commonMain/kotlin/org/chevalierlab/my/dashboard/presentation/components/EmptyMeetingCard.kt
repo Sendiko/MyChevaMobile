@@ -1,47 +1,72 @@
 package org.chevalierlab.my.dashboard.presentation.components
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CalendarViewDay
+import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.chevalierlab.my.core.ui.components.PoppinsText
-import org.chevalierlab.my.core.ui.theme.Neutral300
-import org.chevalierlab.my.core.ui.theme.PoppinsFamily
+import org.chevalierlab.my.core.ui.theme.ChevaShapes
+import org.chevalierlab.my.core.ui.theme.ChevaSpacing
+import org.chevalierlab.my.core.ui.theme.MyChevaTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
 fun EmptyMeetingCard(modifier: Modifier = Modifier) {
     Card(
         modifier = modifier,
+        shape = ChevaShapes.Lg,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         colors = CardDefaults.cardColors(
-            containerColor = Neutral300
-        )
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+        ),
     ) {
         Row(
             modifier = Modifier
-                .height(132.dp)
-                .fillMaxWidth(),
+                .fillMaxWidth()
+                .padding(ChevaSpacing.pageMargin),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
+            horizontalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterMd),
         ) {
-            Icon(
-                imageVector = Icons.Rounded.CalendarViewDay,
-                contentDescription = "Calendar",
-                modifier = Modifier.size(48.dp)
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            PoppinsText(
-                text = "Tidak ada pertemuan",
-                fontSize = 16.sp,
-             )
+            Surface(
+                modifier = Modifier.size(44.dp),
+                shape = ChevaShapes.Full,
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.EventBusy,
+                    contentDescription = null,
+                    modifier = Modifier.padding(10.dp),
+                )
+            }
+            Column(
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = "Belum ada acara minggu ini",
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    text = "Jadwal pertemuan terbaru akan muncul di sini.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }
@@ -49,7 +74,7 @@ fun EmptyMeetingCard(modifier: Modifier = Modifier) {
 @Preview
 @Composable
 private fun EmptyMeetingCardPrev() {
-    EmptyMeetingCard(
-        modifier = Modifier.fillMaxWidth()
-    )
+    MyChevaTheme {
+        EmptyMeetingCard(modifier = Modifier.fillMaxWidth())
+    }
 }

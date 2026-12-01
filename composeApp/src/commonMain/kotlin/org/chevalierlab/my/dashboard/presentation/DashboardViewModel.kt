@@ -4,7 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -68,7 +72,7 @@ class DashboardViewModel(
 
         val filteredEvents = events.filter { event ->
             event.divisionId == userDivisionId &&
-                    LocalDate.parse(event.date.substringBefore("T")) in today..nextWeek
+                LocalDate.parse(event.date.substringBefore("T")) in today..nextWeek
         }
         return filteredEvents.ifEmpty { emptyList() }
     }
@@ -78,13 +82,16 @@ class DashboardViewModel(
         viewModelScope.launch {
             repository.getEvents(token)
                 .onSuccess { result ->
-                    val meeting =
-                        if (filterEvents(result, _state.value.divisionId.toInt()).isNotEmpty())
-                            filterEvents(result, _state.value.divisionId.toInt()).first()
-                        else null
+                    val divisionIdInt = _state.value.divisionId.toIntOrNull()
+                    val filtered = if (divisionIdInt != null) {
+                        filterEvents(result, divisionIdInt).map { MeetingUi.fromDomain(it) }
+                    } else {
+                        emptyList()
+                    }
                     _state.update {
                         it.copy(
-                            latestEvent = if (meeting != null) MeetingUi.fromDomain(meeting) else null,
+                            latestEvent = filtered.firstOrNull(),
+                            weeklyEvents = filtered,
                             isLoading = false
                         )
                     }
@@ -106,12 +113,17 @@ class DashboardViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             repository.getUser(token, userId)
                 .onSuccess { user ->
-                    val name = if (user.data.fullName.split(" ").first() == "Muhammad" || user.data.fullName.split(" ").first() == "Mochammad") {
-                        user.data.fullName.split(" ")[1]
-                    } else user.data.fullName.split(" ").first()
+                    val nameParts = user.data.fullName.trim().split(" ").filter { it.isNotBlank() }
+                    val firstName = nameParts.firstOrNull().orEmpty()
+                    val name = if ((firstName == "Muhammad" || firstName == "Mochammad") && nameParts.size > 1) {
+                        nameParts[1]
+                    } else {
+                        firstName
+                    }
                     _state.update {
                         it.copy(
                             name = name,
+                            profileUrl = user.profileUrl,
                             isLoading = false,
                             divisionId = user.data.division.id.toString()
                         )
@@ -127,5 +139,4 @@ class DashboardViewModel(
                 }
         }
     }
-
 }

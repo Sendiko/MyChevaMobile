@@ -1,41 +1,83 @@
 package org.chevalierlab.my.dashboard.presentation
 
-import androidx.compose.animation.*
-import androidx.compose.foundation.Image
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentScope
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Announcement
-import androidx.compose.material.icons.rounded.*
-import androidx.compose.material3.*
+import androidx.compose.material.icons.outlined.Badge
+import androidx.compose.material.icons.outlined.CalendarToday
+import androidx.compose.material.icons.outlined.Campaign
+import androidx.compose.material.icons.outlined.Forum
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.rounded.QrCodeScanner
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import mychevamobile.composeapp.generated.resources.Res
-import mychevamobile.composeapp.generated.resources.chevalier_logo
-import org.chevalierlab.my.core.navigation.*
-import org.chevalierlab.my.core.ui.components.PoppinsText
+import org.chevalierlab.my.core.navigation.AnnouncementScreen
+import org.chevalierlab.my.core.navigation.AttendanceScreen
+import org.chevalierlab.my.core.navigation.DetailSchedule
+import org.chevalierlab.my.core.navigation.ForumScreen
+import org.chevalierlab.my.core.navigation.ProfileScreen
+import org.chevalierlab.my.core.navigation.RoadmapScreen
+import org.chevalierlab.my.core.navigation.ScheduleScreen
+import org.chevalierlab.my.core.ui.components.CardSkeleton
 import org.chevalierlab.my.core.ui.layout.NotificationBox
-import org.chevalierlab.my.core.ui.theme.*
+import org.chevalierlab.my.core.ui.theme.ChevaMotion
+import org.chevalierlab.my.core.ui.theme.ChevaShapes
+import org.chevalierlab.my.core.ui.theme.ChevaSpacing
+import org.chevalierlab.my.core.ui.theme.ChevaTheme
+import org.chevalierlab.my.core.ui.theme.MyChevaTheme
+import org.chevalierlab.my.core.ui.theme.Primary200
 import org.chevalierlab.my.dashboard.presentation.components.EmptyMeetingCard
 import org.chevalierlab.my.dashboard.presentation.components.MenuCard
-import org.chevalierlab.my.meeting.main.presentation.component.MeetingCard
-import org.jetbrains.compose.resources.painterResource
+import org.chevalierlab.my.dashboard.presentation.components.WeeklyEventCard
+import org.chevalierlab.my.meeting.main.presentation.MeetingUi
+import org.jetbrains.compose.ui.tooling.preview.Preview
 import kotlin.time.Clock
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class, ExperimentalTime::class)
+@OptIn(ExperimentalSharedTransitionApi::class, ExperimentalTime::class)
 @Composable
 fun SharedTransitionScope.DashboardScreen(
     state: DashboardState,
@@ -43,7 +85,6 @@ fun SharedTransitionScope.DashboardScreen(
     onNavigate: (route: Any) -> Unit,
     animatedContentScope: AnimatedContentScope,
 ) {
-    val topAppBarScrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val currentInstant = Clock.System.now()
     val currentLocalDateTime = currentInstant.toLocalDateTime(TimeZone.currentSystemDefault())
     val currentHour = currentLocalDateTime.hour
@@ -62,246 +103,411 @@ fun SharedTransitionScope.DashboardScreen(
     }
 
     LaunchedEffect(key1 = state.divisionId) {
-        if (state.divisionId.isNotBlank())
+        if (state.divisionId.isNotBlank()) {
             onEvent(DashboardEvent.GetEventData(state.token))
+        }
     }
 
     LaunchedEffect(key1 = state.notificationMessage) {
         if (state.notificationMessage.asString().isNotBlank()) {
-            delay(2000)
+            delay(2.seconds)
             onEvent(DashboardEvent.OnClearState)
         }
     }
 
+    val extendedColors = ChevaTheme.colors
+
     NotificationBox(
         message = state.notificationMessage.asComposableString(),
-        isErrorNotification = state.isRequestFailed
+        isErrorNotification = state.isRequestFailed,
     ) {
         Scaffold(
-            containerColor = Primary500,
+            containerColor = MaterialTheme.colorScheme.background,
             modifier = Modifier.fillMaxSize(),
-            topBar = {
-                TopAppBar(
-                    scrollBehavior = topAppBarScrollBehavior,
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Primary500,
-                        titleContentColor = Neutral50
-                    ),
-                    title = {
+        ) { scaffoldPadding ->
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(scaffoldPadding),
+                contentPadding = PaddingValues(vertical = ChevaSpacing.gutterLg),
+                verticalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterXl),
+            ) {
+                item {
+                    DashboardHeader(
+                        greeting = greeting,
+                        name = state.name,
+                        profileUrl = state.profileUrl,
+                        isLoading = state.isLoading,
+                        onProfileClick = { onNavigate(ProfileScreen) },
+                        onNotificationClick = { onNavigate(AnnouncementScreen) },
+                    )
+                }
+
+                item {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterMd),
+                    ) {
                         Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = ChevaSpacing.pageMargin),
+                            horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Image(
-                                painter = painterResource(resource = Res.drawable.chevalier_logo),
-                                contentDescription = "logo",
-                                modifier = Modifier
-                                    .size(36.dp)
+                            Text(
+                                text = "Acara minggu ini",
+                                style = MaterialTheme.typography.headlineMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
                             )
-                            PoppinsText(
-                                text = "MyCheva",
-                                fontWeight = FontWeight.Bold,
-                                color = Neutral50
+                            Text(
+                                text = "Lihat semua",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier
+                                    .clip(ChevaShapes.Sm)
+                                    .clickable { onNavigate(ScheduleScreen) }
+                                    .padding(
+                                        horizontal = ChevaSpacing.gutterSm,
+                                        vertical = ChevaSpacing.gutterXs,
+                                    ),
                             )
                         }
-                    },
-                )
-            },
-        ) {
-            Column(
-                Modifier.padding(top = it.calculateTopPadding())
-            ) {
-                Row(
-                    modifier = Modifier
-                        .padding(
-                            start = 16.dp,
-                            end = 16.dp,
-                            bottom = 16.dp
-                        )
-                        .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column {
-                        Text(
-                            text = greeting,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 18.sp,
-                            fontFamily = PoppinsFamily(),
-                            color = Neutral50
-                        )
+
                         AnimatedContent(
                             targetState = state.isLoading,
-                            label = "",
+                            label = "WeeklyEventsContent",
                             transitionSpec = {
-                                fadeIn().togetherWith(fadeOut())
-                            }
+                                fadeIn(ChevaMotion.surfaceEnterSpec())
+                                    .togetherWith(fadeOut(ChevaMotion.surfaceExitSpec()))
+                            },
                         ) { isLoading ->
-                            when (isLoading) {
-                                false ->
-                                    Text(
-                                        text = state.name,
-                                        fontSize = 24.sp,
-                                        fontFamily = PoppinsFamily(),
-                                        color = Neutral50
-                                    )
-
-                                true ->
-                                    Box(
-                                        modifier = Modifier
-                                            .size(width = 136.dp, height = 32.dp)
-                                            .clip(RoundedCornerShape(4.dp))
-                                            .background(Neutral400)
-                                    )
+                            val events = state.weeklyEvents.ifEmpty {
+                                listOfNotNull(state.latestEvent)
                             }
-                        }
-                    }
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        IconButton(onClick = { onNavigate(AnnouncementScreen) }) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.Announcement,
-                                contentDescription = "announcement",
-                                tint = Neutral50
-                            )
-                        }
-                        IconButton(
-                            onClick = { onNavigate(ProfileScreen) },
-                            colors = IconButtonDefaults.iconButtonColors(
-                                containerColor = Neutral50,
-                                contentColor = Neutral900
-                            )
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Person,
-                                contentDescription = "profile",
-                            )
-                        }
-                    }
-                }
-                Surface(
-                    modifier = Modifier.background(Primary500)
-                        .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                        .fillMaxSize()
-                ) {
-                    LazyColumn(
-                        modifier = Modifier
-                            .nestedScroll(topAppBarScrollBehavior.nestedScrollConnection),
-                        contentPadding = PaddingValues(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        item {
-                            PoppinsText(
-                                text = "Acara minggu ini",
-                                fontWeight = FontWeight.Bold,
-                            )
-                            Spacer(modifier = Modifier.height(8.dp))
-                            AnimatedContent(
-                                targetState = state.isLoading,
-                                label = "",
-                                transitionSpec = {
-                                    fadeIn().togetherWith(fadeOut())
-                                },
-                            ) { isLoading ->
-                                when (isLoading) {
-                                    false -> {
-                                        if (state.latestEvent != null) {
-                                            MeetingCard(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                meeting = state.latestEvent,
-                                                onClick = { eventId ->
-                                                    onNavigate(DetailSchedule(eventId))
-                                                }
+                            when {
+                                isLoading -> {
+                                    LazyRow(
+                                        contentPadding = PaddingValues(horizontal = ChevaSpacing.pageMargin),
+                                        horizontalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterMd),
+                                    ) {
+                                        items(2) {
+                                            CardSkeleton(
+                                                modifier = Modifier
+                                                    .width(280.dp)
+                                                    .height(118.dp),
                                             )
                                         }
-                                        if (state.latestEvent == null && !state.isLoading)
-                                            EmptyMeetingCard(modifier = Modifier.fillMaxWidth())
                                     }
+                                }
 
-                                    true ->
-                                        Box(
-                                            modifier = Modifier
-                                                .height(128.dp)
-                                                .fillMaxWidth()
-                                                .clip(RoundedCornerShape(4.dp))
-                                                .background(Neutral400)
-                                        )
+                                events.isNotEmpty() -> {
+                                    LazyRow(
+                                        contentPadding = PaddingValues(horizontal = ChevaSpacing.pageMargin),
+                                        horizontalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterMd),
+                                    ) {
+                                        items(
+                                            items = events,
+                                            key = { it.id },
+                                        ) { meeting ->
+                                            WeeklyEventCard(
+                                                meeting = meeting,
+                                                onClick = { eventId ->
+                                                    onNavigate(DetailSchedule(eventId))
+                                                },
+                                            )
+                                        }
+                                    }
+                                }
+
+                                else -> {
+                                    EmptyMeetingCard(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = ChevaSpacing.pageMargin),
+                                    )
                                 }
                             }
                         }
-                        item {
-                            PoppinsText(
-                                text = "Menu",
-                                fontWeight = FontWeight.Bold,
+                    }
+                }
+
+                item {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = ChevaSpacing.pageMargin),
+                        verticalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterMd),
+                    ) {
+                        Text(
+                            text = "Menu cepat",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterMd),
+                        ) {
+                            MenuCard(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .sharedBounds(
+                                        sharedContentState = rememberSharedContentState(key = "presensi"),
+                                        animatedVisibilityScope = animatedContentScope,
+                                    ),
+                                icon = Icons.Rounded.QrCodeScanner,
+                                label = "Absensi QR",
+                                subtitle = "Pindai kehadiran",
+                                highlighted = true,
+                                iconContainerColor = extendedColors.chevaCream.copy(alpha = 0.85f),
+                                iconTint = MaterialTheme.colorScheme.primary,
+                                enabled = !state.isLoading,
+                                onClick = { onNavigate(AttendanceScreen) },
                             )
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                MenuCard(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .sharedBounds(
-                                            sharedContentState = rememberSharedContentState(key = "presensi"),
-                                            animatedVisibilityScope = animatedContentScope
-                                        ),
-                                    icon = Icons.Rounded.QrCode,
-                                    label = "Presensi QR",
-                                    enabled = !state.isLoading,
-                                    onClick = { onNavigate(AttendanceScreen) }
-                                )
-                                MenuCard(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .sharedBounds(
-                                            sharedContentState = rememberSharedContentState(key = "roadmap"),
-                                            animatedVisibilityScope = animatedContentScope
-                                        ),
-                                    icon = Icons.Rounded.Map,
-                                    label = "Roadmap",
-                                    enabled = !state.isLoading,
-                                    onClick = { onNavigate(RoadmapScreen(state.divisionId)) }
-                                )
-                            }
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                MenuCard(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .sharedBounds(
-                                            sharedContentState = rememberSharedContentState(key = "schedule"),
-                                            animatedVisibilityScope = animatedContentScope
-                                        ),
-                                    icon = Icons.Rounded.CalendarMonth,
-                                    label = "Jadwal",
-                                    enabled = !state.isLoading,
-                                    onClick = {
-                                        onNavigate(ScheduleScreen)
-                                    }
-                                )
-                                MenuCard(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .sharedBounds(
-                                            sharedContentState = rememberSharedContentState(key = "forum"),
-                                            animatedVisibilityScope = animatedContentScope,
-                                        ),
-                                    icon = Icons.Rounded.Forum,
-                                    label = "Forum",
-                                    enabled = !state.isLoading,
-                                    onClick = {
-                                        onNavigate(ForumScreen)
-                                    }
-                                )
-                            }
+                            MenuCard(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .sharedBounds(
+                                        sharedContentState = rememberSharedContentState(key = "roadmap"),
+                                        animatedVisibilityScope = animatedContentScope,
+                                    ),
+                                icon = Icons.Rounded.Route,
+                                label = "Roadmap",
+                                subtitle = "Alur belajar divisi",
+                                iconContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                enabled = !state.isLoading,
+                                onClick = { onNavigate(RoadmapScreen(state.divisionId)) },
+                            )
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterMd),
+                        ) {
+                            MenuCard(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .sharedBounds(
+                                        sharedContentState = rememberSharedContentState(key = "schedule"),
+                                        animatedVisibilityScope = animatedContentScope,
+                                    ),
+                                icon = Icons.Outlined.CalendarToday,
+                                label = "Jadwal",
+                                subtitle = "Pertemuan & kelas",
+                                iconContainerColor = extendedColors.infoContainer,
+                                iconTint = extendedColors.onInfoContainer,
+                                enabled = !state.isLoading,
+                                onClick = { onNavigate(ScheduleScreen) },
+                            )
+                            MenuCard(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .sharedBounds(
+                                        sharedContentState = rememberSharedContentState(key = "forum"),
+                                        animatedVisibilityScope = animatedContentScope,
+                                    ),
+                                icon = Icons.Outlined.Forum,
+                                label = "Forum",
+                                subtitle = "Diskusi anggota",
+                                iconContainerColor = extendedColors.successContainer,
+                                iconTint = extendedColors.onSuccessContainer,
+                                enabled = !state.isLoading,
+                                onClick = { onNavigate(ForumScreen) },
+                            )
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterMd),
+                        ) {
+                            MenuCard(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .sharedBounds(
+                                        sharedContentState = rememberSharedContentState(key = "announcement"),
+                                        animatedVisibilityScope = animatedContentScope,
+                                    ),
+                                icon = Icons.Outlined.Campaign,
+                                label = "Pengumuman",
+                                subtitle = "Info terbaru",
+                                iconContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                enabled = !state.isLoading,
+                                onClick = { onNavigate(AnnouncementScreen) },
+                            )
+                            MenuCard(
+                                modifier = Modifier.weight(1f),
+                                icon = Icons.Outlined.Badge,
+                                label = "Profil",
+                                subtitle = "Kartu anggota",
+                                iconContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                enabled = !state.isLoading,
+                                onClick = { onNavigate(ProfileScreen) },
+                            )
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DashboardHeader(
+    greeting: String,
+    name: String,
+    profileUrl: String,
+    isLoading: Boolean,
+    onProfileClick: () -> Unit,
+    onNotificationClick: () -> Unit,
+) {
+    val safeUrl = profileUrl.replace("http://", "https://")
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = ChevaSpacing.pageMargin),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterMd),
+        ) {
+            Surface(
+                modifier = Modifier
+                    .size(52.dp)
+                    .border(width = 2.dp, color = Primary200, shape = CircleShape)
+                    .clip(CircleShape)
+                    .clickable(onClick = onProfileClick),
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+            ) {
+                if (safeUrl.isNotBlank()) {
+                    AsyncImage(
+                        model = safeUrl,
+                        contentDescription = "Profil",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Person,
+                            contentDescription = "Profil",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(24.dp),
+                        )
+                    }
+                }
+            }
+
+            Column(
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = greeting,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                AnimatedContent(
+                    targetState = isLoading,
+                    label = "DashboardGreetingName",
+                    transitionSpec = {
+                        fadeIn(ChevaMotion.stateChangeSpec())
+                            .togetherWith(fadeOut(ChevaMotion.stateChangeSpec()))
+                    },
+                ) { loading ->
+                    if (loading) {
+                        Box(
+                            modifier = Modifier
+                                .size(width = 128.dp, height = 28.dp)
+                                .clip(ChevaShapes.Sm)
+                                .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                        )
+                    } else {
+                        val displayName = name.ifBlank { "Anggota" }
+                        Text(
+                            text = "$displayName!",
+                            style = MaterialTheme.typography.headlineLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+            }
+        }
+
+        Surface(
+            modifier = Modifier.size(ChevaSpacing.minTouchTarget),
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+        ) {
+            IconButton(
+                onClick = onNotificationClick,
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                Box(contentAlignment = Alignment.TopEnd) {
+                    Icon(
+                        imageVector = Icons.Outlined.Notifications,
+                        contentDescription = "Pengumuman",
+                        tint = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.size(22.dp),
+                    )
+                    Box(
+                        modifier = Modifier
+                            .offset(x = (-1).dp, y = 1.dp)
+                            .size(7.dp)
+                            .clip(CircleShape)
+                            .background(ChevaTheme.colors.chevaOrange),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Preview
+@Composable
+private fun DashboardScreenPrev() {
+    MyChevaTheme {
+        SharedTransitionLayout {
+            AnimatedContent(targetState = Unit, label = "Preview") {
+                DashboardScreen(
+                    state = DashboardState(
+                        name = "Raka",
+                        isLoading = false,
+                        weeklyEvents = listOf(
+                            MeetingUi(
+                                id = "1",
+                                name = "Workshop Flutter Riverpod",
+                                date = "2026-12-01",
+                                time = "18:30:00",
+                                type = "OFFLINE",
+                                place = "Lab Chevalier TULT Lt. 6",
+                                description = "",
+                            ),
+                            MeetingUi(
+                                id = "2",
+                                name = "Study Group",
+                                date = "2026-12-03",
+                                time = "19:00:00",
+                                type = "ONLINE",
+                                place = "Google Meet",
+                                description = "",
+                            ),
+                        ),
+                    ),
+                    onEvent = {},
+                    onNavigate = {},
+                    animatedContentScope = this,
+                )
             }
         }
     }

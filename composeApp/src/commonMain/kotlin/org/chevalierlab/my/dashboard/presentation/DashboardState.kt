@@ -5,7 +5,9 @@ import org.chevalierlab.my.meeting.main.presentation.MeetingUi
 
 data class DashboardState(
     val name: String = "",
+    val profileUrl: String = "",
     val latestEvent: MeetingUi? = null,
+    val weeklyEvents: List<MeetingUi> = emptyList(),
     val token: String = "",
     val userId: String = "",
     val isLoading: Boolean = true,
