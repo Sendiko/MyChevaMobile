@@ -18,18 +18,22 @@ class RepliesRepositoryImpl(
     override fun getToken(): Flow<String> = appPreferences.getToken()
 
     override fun getUserId(): Flow<String> = appPreferences.getUserId()
+
     override suspend fun loadData(
         token: String,
         forumId: String,
     ): Result<ForumWithReplies, DataError.Remote> {
         return when (val response = dataSource.getForum(token, forumId)) {
             is Result.Error -> Result.Error(response.error)
-            is Result.Success -> Result.Success(
-                ForumWithReplies(
-                    forum = response.data.forumItems.toDomain(),
-                    replies = response.data.forumItems.replies.map { it.toDomain() }
+            is Result.Success -> {
+                val repliesList = response.data.replies.data.ifEmpty { response.data.forumItems.replies }
+                Result.Success(
+                    ForumWithReplies(
+                        forum = response.data.forumItems.toDomain(),
+                        replies = repliesList.map { it.toDomain() }
+                    )
                 )
-            )
+            }
         }
     }
 
@@ -39,15 +43,10 @@ class RepliesRepositoryImpl(
         forumId: String,
         content: String,
     ): Result<String, DataError.Remote> {
-        val request = PostReplyRequest(
-            userId = userId.toInt(),
-            forumId = forumId.toInt(),
-            content = content
-        )
-        return when (val response = dataSource.postReply(token, request)) {
+        val request = PostReplyRequest(content = content)
+        return when (val response = dataSource.postReply(token, forumId, request)) {
             is Result.Error -> Result.Error(response.error)
             is Result.Success -> Result.Success(response.data.message)
         }
     }
-
 }

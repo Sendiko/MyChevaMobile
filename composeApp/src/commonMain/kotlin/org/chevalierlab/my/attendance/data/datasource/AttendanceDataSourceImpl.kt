@@ -16,7 +16,7 @@ class AttendanceDataSourceImpl(
         request: AttendanceRequest
     ): Result<AttendanceResponse, DataError.Remote> {
         return safeCall<AttendanceResponse> {
-            client.post("attendance") {
+            client.post("attendances") {
                 bearerAuth(token)
                 setBody(request)
             }

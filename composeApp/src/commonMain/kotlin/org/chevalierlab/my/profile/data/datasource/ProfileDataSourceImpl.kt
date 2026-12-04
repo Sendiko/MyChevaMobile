@@ -5,9 +5,7 @@ import io.ktor.client.request.*
 import org.chevalierlab.my.core.network.utils.DataError
 import org.chevalierlab.my.core.network.utils.Result
 import org.chevalierlab.my.core.network.utils.safeCall
-import org.chevalierlab.my.profile.data.dto.LogoutResponse
 import org.chevalierlab.my.profile.data.dto.changepassword.ChangePasswordRequest
-import org.chevalierlab.my.profile.data.dto.changepassword.ChangePasswordResponse
 import org.chevalierlab.my.profile.data.dto.changeusername.ChangeUsernameRequest
 import org.chevalierlab.my.profile.data.dto.changeusername.ChangeUsernameResponse
 import org.chevalierlab.my.profile.data.dto.getuser.GetUserResponse
@@ -19,9 +17,9 @@ class ProfileDataSourceImpl(
         token: String,
         userId: String,
         request: ChangePasswordRequest
-    ): Result<ChangePasswordResponse, DataError.Remote> {
-        return safeCall<ChangePasswordResponse> {
-            client.post("change_password/$userId") {
+    ): Result<Unit, DataError.Remote> {
+        return safeCall<Unit> {
+            client.put("profile/password") {
                 bearerAuth(token)
                 setBody(request)
             }
@@ -34,16 +32,16 @@ class ProfileDataSourceImpl(
         request: ChangeUsernameRequest
     ): Result<ChangeUsernameResponse, DataError.Remote> {
         return safeCall<ChangeUsernameResponse> {
-            client.post("change_username/$userId") {
+            client.put("profile") {
                 bearerAuth(token)
                 setBody(request)
             }
         }
     }
 
-    override suspend fun logout(token: String): Result<LogoutResponse, DataError.Remote> {
-        return safeCall<LogoutResponse> {
-            client.get("logout") {
+    override suspend fun logout(token: String): Result<Unit, DataError.Remote> {
+        return safeCall<Unit> {
+            client.post("auth/logout") {
                 bearerAuth(token)
             }
         }
@@ -54,7 +52,7 @@ class ProfileDataSourceImpl(
         id: String
     ): Result<GetUserResponse, DataError.Remote> {
         return safeCall<GetUserResponse> {
-            client.get("userdata/$id") {
+            client.get("users/$id") {
                 bearerAuth(token)
             }
         }

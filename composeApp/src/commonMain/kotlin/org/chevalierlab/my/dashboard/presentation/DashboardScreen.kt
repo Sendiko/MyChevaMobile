@@ -258,9 +258,8 @@ fun SharedTransitionScope.DashboardScreen(
                                 icon = Icons.Rounded.QrCodeScanner,
                                 label = "Absensi QR",
                                 subtitle = "Pindai kehadiran",
-                                highlighted = true,
-                                iconContainerColor = extendedColors.chevaCream.copy(alpha = 0.85f),
-                                iconTint = MaterialTheme.colorScheme.primary,
+                                iconContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 enabled = !state.isLoading,
                                 onClick = { onNavigate(AttendanceScreen) },
                             )

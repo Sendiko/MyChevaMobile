@@ -21,14 +21,12 @@ class RoadMapRepositoryImpl(
     override suspend fun getRoadMaps(token: String): Result<List<RoadMap>, DataError.Remote> {
         return when (val response = client.getRoadMap(token)) {
             is Result.Success -> {
-                Result.Success(response.data.roadmaps.map { it.toDomain() })
+                Result.Success(response.data.data.map { it.toDomain() })
             }
 
             is Result.Error -> {
                 Result.Error(response.error)
             }
-
         }
     }
-
 }

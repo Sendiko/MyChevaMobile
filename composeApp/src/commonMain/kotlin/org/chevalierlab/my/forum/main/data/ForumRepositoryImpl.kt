@@ -21,7 +21,7 @@ class ForumRepositoryImpl(
     override suspend fun getForums(token: String): Result<List<Forum>, DataError.Remote> {
         return when (val response = dataSource.getForums(token)) {
             is Result.Success -> {
-                Result.Success(response.data.forumItems.map { it.toDomain() })
+                Result.Success(response.data.data.map { it.toDomain() })
             }
 
             is Result.Error -> {
@@ -29,5 +29,4 @@ class ForumRepositoryImpl(
             }
         }
     }
-
 }

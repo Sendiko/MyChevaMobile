@@ -16,7 +16,7 @@ class DashboardDataSourceImpl(
         id: String
     ): Result<GetUserResponse, DataError.Remote> {
         return safeCall<GetUserResponse> {
-            client.get("userdata/$id") {
+            client.get("users/$id") {
                 bearerAuth(token)
             }
         }
@@ -24,7 +24,7 @@ class DashboardDataSourceImpl(
 
     override suspend fun getMeetings(token: String): Result<GetMeetingsResponse, DataError.Remote> {
         return safeCall<GetMeetingsResponse> {
-            client.get("event") {
+            client.get("events?per_page=100") {
                 bearerAuth(token)
             }
         }

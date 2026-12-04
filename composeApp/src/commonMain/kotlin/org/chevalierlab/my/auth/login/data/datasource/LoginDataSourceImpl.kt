@@ -13,7 +13,7 @@ class LoginDataSourceImpl(
 ): LoginDataSource {
     override suspend fun login(loginRequest: LoginRequest): Result<LoginResponse, DataError.Remote> {
         return safeCall<LoginResponse> {
-            client.post("login") {
+            client.post("auth/login") {
                 setBody(loginRequest)
             }
         }

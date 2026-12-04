@@ -7,35 +7,38 @@ import org.chevalierlab.my.meeting.core.domain.Meeting
 @Serializable
 data class MeetingsItem(
 
-    @SerialName("date")
-    val date: String,
+    @SerialName("id")
+    val id: Int,
 
-    @SerialName("createdAt")
-    val createdAt: String,
+    @SerialName("division_id")
+    val divisionId: Int,
+
+    @SerialName("division_name")
+    val divisionName: String? = null,
 
     @SerialName("name")
     val name: String,
 
-    @SerialName("details")
-    val details: String,
+    @SerialName("description")
+    val desc: String = "",
 
-    @SerialName("id")
-    val id: Int,
+    @SerialName("event_type")
+    val type: String,
+
+    @SerialName("details")
+    val details: String = "",
+
+    @SerialName("date")
+    val date: String,
 
     @SerialName("time")
     val time: String,
 
-    @SerialName("divisionId")
-    val divisionId: Int,
+    @SerialName("created_at")
+    val createdAt: String = "",
 
-    @SerialName("type")
-    val type: String,
-
-    @SerialName("desc")
-    val desc: String,
-
-    @SerialName("updatedAt")
-    val updatedAt: String,
+    @SerialName("updated_at")
+    val updatedAt: String = "",
 )
 
 fun MeetingsItem.toDomain(): Meeting {
@@ -50,4 +53,3 @@ fun MeetingsItem.toDomain(): Meeting {
         description = desc
     )
 }
-

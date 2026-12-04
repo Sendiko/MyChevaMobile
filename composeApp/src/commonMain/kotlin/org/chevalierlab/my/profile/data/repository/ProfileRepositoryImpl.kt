@@ -45,7 +45,7 @@ class ProfileRepositoryImpl(
     override suspend fun logout(token: String): Result<String, DataError.Remote> {
         return when (val response = dataSource.logout(token)) {
             is Result.Success -> {
-                Result.Success(response.data.message)
+                Result.Success("Logout success.")
             }
             is Result.Error -> {
                 Result.Error(response.error)
@@ -58,7 +58,19 @@ class ProfileRepositoryImpl(
         userId: String,
         username: String
     ): Result<String, DataError.Remote> {
-        val request = ChangeUsernameRequest(username)
+        val currentUser = when (val userResponse = dataSource.getUser(token, userId)) {
+            is Result.Success -> userResponse.data.user
+            is Result.Error -> return Result.Error(userResponse.error)
+        }
+        val request = ChangeUsernameRequest(
+            name = username,
+            fullName = currentUser.fullName,
+            email = currentUser.email,
+            nim = currentUser.nim,
+            faculty = currentUser.faculty,
+            major = currentUser.major,
+            divisionId = currentUser.divisionId,
+        )
         return when (val response = dataSource.changeUsername(token, userId, request)) {
             is Result.Success -> {
                 Result.Success(response.data.message)
@@ -75,15 +87,18 @@ class ProfileRepositoryImpl(
         password: String,
         oldPassword: String
     ): Result<String, DataError.Remote> {
-        val request = ChangePasswordRequest(password, oldPassword)
+        val request = ChangePasswordRequest(
+            oldPassword = oldPassword,
+            password = password,
+            passwordConfirmation = password,
+        )
         return when (val response = dataSource.changePassword(token, userId, request)) {
             is Result.Success -> {
-                Result.Success(response.data.message)
+                Result.Success("Password berhasil diubah.")
             }
             is Result.Error -> {
                 Result.Error(response.error)
             }
         }
     }
-
 }

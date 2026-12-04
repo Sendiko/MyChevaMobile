@@ -27,16 +27,20 @@ class AttendanceRepositoryImpl(
         eventId: String,
         userId: String
     ): Result<AttendanceResponse, DataError.Remote> {
-        val request = AttendanceRequest(eventId, userId, status = AttendanceStatus.PRESENT.name.lowercase())
+        val parsedEventId = eventId.trim().toIntOrNull()
+            ?: return Result.Error(DataError.Remote.BAD_REQUEST)
+        val parsedUserId = userId.trim().toIntOrNull()
+            ?: return Result.Error(DataError.Remote.BAD_REQUEST)
+
+        val request = AttendanceRequest(
+            eventId = parsedEventId,
+            userId = parsedUserId,
+            status = AttendanceStatus.PRESENT.name.lowercase()
+        )
 
         return when (val response = dataSource.postAttendance(token, request)) {
-            is Result.Success -> {
-                Result.Success(response.data)
-            }
-
-            is Result.Error -> {
-                Result.Error(response.error)
-            }
+            is Result.Success -> Result.Success(response.data)
+            is Result.Error -> Result.Error(response.error)
         }
     }
 }

@@ -7,8 +7,8 @@ import kotlinx.serialization.Serializable
 data class LogoutResponse(
 
 	@SerialName("message")
-	val message: String,
+	val message: String = "",
 
 	@SerialName("status")
-	val status: Boolean,
+	val status: Boolean = true,
 )

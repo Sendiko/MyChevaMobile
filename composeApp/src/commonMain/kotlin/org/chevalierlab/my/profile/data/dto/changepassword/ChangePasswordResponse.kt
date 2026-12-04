@@ -7,8 +7,8 @@ import kotlinx.serialization.Serializable
 data class ChangePasswordResponse(
 
 	@SerialName("message")
-	val message: String,
+	val message: String = "",
 
 	@SerialName("status")
-	val status: Int,
+	val status: Int? = null,
 )

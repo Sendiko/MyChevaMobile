@@ -7,11 +7,20 @@ import org.chevalierlab.my.profile.domain.models.Division
 @Serializable
 data class DivisionItem(
 
+    @SerialName("id")
+    val id: Int,
+
     @SerialName("name")
     val name: String,
 
-    @SerialName("id")
-    val id: Int,
+    @SerialName("users_count")
+    val usersCount: Int? = null,
+
+    @SerialName("created_at")
+    val createdAt: String? = null,
+
+    @SerialName("updated_at")
+    val updatedAt: String? = null,
 )
 
 fun DivisionItem.toDomain(): Division {

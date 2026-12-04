@@ -1,7 +1,5 @@
 package org.chevalierlab.my.auth.login.data.repository
 
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.collect
 import org.chevalierlab.my.auth.login.data.datasource.LoginDataSource
 import org.chevalierlab.my.auth.login.data.dto.LoginRequest
 import org.chevalierlab.my.auth.login.data.dto.toDomain
@@ -20,7 +18,11 @@ class LoginRepositoryImpl(
         password: String,
         fcmToken: String
     ): Result<UserWithToken, DataError.Remote> {
-        val request = LoginRequest(password, username, fcmToken, true)
+        val request = LoginRequest(
+            name = username,
+            password = password,
+            fcmToken = fcmToken.ifBlank { null }
+        )
         return when (val response = client.login(request)) {
             is Result.Success -> Result.Success(response.data.toDomain())
             is Result.Error -> Result.Error(response.error)
@@ -36,5 +38,4 @@ class LoginRepositoryImpl(
     override fun getFcmToken() = appPreferences.getFcmToken()
 
     override suspend fun saveUserId(userId: String) = appPreferences.saveUserId(userId)
-
 }

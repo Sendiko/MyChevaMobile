@@ -10,5 +10,5 @@ data class ResetPasswordResponse(
 	val message: String,
 
 	@SerialName("status")
-	val status: Int,
+	val status: Int? = null,
 )

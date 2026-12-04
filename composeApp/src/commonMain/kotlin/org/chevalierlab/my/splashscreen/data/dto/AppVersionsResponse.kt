@@ -8,18 +8,13 @@ import org.chevalierlab.my.splashscreen.domain.AppVersion
 data class AppVersionsResponse(
 
 	@SerialName("data")
-	val data: List<DataItem>,
-
-	@SerialName("message")
-	val message: String,
-
-	@SerialName("status")
-	val status: Int
+	val data: List<DataItem> = emptyList(),
 ) {
     fun toDomain(): AppVersion {
+        val latest = data.lastOrNull()
         return AppVersion(
-            androidVersion = data.last().androidVer,
-            iosVersion = data.last().iosVer
+            androidVersion = latest?.androidVer ?: "",
+            iosVersion = latest?.iosVer ?: ""
         )
     }
 }

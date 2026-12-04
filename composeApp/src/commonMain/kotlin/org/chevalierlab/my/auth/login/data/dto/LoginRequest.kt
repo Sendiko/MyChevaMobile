@@ -6,16 +6,15 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class LoginRequest(
 
+    @SerialName("username")
+    val name: String,
+
     @SerialName("password")
     val password: String,
 
-    @SerialName("name")
-    val name: String,
+    @SerialName("device_name")
+    val deviceName: String? = null,
 
-    @SerialName("fcmToken")
-    val fcmToken: String,
-
-    @SerialName("mobile")
-    val mobile: Boolean,
+    @SerialName("fcm_token")
+    val fcmToken: String? = null,
 )
-

@@ -6,12 +6,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class AnnouncementResponse(
 
-    @SerialName("message")
-    val message: String,
-
-    @SerialName("announcements")
-    val announcements: List<AnnouncementsItem>,
-
-    @SerialName("status")
-    val status: Int
+    @SerialName("data")
+    val announcements: List<AnnouncementsItem> = emptyList(),
 )

@@ -6,12 +6,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class GetUserResponse(
 
-    @SerialName("message")
-	val message: String,
-
-    @SerialName("user")
-	val user: UserItem,
-
-    @SerialName("status")
-	val status: Int,
+    @SerialName("data")
+    val user: UserItem,
 )

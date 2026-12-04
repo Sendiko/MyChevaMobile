@@ -7,40 +7,40 @@ import org.chevalierlab.my.forum.main.domain.models.UserDataOnly
 @Serializable
 data class UserDatumOnly(
 
-	@SerialName("nim")
-	val nim: String,
+    @SerialName("id")
+    val id: Int = 0,
 
-	@SerialName("major")
-	val major: String,
+    @SerialName("user_id")
+    val userId: Int = 0,
 
-	@SerialName("imageUrl")
-	val imageUrl: String? = null,
+    @SerialName("full_name")
+    val fullName: String = "",
 
-	@SerialName("fullName")
-	val fullName: String,
+    @SerialName("nim")
+    val nim: String? = null,
 
-	@SerialName("id")
-	val id: Int,
+    @SerialName("email")
+    val email: String = "",
 
-	@SerialName("divisionId")
-	val divisionId: Int,
+    @SerialName("major")
+    val major: String? = null,
 
-	@SerialName("userId")
-	val userId: Int,
+    @SerialName("faculty")
+    val faculty: String? = null,
 
-	@SerialName("email")
-	val email: String,
+    @SerialName("division_id")
+    val divisionId: Int? = null,
 
-	@SerialName("faculty")
-	val faculty: String
+    @SerialName("profile_url")
+    val imageUrl: String? = null,
 )
 
 fun UserDatumOnly.toDomain(): UserDataOnly {
     return UserDataOnly(
-        nim = nim,
-        major = major,
-        faculty = faculty,
-        division = divisionId,
+        nim = nim ?: "",
+        major = major ?: "",
+        faculty = faculty ?: "",
+        division = divisionId ?: 0,
         email = email,
         fullName = fullName
     )

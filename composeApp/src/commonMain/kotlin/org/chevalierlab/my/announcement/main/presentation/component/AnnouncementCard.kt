@@ -20,7 +20,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import org.chevalierlab.my.BASE_URL
 import org.chevalierlab.my.announcement.main.presentation.AnnouncementUi
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.theme.Neutral50
@@ -73,13 +72,15 @@ fun AnnouncementCard(
                     )
                 }
             }
-            AsyncImage(
-                model = "$BASE_URL/public${announcement.imageUrl}",
-                modifier = Modifier.fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp)),
-                contentDescription = announcement.title,
-                contentScale = ContentScale.Crop
-            )
+            if (!announcement.imageUrl.isNullOrBlank()) {
+                AsyncImage(
+                    model = announcement.imageUrl,
+                    modifier = Modifier.fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp)),
+                    contentDescription = announcement.title,
+                    contentScale = ContentScale.Crop
+                )
+            }
             PoppinsText(
                 text = announcement.title,
                 modifier = Modifier.fillMaxWidth(),

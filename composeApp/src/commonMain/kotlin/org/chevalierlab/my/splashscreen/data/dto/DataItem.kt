@@ -6,18 +6,18 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class DataItem(
 
-	@SerialName("createdAt")
-	val createdAt: String,
-
-	@SerialName("androidVer")
-	val androidVer: String,
-
-	@SerialName("iosVer")
-	val iosVer: String,
-
 	@SerialName("id")
 	val id: Int,
 
-	@SerialName("updatedAt")
-	val updatedAt: String
+	@SerialName("ios_ver")
+	val iosVer: String,
+
+	@SerialName("android_ver")
+	val androidVer: String,
+
+	@SerialName("created_at")
+	val createdAt: String = "",
+
+	@SerialName("updated_at")
+	val updatedAt: String = "",
 )

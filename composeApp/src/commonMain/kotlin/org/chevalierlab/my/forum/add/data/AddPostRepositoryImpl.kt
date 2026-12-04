@@ -25,11 +25,10 @@ class AddPostRepositoryImpl(
         userId: String,
         content: String,
     ): Result<String, DataError.Remote> {
-        val request = ForumPostRequest(userId.toInt(), content)
+        val request = ForumPostRequest(content = content)
         return when (val response = dataSource.postForum(token, request)) {
             is Result.Success -> Result.Success(response.data.message)
             is Result.Error -> Result.Error(response.error)
         }
     }
-
 }

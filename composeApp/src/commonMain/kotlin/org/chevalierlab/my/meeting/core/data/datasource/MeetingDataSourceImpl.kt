@@ -13,7 +13,7 @@ class MeetingDataSourceImpl(
 ): MeetingDataSource {
     override suspend fun getMeetings(token: String): Result<GetMeetingsResponse, DataError.Remote> {
         return safeCall<GetMeetingsResponse> {
-            client.get("event") {
+            client.get("events?per_page=100") {
                 bearerAuth(token)
             }
         }
@@ -24,7 +24,7 @@ class MeetingDataSourceImpl(
         eventId: String
     ): Result<GetMeetingResponse, DataError.Remote> {
         return safeCall<GetMeetingResponse> {
-            client.get("event/$eventId") {
+            client.get("events/$eventId") {
                 bearerAuth(token)
             }
         }

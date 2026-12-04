@@ -6,9 +6,12 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ChangePasswordRequest(
 
-	@SerialName("password")
-	val password: String,
+    @SerialName("current_password")
+    val oldPassword: String,
 
-	@SerialName("oldPassword")
-	val oldPassword: String,
+    @SerialName("password")
+    val password: String,
+
+    @SerialName("password_confirmation")
+    val passwordConfirmation: String,
 )

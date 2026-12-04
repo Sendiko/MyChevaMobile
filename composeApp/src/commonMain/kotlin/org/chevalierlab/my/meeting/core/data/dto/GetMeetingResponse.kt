@@ -2,16 +2,14 @@ package org.chevalierlab.my.meeting.core.data.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import org.chevalierlab.my.attendance.data.dto.AttendanceDto
 
 @Serializable
 data class GetMeetingResponse(
 
-    @SerialName("message")
-    val message: String,
-
-    @SerialName("event")
+    @SerialName("data")
     val event: MeetingsItem,
 
-    @SerialName("status")
-    val status: Int,
+    @SerialName("attendances")
+    val attendances: List<AttendanceDto> = emptyList(),
 )

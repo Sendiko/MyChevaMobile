@@ -36,15 +36,23 @@ suspend inline fun <reified T> responseToResult(
 ): Result<T, DataError.Remote> {
     return when (response.status.value) {
         in 200..299 -> {
+            if (response.status.value == 204 && T::class == Unit::class) {
+                @Suppress("UNCHECKED_CAST")
+                return Result.Success(Unit as T)
+            }
             try {
                 Result.Success(response.body<T>())
             } catch (e: NoTransformationFoundException) {
                 Result.Error(DataError.Remote.SERIALIZATION)
+            } catch (e: SerializationException) {
+                Result.Error(DataError.Remote.SERIALIZATION)
+            } catch (e: JsonConvertException) {
+                Result.Error(DataError.Remote.SERIALIZATION)
             }
         }
 
-        400 -> Result.Error(DataError.Remote.BAD_REQUEST)
-        401 -> Result.Error(DataError.Remote.UNAUTHORIZED)
+        400, 422 -> Result.Error(DataError.Remote.BAD_REQUEST)
+        401, 403 -> Result.Error(DataError.Remote.UNAUTHORIZED)
         404 -> Result.Error(DataError.Remote.NOT_FOUND)
         408 -> Result.Error(DataError.Remote.REQUEST_TIMEOUT)
         429 -> Result.Error(DataError.Remote.TOO_MANY_REQUESTS)

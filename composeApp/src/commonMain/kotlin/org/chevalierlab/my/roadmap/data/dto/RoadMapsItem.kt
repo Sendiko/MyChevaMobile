@@ -7,23 +7,29 @@ import org.chevalierlab.my.roadmap.domain.models.RoadMap
 @Serializable
 data class RoadmapsItem(
 
-    @SerialName("createdAt")
-    val createdAt: String,
-
     @SerialName("id")
     val id: Int,
 
-    @SerialName("divisionId")
+    @SerialName("division_id")
     val divisionId: Int,
+
+    @SerialName("division_name")
+    val divisionName: String? = null,
 
     @SerialName("title")
     val title: String,
 
-    @SerialName("desc")
-    val desc: String,
+    @SerialName("description")
+    val desc: String = "",
 
-    @SerialName("updatedAt")
-    val updatedAt: String,
+    @SerialName("sort_order")
+    val sortOrder: Int = 0,
+
+    @SerialName("created_at")
+    val createdAt: String = "",
+
+    @SerialName("updated_at")
+    val updatedAt: String = "",
 )
 
 fun RoadmapsItem.toDomain(): RoadMap {

@@ -2,48 +2,46 @@ package org.chevalierlab.my.profile.data.dto.getuser
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import org.chevalierlab.my.profile.domain.models.Division
 import org.chevalierlab.my.profile.domain.models.UserData
 
 @Serializable
 data class UserDatum(
 
-    @SerialName("nim")
-    val nim: String,
-
-    @SerialName("major")
-    val major: String,
-
-    @SerialName("imageUrl")
-    val imageUrl: String?,
-
-    @SerialName("fullName")
-    val fullName: String,
-
-    @SerialName("Division")
-    val division: DivisionItem,
-
     @SerialName("id")
-    val id: Int,
+    val id: Int = 0,
 
-    @SerialName("divisionId")
-    val divisionId: Int,
+    @SerialName("full_name")
+    val fullName: String = "",
 
-    @SerialName("userId")
-    val userId: Int,
+    @SerialName("nim")
+    val nim: String? = null,
 
     @SerialName("email")
-    val email: String,
+    val email: String = "",
+
+    @SerialName("major")
+    val major: String? = null,
 
     @SerialName("faculty")
-    val faculty: String,
+    val faculty: String? = null,
+
+    @SerialName("division_id")
+    val divisionId: Int? = null,
+
+    @SerialName("division_name")
+    val divisionName: String? = null,
 )
 
 fun UserDatum.toDomain(): UserData {
     return UserData(
-        nim = nim,
-        major = major,
-        faculty = faculty,
-        division = division.toDomain(),
+        nim = nim ?: "",
+        major = major ?: "",
+        faculty = faculty ?: "",
+        division = Division(
+            id = divisionId ?: 0,
+            name = divisionName ?: ""
+        ),
         email = email,
         fullName = fullName
     )

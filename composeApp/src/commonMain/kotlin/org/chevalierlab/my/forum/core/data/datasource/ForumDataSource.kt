@@ -26,6 +26,7 @@ interface ForumDataSource {
 
     suspend fun postReply(
         token: String,
+        forumId: String,
         request: PostReplyRequest
     ): Result<PostReplyResponse, DataError.Remote>
 }

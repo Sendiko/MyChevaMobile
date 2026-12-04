@@ -1,24 +1,26 @@
 package org.chevalierlab.my.forum.core.data.dto
 
-import org.chevalierlab.my.forum.core.domain.Role
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import org.chevalierlab.my.forum.core.domain.Role
 
 @Serializable
 data class RoleItem(
 
-    @SerialName("createdAt")
-    val createdAt: String,
+    @SerialName("id")
+    val id: Int,
 
     @SerialName("name")
     val name: String,
 
-    @SerialName("id")
-    val id: Int,
+    @SerialName("menu_ids")
+    val menuIds: List<Int> = emptyList(),
 
-    @SerialName("updatedAt")
-    val updatedAt: String
+    @SerialName("created_at")
+    val createdAt: String = "",
 
+    @SerialName("updated_at")
+    val updatedAt: String = "",
 )
 
 fun RoleItem.toDomain(): Role {

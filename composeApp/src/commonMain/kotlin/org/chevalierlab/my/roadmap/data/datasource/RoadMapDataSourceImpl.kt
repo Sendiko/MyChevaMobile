@@ -12,7 +12,7 @@ class RoadMapDataSourceImpl(
 ): RoadMapDataSource {
     override suspend fun getRoadMap(token: String): Result<GetRoadMapResponse, DataError.Remote> {
         return safeCall<GetRoadMapResponse> {
-            client.get("roadmap") {
+            client.get("roadmaps?per_page=100") {
                 bearerAuth(token)
             }
         }

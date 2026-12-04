@@ -20,7 +20,7 @@ class MeetingsRepositoryImpl(
     override suspend fun getEvents(token: String): Result<List<Meeting>, DataError.Remote> {
         return when (val response = dataSource.getMeetings(token)) {
             is Result.Success -> {
-                Result.Success(response.data.events.map { it.toDomain() })
+                Result.Success(response.data.data.map { it.toDomain() })
             }
 
             is Result.Error -> {

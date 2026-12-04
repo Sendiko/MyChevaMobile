@@ -6,11 +6,11 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class AttendanceRequest(
 
-    @SerialName("eventId")
-    val eventId: String,
+    @SerialName("event_id")
+    val eventId: Int,
 
-    @SerialName("userId")
-    val userId: String,
+    @SerialName("user_id")
+    val userId: Int,
 
     @SerialName("status")
     val status: String,

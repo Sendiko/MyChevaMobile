@@ -12,7 +12,7 @@ class SplashDataSourceImpl(
 ) : SplashDataSource {
     override suspend fun getLatestAppVer(token: String): Result<AppVersionsResponse, DataError.Remote> {
         return safeCall<AppVersionsResponse> {
-            client.get("app-version") {
+            client.get("app-versions") {
                 bearerAuth(token)
             }
         }

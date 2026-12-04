@@ -12,7 +12,7 @@ class AnnouncementRemoteDataSourceImpl(
 ): AnnouncementRemoteDataSource {
     override suspend fun getAnnouncements(token: String): Result<AnnouncementResponse, DataError.Remote> {
         return safeCall<AnnouncementResponse> {
-            client.get("announcement") {
+            client.get("announcements") {
                 bearerAuth(token)
             }
         }

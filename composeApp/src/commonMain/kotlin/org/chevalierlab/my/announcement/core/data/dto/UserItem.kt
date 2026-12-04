@@ -1,23 +1,5 @@
 package org.chevalierlab.my.announcement.core.data.dto
 
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
+import org.chevalierlab.my.core.network.dto.UserDto
 
-@Serializable
-data class UserItem(
-
-    @SerialName("profileUrl")
-    val profileUrl: String?,
-
-    @SerialName("password")
-    val password: String,
-
-    @SerialName("roleId")
-    val roleId: Int,
-
-    @SerialName("name")
-    val name: String,
-
-    @SerialName("id")
-    val id: Int,
-)
+typealias UserItem = UserDto
