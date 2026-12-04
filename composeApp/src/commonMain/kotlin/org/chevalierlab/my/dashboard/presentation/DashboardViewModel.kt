@@ -52,6 +52,66 @@ class DashboardViewModel(
             DashboardEvent.OnClearState -> clearState()
             is DashboardEvent.GetUserData -> getUserData(event.token, event.userId)
             is DashboardEvent.GetEventData -> getEventData(event.token)
+            DashboardEvent.OnRefresh -> refresh()
+        }
+    }
+
+    private fun refresh() {
+        val currentState = state.value
+        if (currentState.token.isBlank() || currentState.userId.isBlank()) return
+        _state.update { it.copy(isRefreshing = true) }
+        viewModelScope.launch(Dispatchers.IO) {
+            repository.getUser(currentState.token, currentState.userId)
+                .onSuccess { user ->
+                    val nameParts = user.data.fullName.trim().split(" ").filter { it.isNotBlank() }
+                    val firstName = nameParts.firstOrNull().orEmpty()
+                    val name = if ((firstName == "Muhammad" || firstName == "Mochammad") && nameParts.size > 1) {
+                        nameParts[1]
+                    } else {
+                        firstName
+                    }
+                    _state.update {
+                        it.copy(
+                            name = name,
+                            profileUrl = user.profileUrl,
+                            divisionId = user.data.division.id.toString()
+                        )
+                    }
+                }
+                .onError { error ->
+                    _state.update {
+                        it.copy(
+                            isRequestFailed = true,
+                            notificationMessage = error.asUiText()
+                        )
+                    }
+                }
+
+            repository.getEvents(currentState.token)
+                .onSuccess { result ->
+                    val divisionIdInt = _state.value.divisionId.toIntOrNull()
+                    val filtered = if (divisionIdInt != null) {
+                        filterEvents(result, divisionIdInt).map { MeetingUi.fromDomain(it) }
+                    } else {
+                        emptyList()
+                    }
+                    _state.update {
+                        it.copy(
+                            latestEvent = filtered.firstOrNull(),
+                            weeklyEvents = filtered,
+                        )
+                    }
+                }
+                .onError { error ->
+                    _state.update {
+                        it.copy(
+                            isRequestFailed = true,
+                            notificationMessage = error.asUiText()
+                        )
+                    }
+                }
+
+            _state.update { it.copy(isRefreshing = false) }
         }
     }
 
@@ -59,6 +119,7 @@ class DashboardViewModel(
         _state.update {
             it.copy(
                 isLoading = false,
+                isRefreshing = false,
                 isRequestFailed = false,
                 notificationMessage = UiText.DynamicString("")
             )

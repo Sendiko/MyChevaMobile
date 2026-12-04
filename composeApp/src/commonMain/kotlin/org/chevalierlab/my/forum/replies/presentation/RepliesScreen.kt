@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.chevalierlab.my.core.ui.components.CenteredAppBar
+import org.chevalierlab.my.core.ui.components.ChevaPullToRefreshBox
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.components.TextFieldType
@@ -72,12 +73,15 @@ fun RepliesScreen(
                 )
             },
             content = { paddingValues ->
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.BottomCenter
+                ChevaPullToRefreshBox(
+                    isRefreshing = state.isRefreshing,
+                    onRefresh = { onEvent(RepliesEvent.OnRefresh(forumId)) },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = paddingValues.calculateTopPadding()),
                 ) {
                     LazyColumn(
-                        contentPadding = paddingValues,
+                        contentPadding = PaddingValues(bottom = paddingValues.calculateBottomPadding() + 16.dp),
                         modifier = Modifier
                             .nestedScroll(scrollBehavior.nestedScrollConnection)
                             .fillMaxSize(),

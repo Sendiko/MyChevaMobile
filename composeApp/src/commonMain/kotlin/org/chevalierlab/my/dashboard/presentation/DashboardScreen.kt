@@ -61,6 +61,7 @@ import org.chevalierlab.my.core.navigation.ProfileScreen
 import org.chevalierlab.my.core.navigation.RoadmapScreen
 import org.chevalierlab.my.core.navigation.ScheduleScreen
 import org.chevalierlab.my.core.ui.components.CardSkeleton
+import org.chevalierlab.my.core.ui.components.ChevaPullToRefreshBox
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.ChevaMotion
 import org.chevalierlab.my.core.ui.theme.ChevaShapes
@@ -125,13 +126,18 @@ fun SharedTransitionScope.DashboardScreen(
             containerColor = MaterialTheme.colorScheme.background,
             modifier = Modifier.fillMaxSize(),
         ) { scaffoldPadding ->
-            LazyColumn(
+            ChevaPullToRefreshBox(
+                isRefreshing = state.isRefreshing,
+                onRefresh = { onEvent(DashboardEvent.OnRefresh) },
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(scaffoldPadding),
-                contentPadding = PaddingValues(vertical = ChevaSpacing.gutterLg),
-                verticalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterXl),
             ) {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(vertical = ChevaSpacing.gutterLg),
+                    verticalArrangement = Arrangement.spacedBy(ChevaSpacing.gutterXl),
+                ) {
                 item {
                     DashboardHeader(
                         greeting = greeting,
@@ -347,6 +353,7 @@ fun SharedTransitionScope.DashboardScreen(
                             )
                         }
                     }
+                }
                 }
             }
         }

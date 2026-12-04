@@ -8,4 +8,5 @@ data class AnnouncementState(
     val notificationMessage: UiText = UiText.DynamicString(""),
     val isRequestError: Boolean = false,
     val token: String = "",
+    val isRefreshing: Boolean = false,
 )

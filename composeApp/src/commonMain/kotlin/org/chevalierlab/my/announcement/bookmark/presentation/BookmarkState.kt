@@ -5,4 +5,5 @@ data class BookmarkState(
     val isLoading: Boolean = false,
     val notificationMessage: String = "",
     val isRequestError: Boolean = false,
+    val isRefreshing: Boolean = false,
 )

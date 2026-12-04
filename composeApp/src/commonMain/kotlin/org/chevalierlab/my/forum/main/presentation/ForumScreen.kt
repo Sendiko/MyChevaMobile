@@ -24,6 +24,7 @@ import org.chevalierlab.my.core.navigation.RepliesScreen
 import org.chevalierlab.my.core.navigation.PostScreen
 import org.chevalierlab.my.core.ui.components.CardSkeleton
 import org.chevalierlab.my.core.ui.components.CenteredAppBar
+import org.chevalierlab.my.core.ui.components.ChevaPullToRefreshBox
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.TextFieldType
 import org.chevalierlab.my.core.ui.layout.NotificationBox
@@ -87,15 +88,23 @@ fun SharedTransitionScope.ForumScreen(
             },
             content = { paddingValues ->
                 val padding = PaddingValues(
-                    top = paddingValues.calculateTopPadding(),
-                    bottom = (FloatingActionButtonDefaults.LargeIconSize.value * 3).toInt().dp
+                    top = 8.dp,
+                    bottom = paddingValues.calculateBottomPadding() +
+                        (FloatingActionButtonDefaults.LargeIconSize.value * 3).toInt().dp
                 )
-                LazyColumn(
-                    contentPadding = padding,
+                ChevaPullToRefreshBox(
+                    isRefreshing = state.isRefreshing,
+                    onRefresh = { onEvent(ForumEvent.OnRefresh) },
                     modifier = Modifier
-                        .nestedScroll(scrollBehavior.nestedScrollConnection)
                         .fillMaxSize()
+                        .padding(top = paddingValues.calculateTopPadding()),
                 ) {
+                    LazyColumn(
+                        contentPadding = padding,
+                        modifier = Modifier
+                            .nestedScroll(scrollBehavior.nestedScrollConnection)
+                            .fillMaxSize()
+                    ) {
                     item {
                         CustomTextField(
                             value = state.searchText,
@@ -155,6 +164,7 @@ fun SharedTransitionScope.ForumScreen(
                             }
                         )
                     }
+                }
                 }
             }
         )

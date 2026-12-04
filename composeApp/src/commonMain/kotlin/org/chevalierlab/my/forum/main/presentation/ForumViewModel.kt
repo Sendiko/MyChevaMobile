@@ -26,7 +26,33 @@ class ForumViewModel(
             is ForumEvent.OnLoadForums -> loadForums(event.token)
             ForumEvent.OnClearFilter -> clearFilter()
             is ForumEvent.OnSearchTextChange -> searchForums(event.value)
+            ForumEvent.OnRefresh -> refresh()
         }
+    }
+
+    private fun refresh() = viewModelScope.launch {
+        val token = state.value.token
+        if (token.isBlank()) return@launch
+        _state.update { it.copy(isRefreshing = true) }
+        repository.getForums(token)
+            .onSuccess { result ->
+                _state.update {
+                    it.copy(
+                        isRefreshing = false,
+                        forums = result.reversed(),
+                        searchText = ""
+                    )
+                }
+            }
+            .onError { error ->
+                _state.update {
+                    it.copy(
+                        notificationMessage = error.asUiText(),
+                        isRequestError = true,
+                        isRefreshing = false
+                    )
+                }
+            }
     }
 
     private fun clearFilter() {
@@ -42,6 +68,7 @@ class ForumViewModel(
         _state.update {
             it.copy(
                 isLoading = false,
+                isRefreshing = false,
                 isRequestError = false,
                 notificationMessage = UiText.DynamicString("")
             )

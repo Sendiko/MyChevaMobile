@@ -16,4 +16,5 @@ data class RepliesState(
     val userId: String = "",
     val token: String = "",
     val isReplyPosted: Boolean = false,
+    val isRefreshing: Boolean = false,
 )

@@ -27,6 +27,7 @@ import org.chevalierlab.my.core.navigation.DashboardScreen
 import org.chevalierlab.my.core.navigation.EditPasswordScreen
 import org.chevalierlab.my.core.navigation.EditUsernameScreen
 import org.chevalierlab.my.core.navigation.SplashScreen
+import org.chevalierlab.my.core.ui.components.ChevaPullToRefreshBox
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.core.ui.theme.*
@@ -122,12 +123,17 @@ fun ProfileScreen(
                     )
                 }
             ) { paddingValues ->
-                Column(
+                ChevaPullToRefreshBox(
+                    isRefreshing = state.isRefreshing,
+                    onRefresh = { onEvent(ProfileEvent.OnRefresh) },
                     modifier = Modifier
-                        .padding(top = paddingValues.calculateTopPadding())
-                        .fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                        .fillMaxSize()
+                        .padding(top = paddingValues.calculateTopPadding()),
                 ) {
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -201,7 +207,9 @@ fun ProfileScreen(
                             .fillMaxSize()
                     ) {
                         LazyColumn(
-                            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .nestedScroll(scrollBehavior.nestedScrollConnection),
                             verticalArrangement = Arrangement.spacedBy(16.dp),
                             contentPadding = PaddingValues(16.dp)
                         ) {
@@ -231,6 +239,7 @@ fun ProfileScreen(
                             }
                         }
                     }
+                }
                 }
                 if (state.isEditingUsername) {
                     UsernameSheet(

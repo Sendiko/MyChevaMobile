@@ -25,4 +25,5 @@ data class ProfileState(
     val isLoadingPassword: Boolean = false,
     val isPasswordNotMatch: Boolean = false,
     val isChangingPasswordSuccess: Boolean = false,
+    val isRefreshing: Boolean = false,
 )

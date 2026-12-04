@@ -32,12 +32,39 @@ class MeetingsViewModel(
             is MeetingEvent.OnLoadSchedule -> loadSchedule(action.token)
             is MeetingEvent.OnSearchTextChanged -> searchMeetings(action.value)
             MeetingEvent.OnClearFilter -> loadSchedule(state.value.token)
+            MeetingEvent.OnRefresh -> refresh()
         }
+    }
+
+    private fun refresh() = viewModelScope.launch(Dispatchers.IO) {
+        val token = state.value.token
+        if (token.isBlank()) return@launch
+        _state.update { it.copy(isRefreshing = true) }
+        repository.getEvents(token)
+            .onSuccess { result ->
+                _state.update { state ->
+                    state.copy(
+                        meetings = result.map { meeting -> MeetingUi.fromDomain(meeting) },
+                        isRefreshing = false,
+                        searchText = ""
+                    )
+                }
+            }
+            .onError { error ->
+                _state.update {
+                    it.copy(
+                        isRefreshing = false,
+                        isRequestFailed = true,
+                        notificationMessage = error.asUiText()
+                    )
+                }
+            }
     }
 
     private fun clearState() {
         _state.update {
             it.copy(
+                isRefreshing = false,
                 isRequestFailed = false,
                 notificationMessage = UiText.DynamicString("")
             )

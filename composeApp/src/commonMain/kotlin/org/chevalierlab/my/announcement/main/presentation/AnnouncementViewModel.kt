@@ -37,6 +37,34 @@ class AnnouncementViewModel(
             is AnnouncementEvent.OnAddBookmark -> addBookmark(event.announcement)
 
             is AnnouncementEvent.OnLoadAnnouncements -> loadAnnouncements(event.token)
+
+            AnnouncementEvent.OnRefresh -> refresh()
+        }
+    }
+
+    private fun refresh() {
+        val token = state.value.token
+        if (token.isBlank()) return
+        _state.update { it.copy(isRefreshing = true) }
+        viewModelScope.launch(Dispatchers.IO) {
+            repository.fetchAnnouncements(token)
+                .onSuccess { result ->
+                    _state.update { state ->
+                        state.copy(
+                            announcements = result.map { AnnouncementUi.fromDomain(it) },
+                            isRefreshing = false
+                        )
+                    }
+                }
+                .onError { error ->
+                    _state.update {
+                        it.copy(
+                            notificationMessage = error.asUiText(),
+                            isRequestError = true,
+                            isRefreshing = false
+                        )
+                    }
+                }
         }
     }
 
@@ -62,6 +90,7 @@ class AnnouncementViewModel(
         _state.update {
             it.copy(
                 isLoading = false,
+                isRefreshing = false,
                 notificationMessage = UiText.DynamicString(""),
                 isRequestError = false,
             )

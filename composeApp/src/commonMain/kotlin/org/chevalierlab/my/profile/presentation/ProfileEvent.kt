@@ -9,4 +9,5 @@ sealed class ProfileEvent {
     data class OnPasswordEdit(val password: String, val oldPassword: String): ProfileEvent()
     data class OnUsernameSheetToggle(val isVisible: Boolean): ProfileEvent()
     data class OnPasswordSheetToggle(val isVisible: Boolean): ProfileEvent()
+    data object OnRefresh: ProfileEvent()
 }

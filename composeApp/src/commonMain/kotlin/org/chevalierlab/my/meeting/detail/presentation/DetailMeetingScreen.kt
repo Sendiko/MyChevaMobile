@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -29,6 +30,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.chevalierlab.my.core.ui.components.ChevaPullToRefreshBox
 import org.chevalierlab.my.core.ui.components.LargeTopBar
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.layout.NotificationBox
@@ -69,14 +71,23 @@ fun DetailMeetingScreen(
             },
             content = { paddingValues ->
                 val padding = PaddingValues(
-                    top = paddingValues.calculateTopPadding() + 16.dp,
+                    top = 16.dp,
+                    bottom = paddingValues.calculateBottomPadding() + 16.dp,
                     end = 16.dp,
                     start = 16.dp
                 )
-                LazyColumn(
-                    contentPadding = padding,
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ChevaPullToRefreshBox(
+                    isRefreshing = state.isRefreshing,
+                    onRefresh = { onEvent(DetailMeetingEvent.OnRefresh(meetingId)) },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = paddingValues.calculateTopPadding()),
                 ) {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = padding,
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
                     item {
                         AnimatedVisibility(
                             visible = state.meeting != null,
@@ -141,6 +152,7 @@ fun DetailMeetingScreen(
                             )
                         }
                     }
+                }
                 }
             }
         )

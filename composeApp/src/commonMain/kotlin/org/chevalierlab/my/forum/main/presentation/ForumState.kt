@@ -10,4 +10,5 @@ data class ForumState(
     val isRequestError: Boolean = false,
     val token: String = "",
     val searchText: String = "",
+    val isRefreshing: Boolean = false,
 )

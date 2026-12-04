@@ -9,4 +9,5 @@ data class RoadMapState(
     val notificationMessage: UiText = UiText.DynamicString(""),
     val token: String = "",
     val divisionId: String = "",
+    val isRefreshing: Boolean = false,
 )

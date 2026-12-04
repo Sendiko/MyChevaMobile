@@ -4,10 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.chevalierlab.my.announcement.core.domain.AnnouncementRepository
 
@@ -24,6 +26,15 @@ class BookmarkViewModel(
     fun onEvent(event: BookmarkEvent) {
         when (event) {
             is BookmarkEvent.OnRemoveBookmark -> removeBookmark(event.bookmark)
+            BookmarkEvent.OnRefresh -> refresh()
+        }
+    }
+
+    private fun refresh() {
+        _state.update { it.copy(isRefreshing = true) }
+        viewModelScope.launch {
+            delay(300)
+            _state.update { it.copy(isRefreshing = false) }
         }
     }
 

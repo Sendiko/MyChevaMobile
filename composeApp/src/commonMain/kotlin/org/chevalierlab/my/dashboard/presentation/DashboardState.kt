@@ -14,4 +14,5 @@ data class DashboardState(
     val isRequestFailed: Boolean = false,
     val notificationMessage: UiText = UiText.DynamicString(""),
     val divisionId: String = "",
+    val isRefreshing: Boolean = false,
 )

@@ -23,6 +23,7 @@ import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.not_found
 import org.chevalierlab.my.core.ui.components.CardSkeleton
 import org.chevalierlab.my.core.ui.components.CenteredAppBar
+import org.chevalierlab.my.core.ui.components.ChevaPullToRefreshBox
 import org.chevalierlab.my.core.ui.layout.NotificationBox
 import org.chevalierlab.my.roadmap.presentation.component.RoadMapCard
 import org.jetbrains.compose.resources.painterResource
@@ -69,15 +70,25 @@ fun SharedTransitionScope.RoadMapScreen(
                 )
             },
             content = { paddingValues ->
-                LazyColumn(
-                    contentPadding = PaddingValues(
-                        top = paddingValues.calculateTopPadding() + 16.dp,
-                        start = 16.dp,
-                        end = 16.dp
-                    ),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
+                ChevaPullToRefreshBox(
+                    isRefreshing = state.isRefreshing,
+                    onRefresh = { onEvent(RoadMapEvent.OnRefresh(divisionId)) },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = paddingValues.calculateTopPadding()),
                 ) {
+                    LazyColumn(
+                        contentPadding = PaddingValues(
+                            top = 16.dp,
+                            bottom = paddingValues.calculateBottomPadding() + 16.dp,
+                            start = 16.dp,
+                            end = 16.dp
+                        ),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .nestedScroll(scrollBehavior.nestedScrollConnection)
+                    ) {
                     item {
                         AnimatedVisibility(!state.isLoading && state.roadMaps.isEmpty()) {
                             Box(
@@ -125,6 +136,7 @@ fun SharedTransitionScope.RoadMapScreen(
                             Spacer(modifier = Modifier.height(16.dp))
                         }
                     }
+                }
                 }
             }
         )

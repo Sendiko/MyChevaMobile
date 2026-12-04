@@ -5,4 +5,5 @@ sealed class MeetingEvent {
     data class OnSearchTextChanged(val value: String): MeetingEvent()
     data object OnClearFilter: MeetingEvent()
     data object OnClearState: MeetingEvent()
+    data object OnRefresh: MeetingEvent()
 }

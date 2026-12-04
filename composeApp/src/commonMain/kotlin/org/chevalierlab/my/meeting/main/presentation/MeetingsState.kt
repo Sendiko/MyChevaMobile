@@ -10,4 +10,5 @@ data class MeetingsState(
     val isRequestFailed: Boolean = false,
     val token: String = "",
     val searchText: String = "",
+    val isRefreshing: Boolean = false,
 )

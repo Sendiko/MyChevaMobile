@@ -6,4 +6,5 @@ sealed class AnnouncementEvent {
     data class OnAddBookmark(val announcement: Announcement): AnnouncementEvent()
     data class OnLoadAnnouncements(val token: String): AnnouncementEvent()
     data object OnClearState: AnnouncementEvent()
+    data object OnRefresh: AnnouncementEvent()
 }

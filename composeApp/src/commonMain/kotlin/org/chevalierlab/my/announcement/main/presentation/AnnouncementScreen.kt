@@ -22,6 +22,7 @@ import org.chevalierlab.my.announcement.main.presentation.component.Announcement
 import org.chevalierlab.my.core.navigation.BookmarkScreen
 import org.chevalierlab.my.core.ui.components.CardSkeleton
 import org.chevalierlab.my.core.ui.components.CenteredAppBar
+import org.chevalierlab.my.core.ui.components.ChevaPullToRefreshBox
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.TextFieldType
 import org.chevalierlab.my.core.ui.layout.NotificationBox
@@ -78,11 +79,23 @@ fun SharedTransitionScope.AnnouncementScreen(
                 )
             },
             content = { paddingValues ->
-                LazyColumn(
-                    contentPadding = paddingValues,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
+                ChevaPullToRefreshBox(
+                    isRefreshing = state.isRefreshing,
+                    onRefresh = { onEvent(AnnouncementEvent.OnRefresh) },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = paddingValues.calculateTopPadding()),
                 ) {
+                    LazyColumn(
+                        contentPadding = PaddingValues(
+                            top = 8.dp,
+                            bottom = paddingValues.calculateBottomPadding() + 16.dp
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .nestedScroll(scrollBehavior.nestedScrollConnection)
+                    ) {
                     item {
                         CustomTextField(
                             value = "",
@@ -142,6 +155,7 @@ fun SharedTransitionScope.AnnouncementScreen(
                             }
                         }
                     }
+                }
                 }
             }
         )

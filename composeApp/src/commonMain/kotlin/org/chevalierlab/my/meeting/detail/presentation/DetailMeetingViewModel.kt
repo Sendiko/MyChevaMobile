@@ -31,7 +31,32 @@ class DetailMeetingViewModel(
         when (event) {
             DetailMeetingEvent.OnClearState -> clearState()
             is DetailMeetingEvent.OnLoadSchedule -> loadMeeting(event.token, event.eventId)
+            is DetailMeetingEvent.OnRefresh -> refresh(event.eventId)
         }
+    }
+
+    private fun refresh(meetingId: String) = viewModelScope.launch(Dispatchers.IO) {
+        val token = state.value.token
+        if (token.isBlank() || meetingId.isBlank()) return@launch
+        _state.update { it.copy(isRefreshing = true) }
+        repository.getMeeting(token = token, meetingId = meetingId)
+            .onSuccess { result ->
+                _state.update {
+                    it.copy(
+                        meeting = MeetingUi.fromDomain(result),
+                        isRefreshing = false
+                    )
+                }
+            }
+            .onError { error ->
+                _state.update {
+                    it.copy(
+                        isRefreshing = false,
+                        isRequestFailed = true,
+                        notificationMessage = error.asUiText()
+                    )
+                }
+            }
     }
 
     private fun clearState() {
@@ -39,6 +64,7 @@ class DetailMeetingViewModel(
             it.copy(
                 notificationMessage = UiText.DynamicString(""),
                 isLoading = false,
+                isRefreshing = false,
                 isRequestFailed = false
             )
         }

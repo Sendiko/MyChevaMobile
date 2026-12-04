@@ -34,13 +34,41 @@ class RepliesViewModel(
 
             is RepliesEvent.OnLoadData -> loadData(event.token, event.forumId)
             is RepliesEvent.OnPostReplies -> postReply(event.token, event.userId, event.forumId)
+            is RepliesEvent.OnRefresh -> refresh(event.forumId)
         }
+    }
+
+    private fun refresh(forumId: String) = viewModelScope.launch(Dispatchers.IO) {
+        val token = state.value.token
+        if (token.isBlank()) return@launch
+        _state.update { it.copy(isRefreshing = true) }
+        repository.loadData(token, forumId)
+            .onSuccess { result ->
+                _state.update {
+                    it.copy(
+                        isRefreshing = false,
+                        replies = result.replies,
+                        post = result.forum,
+                        totalComment = result.replies.size
+                    )
+                }
+            }
+            .onError { error ->
+                _state.update {
+                    it.copy(
+                        isRefreshing = false,
+                        isError = true,
+                        notificationMessage = error.asUiText()
+                    )
+                }
+            }
     }
 
     private fun clearState() {
         _state.update {
             it.copy(
                 isLoading = false,
+                isRefreshing = false,
                 isError = false,
                 notificationMessage = UiText.DynamicString(""),
                 isReplyPosted = false,

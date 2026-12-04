@@ -24,7 +24,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Search
@@ -48,6 +50,7 @@ import kotlinx.coroutines.delay
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.not_found
 import org.chevalierlab.my.core.ui.components.CenteredAppBar
+import org.chevalierlab.my.core.ui.components.ChevaPullToRefreshBox
 import org.chevalierlab.my.core.ui.components.CustomTextField
 import org.chevalierlab.my.core.ui.components.PoppinsText
 import org.chevalierlab.my.core.ui.components.TextFieldType
@@ -105,26 +108,40 @@ fun SharedTransitionScope.MeetingsScreen(
                 )
             },
             content = { paddingValues ->
-                AnimatedContent(
-                    targetState = state.meetings.isEmpty() && !state.isLoading,
-                    transitionSpec = { fadeIn().togetherWith(fadeOut()) }
-                ) { isEmpty ->
-                    if (isEmpty) {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Image(
-                                modifier = Modifier.size(256.dp),
-                                painter = painterResource(Res.drawable.not_found),
-                                contentDescription = "Konten tidak ditemukan."
-                            )
-                        }
-                    } else {
-                        LazyColumn(
-                            contentPadding = paddingValues,
-                            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
-                        ) {
+                ChevaPullToRefreshBox(
+                    isRefreshing = state.isRefreshing,
+                    onRefresh = { onEvent(MeetingEvent.OnRefresh) },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = paddingValues.calculateTopPadding()),
+                ) {
+                    AnimatedContent(
+                        targetState = state.meetings.isEmpty() && !state.isLoading,
+                        transitionSpec = { fadeIn().togetherWith(fadeOut()) }
+                    ) { isEmpty ->
+                        if (isEmpty) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .verticalScroll(rememberScrollState()),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Image(
+                                    modifier = Modifier.size(256.dp),
+                                    painter = painterResource(Res.drawable.not_found),
+                                    contentDescription = "Konten tidak ditemukan."
+                                )
+                            }
+                        } else {
+                            LazyColumn(
+                                contentPadding = PaddingValues(
+                                    top = 8.dp,
+                                    bottom = paddingValues.calculateBottomPadding() + 16.dp
+                                ),
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .nestedScroll(scrollBehavior.nestedScrollConnection)
+                            ) {
                             item {
                                 CustomTextField(
                                     value = state.searchText,
@@ -225,7 +242,7 @@ fun SharedTransitionScope.MeetingsScreen(
                         }
                     }
                 }
-
+                }
             }
         )
     }

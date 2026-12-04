@@ -9,4 +9,5 @@ data class DetailMeetingState(
     val isLoading: Boolean = false,
     val isRequestFailed: Boolean = false,
     val notificationMessage: UiText = UiText.DynamicString(""),
+    val isRefreshing: Boolean = false,
 )

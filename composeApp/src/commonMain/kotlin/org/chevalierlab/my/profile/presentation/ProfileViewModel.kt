@@ -38,6 +38,49 @@ class ProfileViewModel(
             is ProfileEvent.OnPasswordSheetToggle -> passwordSheetToggle(event.isVisible)
             is ProfileEvent.OnUsernameSheetToggle -> usernameSheetToggle(event.isVisible)
             ProfileEvent.OnClearMessage -> clearMessage()
+            ProfileEvent.OnRefresh -> refresh()
+        }
+    }
+
+    private fun refresh() {
+        val currentState = state.value
+        if (currentState.token.isBlank() || currentState.id.isBlank()) return
+        _state.update { it.copy(isRefreshing = true) }
+        viewModelScope.launch(Dispatchers.IO) {
+            repository.getUser(currentState.token, currentState.id)
+                .onSuccess { user ->
+                    _state.update {
+                        it.copy(
+                            isRefreshing = false,
+                            name = user.data.fullName,
+                            username = user.name,
+                            nim = user.data.nim,
+                            faculty = user.data.faculty,
+                            major = user.data.major,
+                            division = user.data.division.name,
+                            imageUrl = user.profileUrl,
+                            email = user.data.email
+                        )
+                    }
+                }
+                .onError { error ->
+                    when (error) {
+                        DataError.Remote.NOT_FOUND -> _state.update {
+                            it.copy(
+                                isError = true,
+                                isRefreshing = false,
+                                notificationMessage = UiText.DynamicString("User not found.")
+                            )
+                        }
+                        else -> _state.update {
+                            it.copy(
+                                isError = true,
+                                isRefreshing = false,
+                                notificationMessage = error.asUiText()
+                            )
+                        }
+                    }
+                }
         }
     }
 
@@ -163,6 +206,7 @@ class ProfileViewModel(
         _state.update {
             it.copy(
                 isLoading = false,
+                isRefreshing = false,
                 notificationMessage = UiText.DynamicString(""),
                 isError = false,
                 isEditingUsername = false,
