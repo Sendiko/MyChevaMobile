@@ -222,6 +222,36 @@ fun ChevaChipWithIcon(
     }
 }
 
+/**
+ * Compact pill-shaped status chip (e.g. "Offline" / "Online").
+ */
+@Composable
+fun ChevaStatusChip(
+    label: String,
+    modifier: Modifier = Modifier,
+    variant: ChevaChipVariant = ChevaChipVariant.Secondary,
+) {
+    val (containerColor, contentColor, borderColor) = chipColorsForVariant(variant)
+    Surface(
+        modifier = modifier,
+        shape = ChevaShapes.Full,
+        color = containerColor,
+        contentColor = contentColor,
+        border = borderColor?.let { BorderStroke(1.dp, it) },
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(
+                horizontal = ChevaSpacing.gutterMd,
+                vertical = ChevaSpacing.gutterXs,
+            ),
+        )
+    }
+}
+
 @Composable
 private fun chipColorsForVariant(variant: ChevaChipVariant): Triple<Color, Color, Color?> {
     val extended = ChevaTheme.colors

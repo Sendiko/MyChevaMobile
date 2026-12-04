@@ -1,5 +1,6 @@
 package org.chevalierlab.my.core.ui.utils
 
+import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.Month
 import kotlinx.datetime.format
@@ -43,5 +44,37 @@ fun formatShortIndonesianDate(inputDate: String): String {
         "${parsedDate.day} $monthShort"
     } catch (e: Exception) {
         inputDate
+    }
+}
+
+fun formatFullIndonesianDate(inputDate: String): String {
+    return try {
+        val parsedDate = LocalDate.parse(inputDate.take(10))
+        val dayName = when (parsedDate.dayOfWeek) {
+            DayOfWeek.MONDAY -> "Senin"
+            DayOfWeek.TUESDAY -> "Selasa"
+            DayOfWeek.WEDNESDAY -> "Rabu"
+            DayOfWeek.THURSDAY -> "Kamis"
+            DayOfWeek.FRIDAY -> "Jumat"
+            DayOfWeek.SATURDAY -> "Sabtu"
+            DayOfWeek.SUNDAY -> "Minggu"
+        }
+        val monthFull = when (parsedDate.month) {
+            Month.JANUARY -> "Januari"
+            Month.FEBRUARY -> "Februari"
+            Month.MARCH -> "Maret"
+            Month.APRIL -> "April"
+            Month.MAY -> "Mei"
+            Month.JUNE -> "Juni"
+            Month.JULY -> "Juli"
+            Month.AUGUST -> "Agustus"
+            Month.SEPTEMBER -> "September"
+            Month.OCTOBER -> "Oktober"
+            Month.NOVEMBER -> "November"
+            Month.DECEMBER -> "Desember"
+        }
+        "$dayName, ${parsedDate.day} $monthFull ${parsedDate.year}"
+    } catch (e: Exception) {
+        inputDate.ifBlank { "-" }
     }
 }
