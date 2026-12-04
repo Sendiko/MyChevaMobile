@@ -46,6 +46,11 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import mychevamobile.composeapp.generated.resources.Res
 import mychevamobile.composeapp.generated.resources.not_found
 import org.chevalierlab.my.core.ui.components.CardSkeleton
@@ -62,6 +67,7 @@ import org.chevalierlab.my.dashboard.presentation.components.WeeklyEventCard
 import org.chevalierlab.my.meeting.main.presentation.component.CalendarSkeleton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import kotlin.time.Clock
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
 @Composable
@@ -113,51 +119,53 @@ fun SharedTransitionScope.MeetingsScreen(
                         .fillMaxSize()
                         .padding(top = paddingValues.calculateTopPadding()),
                 ) {
-                    AnimatedContent(
-                        targetState = state.meetings.isEmpty() && !state.isLoading,
-                        transitionSpec = { fadeIn().togetherWith(fadeOut()) }
-                    ) { isEmpty ->
-                        if (isEmpty) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .verticalScroll(rememberScrollState()),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Image(
-                                    modifier = Modifier.size(256.dp),
-                                    painter = painterResource(Res.drawable.not_found),
-                                    contentDescription = "Konten tidak ditemukan."
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        CustomTextField(
+                            value = state.searchText,
+                            onValueChange = { onEvent(MeetingEvent.OnSearchTextChanged(it)) },
+                            onClearClick = { onEvent(MeetingEvent.OnClearFilter) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+                            label = "Cari..",
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Rounded.Search,
+                                    contentDescription = "cari"
                                 )
                             }
-                        } else {
-                            LazyColumn(
-                                contentPadding = PaddingValues(
-                                    top = 8.dp,
-                                    bottom = paddingValues.calculateBottomPadding() + 16.dp
-                                ),
-                                verticalArrangement = Arrangement.spacedBy(16.dp),
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .nestedScroll(scrollBehavior.nestedScrollConnection)
-                            ) {
-                            item {
-                                CustomTextField(
-                                    value = state.searchText,
-                                    onValueChange = { onEvent(MeetingEvent.OnSearchTextChanged(it)) },
-                                    onClearClick = { onEvent(MeetingEvent.OnClearFilter) },
+                        )
+                        AnimatedContent(
+                            targetState = state.meetings.isEmpty() && !state.isLoading,
+                            transitionSpec = { fadeIn().togetherWith(fadeOut()) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(1f),
+                        ) { isEmpty ->
+                            if (isEmpty) {
+                                Box(
                                     modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 16.dp),
-                                    label = "Cari..",
-                                    leadingIcon = {
-                                        Icon(
-                                            imageVector = Icons.Rounded.Search,
-                                            contentDescription = "cari"
-                                        )
-                                    }
-                                )
-                            }
+                                        .fillMaxSize()
+                                        .verticalScroll(rememberScrollState()),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Image(
+                                        modifier = Modifier.size(256.dp),
+                                        painter = painterResource(Res.drawable.not_found),
+                                        contentDescription = "Konten tidak ditemukan."
+                                    )
+                                }
+                            } else {
+                                LazyColumn(
+                                    contentPadding = PaddingValues(
+                                        top = 8.dp,
+                                        bottom = paddingValues.calculateBottomPadding() + 16.dp
+                                    ),
+                                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .nestedScroll(scrollBehavior.nestedScrollConnection)
+                                ) {
                             item {
                                 val dates = state.meetings.distinctBy { it.date.take(10) }
                                 var selectedDate by remember(dates) {
@@ -244,26 +252,70 @@ fun SharedTransitionScope.MeetingsScreen(
                                             .height(118.dp),
                                     )
                                 }
-                            }
-                            items(
-                                items = state.meetings,
-                                key = { it.id },
-                            ) { meeting ->
-                                WeeklyEventCard(
-                                    meeting = meeting,
-                                    width = null,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 16.dp),
-                                    onClick = { meetingId ->
-                                        onNavigate(meetingId)
-                                    },
-                                )
+                            } else {
+                                val partitioned = partitionMeetingsByTime(state.meetings)
+
+                                if (partitioned.upcoming.isNotEmpty()) {
+                                    item(key = "header_upcoming") {
+                                        Text(
+                                            text = "Mendatang",
+                                            style = MaterialTheme.typography.titleMedium,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            modifier = Modifier.padding(horizontal = 16.dp),
+                                        )
+                                    }
+                                    items(
+                                        items = partitioned.upcoming,
+                                        key = { "upcoming_${it.id}" },
+                                    ) { meeting ->
+                                        WeeklyEventCard(
+                                            meeting = meeting,
+                                            width = null,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 16.dp),
+                                            onClick = { meetingId ->
+                                                onNavigate(meetingId)
+                                            },
+                                        )
+                                    }
+                                }
+
+                                if (partitioned.past.isNotEmpty()) {
+                                    item(key = "header_past") {
+                                        Text(
+                                            text = "Selesai",
+                                            style = MaterialTheme.typography.titleMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.padding(
+                                                start = 16.dp,
+                                                end = 16.dp,
+                                                top = if (partitioned.upcoming.isNotEmpty()) 4.dp else 0.dp,
+                                            ),
+                                        )
+                                    }
+                                    items(
+                                        items = partitioned.past,
+                                        key = { "past_${it.id}" },
+                                    ) { meeting ->
+                                        WeeklyEventCard(
+                                            meeting = meeting,
+                                            width = null,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 16.dp),
+                                            onClick = { meetingId ->
+                                                onNavigate(meetingId)
+                                            },
+                                        )
+                                    }
+                                }
                             }
 
+                                }
+                            }
                         }
                     }
-                }
                 }
             }
         )
@@ -298,6 +350,15 @@ private fun MeetingsScreenPrev() {
                                 type = "online",
                                 place = "Google Meet",
                                 description = "Review progres mingguan.",
+                            ),
+                            MeetingUi(
+                                id = "3",
+                                name = "Workshop Compose Multiplatform",
+                                date = "2026-12-10",
+                                time = "19:00",
+                                type = "onsite",
+                                place = "Lab Chevalier TULT Lt. 6",
+                                description = "Implementasi UI dengan Compose.",
                             ),
                         ),
                     ),
@@ -350,4 +411,50 @@ private fun MeetingsScreenEmptyPrev() {
             }
         }
     }
+}
+
+internal data class PartitionedMeetings(
+    val upcoming: List<MeetingUi>,
+    val past: List<MeetingUi>,
+)
+
+internal fun partitionMeetingsByTime(
+    meetings: List<MeetingUi>,
+    now: LocalDateTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()),
+): PartitionedMeetings {
+    val upcoming = mutableListOf<MeetingUi>()
+    val past = mutableListOf<MeetingUi>()
+
+    meetings.forEach { meeting ->
+        val meetingDateTime = parseMeetingDateTime(meeting.date, meeting.time)
+        if (meetingDateTime != null && meetingDateTime < now) {
+            past.add(meeting)
+        } else {
+            upcoming.add(meeting)
+        }
+    }
+
+    return PartitionedMeetings(
+        upcoming = upcoming.sortedBy { parseMeetingDateTime(it.date, it.time) },
+        past = past.sortedByDescending { parseMeetingDateTime(it.date, it.time) },
+    )
+}
+
+private fun parseMeetingDateTime(date: String, time: String): LocalDateTime? {
+    val parsedDate = try {
+        LocalDate.parse(date.take(10))
+    } catch (_: Exception) {
+        return null
+    }
+    val normalizedTime = time.trim().replace('.', ':')
+    val parsedTime = try {
+        LocalTime.parse(normalizedTime)
+    } catch (_: Exception) {
+        try {
+            LocalTime.parse(normalizedTime.take(5))
+        } catch (_: Exception) {
+            LocalTime(23, 59)
+        }
+    }
+    return LocalDateTime(parsedDate, parsedTime)
 }
