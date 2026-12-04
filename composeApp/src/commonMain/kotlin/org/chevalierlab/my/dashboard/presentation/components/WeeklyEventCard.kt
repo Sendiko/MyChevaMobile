@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.chevalierlab.my.core.ui.theme.ChevaElevation
 import org.chevalierlab.my.core.ui.theme.ChevaShapes
@@ -39,6 +40,7 @@ fun WeeklyEventCard(
     meeting: MeetingUi,
     onClick: (meetingId: String) -> Unit,
     modifier: Modifier = Modifier,
+    width: Dp? = 280.dp,
 ) {
     val isOnline = meeting.type.equals("online", ignoreCase = true)
     val badgeLabel = when {
@@ -61,7 +63,7 @@ fun WeeklyEventCard(
     Card(
         onClick = { onClick(meeting.id) },
         modifier = modifier
-            .width(280.dp)
+            .then(if (width != null) Modifier.width(width) else Modifier)
             .chevaShadow(
                 elevation = ChevaElevation.Subtle,
                 shape = ChevaShapes.Lg,

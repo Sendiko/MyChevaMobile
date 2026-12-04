@@ -13,11 +13,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import org.chevalierlab.my.core.ui.theme.ChevaShapes
 
 @Composable
-fun CardSkeleton(modifier: Modifier = Modifier) {
+fun CardSkeleton(
+    modifier: Modifier = Modifier,
+    shape: Shape = ChevaShapes.Md,
+) {
     val transition = rememberInfiniteTransition(label = "CardSkeletonTransition")
     val pulseColor by transition.animateColor(
         initialValue = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -32,7 +36,7 @@ fun CardSkeleton(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .height(128.dp)
-            .clip(ChevaShapes.Md)
+            .clip(shape)
             .background(pulseColor)
     )
 }

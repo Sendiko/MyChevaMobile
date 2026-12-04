@@ -78,3 +78,21 @@ fun formatFullIndonesianDate(inputDate: String): String {
         inputDate.ifBlank { "-" }
     }
 }
+
+fun formatShortIndonesianWeekdayAndDay(inputDate: String): Pair<String, String> {
+    return try {
+        val parsedDate = LocalDate.parse(inputDate.take(10))
+        val dayShort = when (parsedDate.dayOfWeek) {
+            DayOfWeek.MONDAY -> "Sen"
+            DayOfWeek.TUESDAY -> "Sel"
+            DayOfWeek.WEDNESDAY -> "Rab"
+            DayOfWeek.THURSDAY -> "Kam"
+            DayOfWeek.FRIDAY -> "Jum"
+            DayOfWeek.SATURDAY -> "Sab"
+            DayOfWeek.SUNDAY -> "Min"
+        }
+        dayShort to parsedDate.day.toString()
+    } catch (_: Exception) {
+        "" to inputDate.take(2)
+    }
+}
